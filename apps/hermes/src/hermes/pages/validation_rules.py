@@ -50,6 +50,13 @@ def rule_matches(rule_name: str, doc: str | None, search_text: str) -> bool:
     return bool(re.search(pattern, rule_name) or (doc and re.search(pattern, doc)))
 
 
+def section_display(folder: str) -> tuple[str, str]:
+    """(display title, anchor) for a section, preferring its readme's own heading."""
+    fallback = folder.title() if folder else "General"
+    title, _ = rule_display(fallback, load_readme(folder))
+    return title, slugify(folder or "general")
+
+
 visible: dict[str, list[tuple[str, str | None]]] = {}
 for folder, names in sorted(index.items()):
     matched = []
@@ -69,9 +76,8 @@ if search and not visible:
 
 toc_lines = []
 for folder, matched in visible.items():
-    toc_lines.append(
-        f"- [{folder.title() if folder else 'General'}](#{slugify(folder or 'general')})"
-    )
+    title, anchor = section_display(folder)
+    toc_lines.append(f"- [{title}](#{anchor})")
     for name, _doc in matched:
         toc_lines.append(f"  - [{name}](#{slugify(name)})")
 st.markdown("\n".join(toc_lines))
@@ -79,10 +85,11 @@ st.markdown("\n".join(toc_lines))
 # --- sections -----------------------------------------------------------------------------
 
 for folder, matched in visible.items():
-    st.header(folder.title() if folder else "General", anchor=slugify(folder or "general"))
-    section_readme = load_readme(folder)
-    if section_readme:
-        st.markdown(section_readme)
+    title, anchor = section_display(folder)
+    st.header(title, anchor=anchor)
+    _, readme_body = rule_display(title, load_readme(folder))
+    if readme_body:
+        st.markdown(readme_body)
     st.divider()
     for title, body in matched:
         st.subheader(title, anchor=slugify(title))
