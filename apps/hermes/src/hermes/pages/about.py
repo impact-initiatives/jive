@@ -66,7 +66,7 @@ dataset type
 
 ### Argus and Hermes is Open Source
 
-Every aspect of Argus and Hermes is open source and available on GitHub. See the 
+Argus and Hermes is open source and available on GitHub. See the 
 [Argus code here](https://github.com/impact-initiatives/jive/tree/main/common/argus)
 and the [Hermes code here](https://github.com/impact-initiatives/jive/tree/main/apps/hermes). 
 

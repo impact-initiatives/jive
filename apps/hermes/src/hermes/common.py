@@ -347,11 +347,12 @@ def render_rule_help(rule_name: str) -> None:
 
 
 @cache
-def load_rules_readme() -> str | None:
-    """The rules overview document (the validators folder README), or None."""
+def load_readme(folder: str = "") -> str | None:
+    """A folder's readme.md — the rules overview when called without a folder."""
+    path = _RULES_DIR / folder / RULES_README_NAME if folder else _RULES_DIR / RULES_README_NAME
     try:
-        return (_RULES_DIR / RULES_README_NAME).read_text(encoding="utf-8")
-    except FileNotFoundError:
+        return path.read_text(encoding="utf-8")
+    except FileNotFoundError, NotADirectoryError:
         return None
 
 
@@ -367,7 +368,9 @@ def build_rules_index() -> dict[str, list[str]]:
             names = sorted(
                 child.name.removesuffix(".md")
                 for child in entry.iterdir()
-                if child.is_file() and child.name.endswith(".md")
+                if child.is_file()
+                and child.name.endswith(".md")
+                and child.name != RULES_README_NAME
             )
             if names:
                 index[entry.name] = names

@@ -185,7 +185,7 @@ for validator, filtered_validator_response_groups in visible_validator_responses
     )
     with st.expander(f"{validator.name} -- {severity_summary}"):
         render_rule_help(validator.name)
-        if not any(results for _severity, results in filtered_validator_response_groups):
+        if not any(results for _, results in filtered_validator_response_groups):
             st.caption(
                 f"This validator reported `{validator.result.name}`; it has no row-level findings."
             )

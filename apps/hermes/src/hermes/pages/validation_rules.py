@@ -9,14 +9,14 @@ from hermes.common import (
     SEVERITY_ORDER,
     build_rules_index,
     build_severity_badge,
+    load_readme,
     load_rule_doc,
-    load_rules_readme,
     rule_display,
 )
 
 # --- overview readme -----------------------------------------------------------------
 
-readme = load_rules_readme()
+readme = load_readme()
 if readme:
     st.markdown(readme)
 
@@ -80,6 +80,9 @@ st.markdown("\n".join(toc_lines))
 
 for folder, matched in visible.items():
     st.header(folder.title() if folder else "General", anchor=slugify(folder or "general"))
+    section_readme = load_readme(folder)
+    if section_readme:
+        st.markdown(section_readme)
     st.divider()
     for title, body in matched:
         st.subheader(title, anchor=slugify(title))
