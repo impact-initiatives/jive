@@ -4,8 +4,8 @@ import polars as pl
 
 from ..common.list_matching import duplicate_list_items, filter_list, unique_list
 from ..config import settings
+from ..i18n import _
 from ..loaders.base_excel_loader import ExcelLoaderData
-from ..locales.il8n import _
 from ..models.base import SheetClassification
 from ..validators.base import BaseValidator, SeverityLevel, SortedSheets, ValidationResult
 from ..validators.common_validators import (

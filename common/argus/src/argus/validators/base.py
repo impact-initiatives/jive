@@ -6,7 +6,7 @@ from enum import StrEnum, auto
 from pathlib import Path
 from typing import Any
 
-from argus.locales.il8n import _
+from argus.i18n import _
 
 
 class SeverityLevel(StrEnum):

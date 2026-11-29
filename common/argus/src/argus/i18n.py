@@ -1,0 +1,9 @@
+from pathlib import Path
+
+from i18n.i18n import I18nService
+
+i18n = I18nService(domain="messages", localedir=Path(__file__).parent / "locales")
+
+
+def _(key: str, **kwargs: str | int | float) -> str:
+    return i18n._(key, **kwargs)

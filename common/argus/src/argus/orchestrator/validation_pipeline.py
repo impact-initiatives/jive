@@ -8,10 +8,10 @@ from fastexcel import CalamineCellError
 from jive_logging.logger import get_logger
 
 from ..config import settings
+from ..i18n import _, i18n
 from ..loaders.base import DataSheetMap
 from ..loaders.base_excel_loader import ExcelLoaderData
 from ..loaders.excel_loader import ExcelLoader, ExcelSource
-from ..locales.il8n import _, i18n
 from ..models.base_dataset_schemas import BaseDatasetSchema
 from ..models.dynamic_defined_schema import DynamicDefinedDataset
 from ..models.dynamic_schema import DynamicDataset

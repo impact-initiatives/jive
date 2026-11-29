@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 
-from argus.locales.il8n import _
+from argus.i18n import _
 
 from ..common.list_matching import (
     FuzzMatch,

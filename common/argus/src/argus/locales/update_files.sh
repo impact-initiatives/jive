@@ -1,11 +1,5 @@
-#!/bin/bash
+#!/usr/bin/env bash
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR"
+REPO_ROOT="$(git rev-parse --show-toplevel)"
 
-set -euo pipefail
-
-find . -type f -name "*.po" -print0 | xargs -0 -I {} sh -c '
-    po_file="{}"
-    mo_file="${po_file%.po}.mo"
-    msgfmt -o "$mo_file" "$po_file"
-'
+exec bash "$REPO_ROOT/common/i18n/scripts/update_files.sh" "$SCRIPT_DIR"

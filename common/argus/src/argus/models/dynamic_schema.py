@@ -13,8 +13,8 @@ from ..common.list_matching import (
     unique_list,
 )
 from ..config import settings
+from ..i18n import _
 from ..loaders.base_excel_loader import BaseExcelLoader
-from ..locales.il8n import _
 from ..models.base import (
     DynamicSheetMatching,
     SchemaColumnMap,
