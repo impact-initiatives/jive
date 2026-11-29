@@ -1,8 +1,29 @@
-import logging
+"""Entrypoint of the Hermes Streamlit app.
 
-import streamlit as st
+The bootstrap block below lets the app run from a plain checkout of the monorepo, as on
+Posit Connect Cloud: it only installs ``requirements.txt`` and supports neither local nor
+editable packages. It makes the in-repo packages (hermes, argus, jive_logging, jive_i18n)
+importable from their sources, and moves to the repository root so that argus finds
+``common/argus_schemas``. Installed packages (``uv sync``, Docker) keep precedence.
+"""
 
-from hermes.config import get_settings
+import os
+import sys
+from pathlib import Path
+
+# streamlit_app.py -> hermes -> src -> hermes -> apps -> <repo root>
+_REPO_ROOT = Path(__file__).resolve().parents[4]
+for _src in (_REPO_ROOT / "apps/hermes/src", *sorted((_REPO_ROOT / "common").glob("*/src"))):
+    if _src.is_dir() and str(_src) not in sys.path:
+        sys.path.append(str(_src))
+if (_REPO_ROOT / "common/argus_schemas").is_dir():
+    os.chdir(_REPO_ROOT)
+
+import logging  # noqa: E402
+
+import streamlit as st  # noqa: E402
+
+from hermes.config import get_settings  # noqa: E402
 
 settings = get_settings()
 
