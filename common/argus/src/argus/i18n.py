@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from i18n.i18n import I18nService
+from jive_i18n.i18n import I18nService
 
 i18n = I18nService(domain="messages", localedir=Path(__file__).parent / "locales")
 

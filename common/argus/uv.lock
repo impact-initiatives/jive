@@ -26,7 +26,7 @@ version = "2026.6.21.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastexcel" },
-    { name = "i18n" },
+    { name = "jive-i18n" },
     { name = "jive-logging" },
     { name = "polars" },
     { name = "pydantic-settings" },
@@ -46,7 +46,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "fastexcel", specifier = ">=0.19.0" },
-    { name = "i18n", editable = "../i18n" },
+    { name = "jive-i18n", editable = "../jive_i18n" },
     { name = "jive-logging", editable = "../jive_logging" },
     { name = "polars", specifier = ">=1.44.2" },
     { name = "pydantic-settings", specifier = ">=2.16.1" },
@@ -303,23 +303,6 @@ wheels = [
 ]
 
 [[package]]
-name = "i18n"
-version = "0.1.0"
-source = { editable = "../i18n" }
-dependencies = [
-    { name = "pydantic-settings" },
-]
-
-[package.metadata]
-requires-dist = [{ name = "pydantic-settings", specifier = ">=2.16.3" }]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pre-commit", specifier = ">=4.7.0" },
-    { name = "ruff", specifier = ">=0.17.4" },
-]
-
-[[package]]
 name = "identify"
 version = "2.6.20"
 source = { registry = "https://pypi.org/simple" }
@@ -403,6 +386,23 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/a3/a4/4692ecd7fa700ac1066b1c1f6cadef60aa2e01e5e364710235137d823e0a/jedi-0.20.1.tar.gz", hash = "sha256:2f71208c3f9c1bca057c0e90d3f272aba44ace88fc4067d7587e9e069331b7e5", size = 3121738, upload-time = "2026-10-12T17:42:24.361Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/be/c7/71eb0d51cdcbb63b857c931aa4e9218b078b5d9f8ecd383b234f28fe7b0f/jedi-0.20.1-py2.py3-none-any.whl", hash = "sha256:0fb16d86c4a4c73c37ba518c77419975e30fcc620658a8d14fbb5720cdd34142", size = 4885980, upload-time = "2026-10-12T17:42:21.585Z" },
+]
+
+[[package]]
+name = "jive-i18n"
+version = "0.1.0"
+source = { editable = "../jive_i18n" }
+dependencies = [
+    { name = "pydantic-settings" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "pydantic-settings", specifier = ">=2.16.3" }]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pre-commit", specifier = ">=4.7.0" },
+    { name = "ruff", specifier = ">=0.17.4" },
 ]
 
 [[package]]
