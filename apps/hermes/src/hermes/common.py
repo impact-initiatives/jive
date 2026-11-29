@@ -348,7 +348,8 @@ def render_rule_help(rule_name: str) -> None:
 
 @cache
 def load_readme(folder: str = "") -> str | None:
-    """A folder's readme.md — the rules overview when called without a folder."""
+    """Loads a folder's readme.md. If no folder is specified the readme from _RULES_DIR is
+    returned."""
     path = _RULES_DIR / folder / RULES_README_NAME if folder else _RULES_DIR / RULES_README_NAME
     try:
         return path.read_text(encoding="utf-8")
@@ -377,14 +378,6 @@ def build_rules_index() -> dict[str, list[str]]:
         elif entry.name.endswith(".md") and entry.name != RULES_README_NAME:
             index.setdefault("", []).append(entry.name.removesuffix(".md"))
     return index
-
-
-def split_rule_title(doc: str | None) -> tuple[str, str | None]:
-    """Display title from the doc's first H1, plus the doc without that line.
-
-    Falls back to the file-derived name when the doc has no H1.
-    """
-    raise NotImplementedError
 
 
 def rule_display(name: str, doc: str | None) -> tuple[str, str | None]:

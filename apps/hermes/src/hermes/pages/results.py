@@ -5,6 +5,7 @@ import re
 
 import polars as pl
 import streamlit as st
+import xlsxwriter
 from argus.orchestrator.output_models import ValidatorResponse
 from argus.validators.base import SeverityLevel, ValidationResult
 
@@ -209,45 +210,67 @@ for validator, filtered_validator_response_groups in visible_validator_responses
 #  export results
 
 if visible_validator_responses:
-    export_frames: list[pl.DataFrame] = []
+    excel_buffer = io.BytesIO()
+    workbook = xlsxwriter.Workbook(excel_buffer, {"in_memory": True})
+
+    used_sheet_names: set[str] = set()
+
+    def _unique_sheet_name(raw: str) -> str:
+        """Excel sheet names: max 31 chars, no []:*?/\\ characters, must be unique."""
+        cleaned = re.sub(r"[\[\]:*?/\\]", "_", raw)[:31] or "Sheet"
+        base, suffix = cleaned, 0
+        while cleaned.lower() in used_sheet_names:
+            suffix += 1
+            tag = f"~{suffix}"
+            cleaned = f"{base[: 31 - len(tag)]}{tag}"
+        used_sheet_names.add(cleaned.lower())
+        return cleaned
+
     for validator, filtered_validator_response_groups in visible_validator_responses:
+        validator_frames: list[pl.DataFrame] = []
+
         if not any(results for _severity, results in filtered_validator_response_groups):
-            export_frames.append(
+            validator_frames.append(
                 pl.DataFrame(
                     {
-                        "rule": [validator.name],
+                        # "rule": [validator.name],
                         "severity": [filtered_validator_response_groups[0][0]],
-                        "validator_result": [str(validator.result)],
                     }
                 )
             )
-            continue
-        for severity, results in filtered_validator_response_groups:
-            for result in results:
-                identity = pl.DataFrame(
-                    {
-                        "rule": [validator.name],
-                        "severity": [severity],
-                        "validator_result": [str(validator.result)],
-                    }
-                ).with_columns(
-                    pl.lit(result.message).alias("message"),
-                    pl.lit(result.sheet_name or "").alias("sheet_name"),
-                    pl.lit(result.column_name or "").alias("column_name"),
-                )
-                result_details_df = get_item_frame(stored, validator, result)
-                export_frames.append(
-                    identity.join(result_details_df, how="cross")
-                    if result_details_df is not None
-                    else identity
-                )
-    export_frame = pl.concat(export_frames, how="diagonal")
+        else:
+            for severity, results in filtered_validator_response_groups:
+                for result in results:
+                    identity = pl.DataFrame(
+                        {
+                            # "rule": [validator.name],
+                            "severity": [severity],
+                        }
+                    ).with_columns(
+                        pl.lit(result.message).alias("message"),
+                        pl.lit(result.sheet_name or "").alias("sheet_name"),
+                        pl.lit(result.column_name or "").alias("column_name"),
+                    )
+                    result_details_df = get_item_frame(stored, validator, result)
+                    validator_frames.append(
+                        identity.join(result_details_df, how="cross")
+                        if result_details_df is not None
+                        else identity
+                    )
 
-    csv_buffer = io.BytesIO()
-    export_frame.write_csv(csv_buffer)
+        validator_frame = pl.concat(validator_frames, how="diagonal")
+        validator_frame.write_excel(
+            workbook,
+            worksheet=_unique_sheet_name(validator.name),
+            autofilter=True,
+            freeze_panes=(1, 0),
+        )
+
+    workbook.close()
+    excel_buffer.seek(0)
     st.download_button(
-        "Download filtered results (CSV)",
-        data=csv_buffer.getvalue(),
-        file_name="hermes_validation_results.csv",
-        mime="text/csv",
+        "Download filtered results (Excel)",
+        data=excel_buffer.getvalue(),
+        file_name="hermes_validation_results.xlsx",
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     )

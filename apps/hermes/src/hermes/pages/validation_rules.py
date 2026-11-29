@@ -14,7 +14,7 @@ from hermes.common import (
     rule_display,
 )
 
-# --- overview readme -----------------------------------------------------------------
+# --- overview readme
 
 readme = load_readme()
 if readme:
@@ -25,7 +25,7 @@ st.markdown("**Validation Result Severities**")
 for severity in SEVERITY_ORDER:
     st.markdown(f"{build_severity_badge(severity)} - {SEVERITY_HELP[severity]}")
 
-# --- search -----------------------------------
+# --- search
 
 search = st.text_input("Search rule documentation", placeholder="e.g. rule name…")
 
@@ -34,16 +34,16 @@ if not index:
     st.info("No rule documentation found.")
     st.stop()
 
-# --- filtering ------------------------------------------------------------------------
+# --- filtering
 
 
 def slugify(text: str) -> str:
-    """Anchor-safe slug for heading links (rule names are unique by design)."""
+    """Anchor-safe slug for heading links ."""
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
-def rule_matches(rule_name: str, doc: str | None, search_text: str) -> bool:
-    """True when the rule name or its documentation matches the search text."""
+def search_rule(rule_name: str, doc: str | None, search_text: str) -> bool:
+    """Search the rule name and its text. Returns true if a match is found."""
     if not search_text:
         return True
     pattern = f"(?i){re.escape(search_text)}"
@@ -51,7 +51,8 @@ def rule_matches(rule_name: str, doc: str | None, search_text: str) -> bool:
 
 
 def section_display(folder: str) -> tuple[str, str]:
-    """(display title, anchor) for a section, preferring its readme's own heading."""
+    """(display title, anchor) for a section, Uses the heading from the directories readme if found.
+    Else the heading is the folder name."""
     fallback = folder.title() if folder else "General"
     title, _ = rule_display(fallback, load_readme(folder))
     return title, slugify(folder or "general")
@@ -63,7 +64,7 @@ for folder, names in sorted(index.items()):
     for name in names:
         doc = load_rule_doc(name)
         title, body = rule_display(name, doc)
-        if rule_matches(name, doc, search):
+        if search_rule(name, doc, search):
             matched.append((title, body))
     if matched:
         visible[folder] = matched
@@ -72,7 +73,7 @@ if search and not visible:
     st.info(f"No rule documentation matches “{search}”.")
     st.stop()
 
-# --- table of contents -----------------------------------------------------------------
+# --- table of contents
 
 toc_lines = []
 for folder, matched in visible.items():
@@ -82,7 +83,7 @@ for folder, matched in visible.items():
         toc_lines.append(f"  - [{name}](#{slugify(name)})")
 st.markdown("\n".join(toc_lines))
 
-# --- sections -----------------------------------------------------------------------------
+# --- sections
 
 for folder, matched in visible.items():
     title, anchor = section_display(folder)
