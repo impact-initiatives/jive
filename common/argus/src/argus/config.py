@@ -81,6 +81,10 @@ class Settings(BaseSettings):
     # useful to reduce memory usage
     COLUMN_CHUNK_SIZE: int = 400
 
+    # explicit location of the argus_schemas directory; when unset, it is looked up
+    # relative to the current working directory (see schemas_directory)
+    ARGUS_SCHEMAS_DIR: Path | None = None
+
     @computed_field
     @property
     def schemas_directory(self) -> Path:
@@ -88,6 +92,7 @@ class Settings(BaseSettings):
         # (worker, stand alone, docker)
 
         schema_locations: list[Path] = [
+            *([self.ARGUS_SCHEMAS_DIR] if self.ARGUS_SCHEMAS_DIR else []),
             Path.cwd() / "common/argus_schemas",
             Path.cwd() / "../argus_schemas/",
             Path.cwd() / "../common/argus_schemas/",
