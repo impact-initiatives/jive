@@ -3,6 +3,7 @@ import logging
 import streamlit as st
 
 from hermes.config import get_settings
+from hermes.i18n import LANGUAGE_KEY, _
 
 settings = get_settings()
 
@@ -25,6 +26,15 @@ page = st.navigation(
             st.Page("pages/programme_documentation.py", title="Programme Documentation"),
         ],
     }
+)
+
+LOCALES = {"en": "English"}  # , "fr": "Français"}
+
+st.sidebar.selectbox(
+    label=_("sidebar.language"),
+    options=list(LOCALES),
+    format_func=lambda locale: LOCALES[locale],
+    key=LANGUAGE_KEY,
 )
 
 st.sidebar.markdown(f"Version: {settings.jive_version}")

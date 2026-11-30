@@ -8,6 +8,7 @@ COPY apps/hermes/ /app/apps/hermes
 COPY common/argus/ /app/common/argus/
 COPY common/argus_schemas/ /app/common/argus_schemas/
 COPY common/jive_logging/ /app/common/jive_logging/
+COPY common/jive_i18n/ /app/common/jive_i18n/
 
 WORKDIR /app
 

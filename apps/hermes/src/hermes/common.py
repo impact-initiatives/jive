@@ -14,6 +14,7 @@ from collections.abc import Generator, Iterable
 from datetime import datetime
 from functools import cache
 from importlib import resources
+from importlib.resources.abc import Traversable
 from typing import Any, NamedTuple
 
 import polars as pl
@@ -22,13 +23,14 @@ from argus.orchestrator.output_models import PipelineResponse, ValidatorResponse
 from argus.orchestrator.validation_pipeline import ValidationPipeline
 from argus.validators.base import SeverityLevel, ValidationResult, ValidatorResult
 
-from .config import get_settings
+from hermes.config import get_settings
+from hermes.i18n import current_locale
 
 # --- session state, navigation and configuration -------------------------------
 
 settings = get_settings()
 
-_RULES_DIR = resources.files("argus") / "../docs" / "validators"
+_RULES_DIR = resources.files("argus") / "../docs"
 
 SESSION_KEY = "validation_results"
 
@@ -226,13 +228,15 @@ def _drop_empty_columns(frame: pl.DataFrame) -> pl.DataFrame:
 
 @st.cache_data(show_spinner=False)
 def run_pipeline(
-    file_bytes: bytes, file_name: str, programme_type: str, dataset_type: str
+    file_bytes: bytes, file_name: str, programme_type: str, output_type: str, locale: str
 ) -> ValidationData:
     """Runs the argus pipeline.
     Results are restructured and cached."""
     buffer = io.BytesIO(file_bytes)
     buffer.name = file_name
-    response = ValidationPipeline().run_all(buffer, programme_type, dataset_type)
+    response = ValidationPipeline().run_all(
+        filepath=buffer, programme_type=programme_type, output_type=output_type, locale=locale
+    )
     item_frames: dict[tuple[str, int], pl.DataFrame | None] = {}
     for _, validator in get_validator_items(response):
         for result_index, result in enumerate(validator.details):
@@ -321,19 +325,39 @@ def severity_message_groups(
 # --- rule documentation popovers -------------------------------------------------
 RULES_README_NAME = "readme.md"
 _FIRST_HEADING = re.compile(r"^##\s+(.+?)\s*$", re.MULTILINE)
+VALIDATORS_FOLDER = "validators"
+
+
+def _rule_doc_candidates(rule_name: str, locale: str) -> list[Traversable]:
+    """All locations one locale might hold a rule's doc in: the validators
+    root, then every section subdirectory."""
+    validators_dir = _RULES_DIR / locale / VALIDATORS_FOLDER
+    candidates = [validators_dir / f"{rule_name}.md"]
+    candidates.extend(
+        directory / f"{rule_name}.md"
+        for directory in validators_dir.iterdir()
+        if directory.is_dir()
+    )
+    return candidates
 
 
 @cache
-def load_rule_doc(rule_name: str) -> str | None:
-    """Loads a rules documentation markdown file if its found"""
-    candidates = [_RULES_DIR / f"{rule_name}.md"]
-    candidates.extend(
-        directory / f"{rule_name}.md" for directory in _RULES_DIR.iterdir() if directory.is_dir()
-    )
-    for candidate in candidates:
+def _load_rule_doc(rule_name: str, locale: str) -> str | None:
+    """Cached doc lookup for one (rule, locale) pair."""
+    for candidate in _rule_doc_candidates(rule_name, locale):
         if candidate.is_file():
             return candidate.read_text(encoding="utf-8")
     return None
+
+
+def load_rule_doc(rule_name: str) -> str | None:
+    """Load a rule's doc in the current locale, falling back to the fallback locale."""
+    locale = current_locale()
+    doc = _load_rule_doc(rule_name, locale)
+    if doc is not None:
+        return doc
+    fallback = settings.fallback_locale
+    return None if locale == fallback else _load_rule_doc(rule_name, fallback)
 
 
 def render_rule_help(rule_name: str) -> None:
@@ -347,24 +371,35 @@ def render_rule_help(rule_name: str) -> None:
 
 
 @cache
-def load_readme(folder: str = "") -> str | None:
-    """Loads a folder's readme.md. If no folder is specified the readme from _RULES_DIR is
-    returned."""
-    path = _RULES_DIR / folder / RULES_README_NAME if folder else _RULES_DIR / RULES_README_NAME
+def _load_readme(locale: str, folder: str = "") -> str | None:
+    """Cached readme lookup for one (locale, folder) pair."""
+    validators_dir = _RULES_DIR / locale / VALIDATORS_FOLDER
+    path = (
+        validators_dir / folder / RULES_README_NAME
+        if folder
+        else validators_dir / RULES_README_NAME
+    )
     try:
         return path.read_text(encoding="utf-8")
     except FileNotFoundError, NotADirectoryError:
         return None
 
 
+def load_readme(folder: str = "") -> str | None:
+    """Load a folder's readme in the current locale, falling back to the fallback locale."""
+    locale = current_locale()
+    readme = _load_readme(locale, folder)
+    if readme is not None:
+        return readme
+    fallback = settings.fallback_locale
+    return None if locale == fallback else _load_readme(fallback, folder)
+
+
 @cache
 def build_rules_index() -> dict[str, list[str]]:
-    """Section folder → alphabetical rule names for every documented rule.
-
-    Files at the root (apart from the README) are grouped under "".
-    """
+    locale_root = _RULES_DIR / settings.fallback_locale / VALIDATORS_FOLDER
     index: dict[str, list[str]] = {}
-    for entry in sorted(_RULES_DIR.iterdir(), key=lambda item: item.name):
+    for entry in sorted(locale_root.iterdir(), key=lambda item: item.name):
         if entry.is_dir():
             names = sorted(
                 child.name.removesuffix(".md")

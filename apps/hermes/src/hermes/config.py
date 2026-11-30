@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     jive_documentation: dict[str, dict[str, str]] = Field(
         default_factory=dict, alias="JIVE_DOCUMENTATION"
     )
+    fallback_locale: str = "en"
 
 
 @lru_cache(maxsize=1)
