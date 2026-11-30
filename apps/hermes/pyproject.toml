@@ -1,7 +1,7 @@
 [project]
 name = "hermes"
 version = "0.1.0"
-description = "Add your description here"
+description = "Hermes - A Frontend for Argus Data Validation"
 readme = "README.md"
 
 requires-python = ">=3.14"
