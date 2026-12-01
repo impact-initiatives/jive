@@ -33,13 +33,13 @@ jobs:
       - name: Sync environment
         run: uv sync --locked
 
-      - name: Stage vendored dependencies
+      - name: Stage dependencies
         run: |
-          mkdir -p vendor
-          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/argus        vendor/
-          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/argus_schemas vendor/
-          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/jive_i18n    vendor/
-          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/jive_logging vendor/
+          mkdir -p app
+          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/argus        app/
+          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/argus_schemas app/
+          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/jive_i18n    app/
+          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/jive_logging app/
           uv export --format requirements-txt --no-hashes --no-dev --no-emit-project -o requirements.txt
           grep -Ev '^(-e|\.)' requirements.txt > requirements.clean && mv requirements.clean requirements.txt
 

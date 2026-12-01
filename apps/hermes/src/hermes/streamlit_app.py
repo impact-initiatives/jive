@@ -10,8 +10,8 @@ _HERE = Path(__file__).resolve()
 _bases = [_HERE.parents[1]]  # src/ that holds hermes (both layouts)
 for _extra in (
     _HERE.parents[4] / "common",  # monorepo workspace packages
-    _HERE.parents[2] / "vendor",
-):  # bundle: vendored workspace packages
+    _HERE.parents[2] / "app",
+):  # bundle: app workspace packages
     if _extra.is_dir():
         _bases.extend(sorted(_extra.glob("*/src")))
 
