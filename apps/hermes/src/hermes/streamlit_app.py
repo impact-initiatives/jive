@@ -5,10 +5,18 @@ from pathlib import Path
 import streamlit as st
 
 # for deployments to posit
-_REPO_ROOT = Path(__file__).resolve().parents[4]
-for _src in (_REPO_ROOT / "apps/hermes/src", *sorted((_REPO_ROOT / "common").glob("*/src"))):
-    if _src.is_dir() and str(_src) not in sys.path:
-        sys.path.append(str(_src))
+_HERE = Path(__file__).resolve()
+
+for _base in (
+    _HERE.parents[1],  # src/ in both layouts
+    _HERE.parents[4] / "common",  # monorepo: ../../common/*/src
+    _HERE.parents[2] / "vendor",  # bundle: <root>/vendor/*/src
+):
+    if not _base.is_dir():
+        continue
+    for _src in sorted(_base.glob("*/src")):
+        if _src.is_dir() and str(_src) not in sys.path:
+            sys.path.append(str(_src))
 
 from hermes.config import get_settings  # noqa: E402
 from hermes.i18n import LANGUAGE_KEY, _  # noqa: E402
