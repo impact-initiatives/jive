@@ -1,0 +1,35 @@
+name: Deploy Streamlit app
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./apps/hermes
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v10.3.3
+
+      - name: Sync environment
+        run: uv sync --locked
+
+      - name: Export requirements for deployment
+        run: uv export --format requirements-txt --no-hashes --no-dev -o requirements.txt --output-file=src/hermes/requirements.txt
+
+      - name: Register Posit Cloud server
+        env:
+          CONNECT_CLOUD_CLIENT_ID: ${{ secrets.POSIT_CLIENT_ID }}
+          CONNECT_CLOUD_CLIENT_SECRET: ${{ secrets.POSIT_CLIENT_SECRET }}
+          POSIT_ACCOUNT: ${{ secrets.POSIT_ACCOUNT }}
+        run: uvx rsconnect-python add --connect-cloud --name cloud --account "$POSIT_ACCOUNT"  
+
+      - name: Deploy
+        run: uvx rsconnect-python deploy streamlit --name posit-cloud --title "jive" --entrypoint src/hermes/streamlit_app.py .
