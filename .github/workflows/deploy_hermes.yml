@@ -1,6 +1,11 @@
 name: Deploy Hermes
 on:
   workflow_dispatch:
+    inputs:
+      jive_version:
+        description: 'Jive version being deployed.'
+        required: true
+        type: string
   pull_request:
 
 permissions:
@@ -31,7 +36,6 @@ jobs:
           rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/jive_logging vendor/
           uv export --format requirements-txt --no-hashes --no-dev --no-emit-project -o requirements.txt
           grep -Ev '^(-e|\.)' requirements.txt > requirements.clean && mv requirements.clean requirements.txt
-          cat requirements.txt
 
       - name: Register Posit Cloud server
         env:
@@ -41,4 +45,17 @@ jobs:
         run: uvx --from rsconnect-python rsconnect add --connect-cloud --name cloud --account "$POSIT_ACCOUNT"  
 
       - name: Deploy
-        run: uvx  --from rsconnect-python rsconnect deploy streamlit --name cloud --title "jive" --entrypoint src/hermes/streamlit_app.py . --verbose
+        env:
+          JIVE_VERSION: ${{ inputs.jive_version }}
+          JIVE_DOCUMENTATION: ${{ secrets.JIVE_DOCUMENTATION }}
+          POSIT_HERMES_APP_ID: ${{ vars.POSIT_HERMES_APP_ID }}
+
+        run: |
+          uvx  --from rsconnect-python rsconnect \
+          deploy streamlit \
+          --app-id $POSIT_HERMES_APP_ID  \
+          --name cloud \
+          --title "jive" \
+          --entrypoint src/hermes/streamlit_app.py . \
+          -E "JIVE_VERSION=$JIVE_VERSION" \
+          -E "JIVE_DOCUMENTATION=$JIVE_DOCUMENTATION"
