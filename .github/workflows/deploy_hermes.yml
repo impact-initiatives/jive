@@ -1,6 +1,7 @@
 name: Deploy Streamlit app
 on:
   workflow_dispatch:
+  pull_request:
 
 permissions:
   contents: read
