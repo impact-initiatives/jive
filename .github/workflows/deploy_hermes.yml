@@ -1,3 +1,7 @@
+# TODO: support test and prod environments?
+# integrate into deploy_infrastructure
+
+
 name: Deploy Hermes
 on:
   workflow_dispatch:
@@ -6,7 +10,6 @@ on:
         description: 'Jive version being deployed.'
         required: true
         type: string
-  pull_request:
 
 env:
   JIVE_VERSION: ${{ inputs.jive_version || 'test'}}
@@ -55,10 +58,10 @@ jobs:
         run: |
           uvx  --from rsconnect-python rsconnect \
           deploy streamlit \
+          --app-id $POSIT_HERMES_APP_ID  \
           --name cloud \
-          --title "jive" \
+          --title "hermes" \
           --entrypoint src/hermes/streamlit_app.py . \
           -E "JIVE_VERSION=$JIVE_VERSION" \
           -E "JIVE_DOCUMENTATION=$JIVE_DOCUMENTATION"
 
-# --app-id $POSIT_HERMES_APP_ID  \
