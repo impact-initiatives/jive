@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          persist-credentials: false
+          persist-credentials: false      
 
       - uses: astral-sh/setup-uv@v10.3.3
 
@@ -25,6 +25,15 @@ jobs:
       - name: Export requirements for deployment
         run: uv export --format requirements-txt --no-hashes --no-dev --output-file=requirements.txt
 
+      - name: Assemble deployment tree
+        run: |
+          mkdir -p ../deploy/apps ../deploy/common
+          rsync -a --exclude='.venv/' --exclude='__pycache__/' ./ ../deploy/apps/hermes/
+          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/argus       ../deploy/common/
+          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/argus_schemas       ../deploy/common/
+          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/jive_i18n   ../deploy/common/
+          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/jive_logging ../deploy/common/
+
       - name: Register Posit Cloud server
         env:
           CONNECT_CLOUD_CLIENT_ID: ${{ secrets.POSIT_CLIENT_ID }}
@@ -33,4 +42,5 @@ jobs:
         run: uvx --from rsconnect-python rsconnect add --connect-cloud --name cloud --account "$POSIT_ACCOUNT"  
 
       - name: Deploy
-        run: uvx  --from rsconnect-python rsconnect deploy streamlit --name posit-cloud --title "jive" --entrypoint src/hermes/streamlit_app.py .
+        working-directory: ../deploy/apps/hermes
+        run: uvx  --from rsconnect-python rsconnect deploy streamlit --name posit-cloud --title "jive" --entrypoint src/hermes/streamlit_app.py 
