@@ -41,4 +41,4 @@ jobs:
         run: uvx --from rsconnect-python rsconnect add --connect-cloud --name cloud --account "$POSIT_ACCOUNT"  
 
       - name: Deploy
-        run: uvx  --from rsconnect-python rsconnect deploy streamlit --name cloud --title "jive" --entrypoint src/hermes/streamlit_app.py .
+        run: uvx  --from rsconnect-python rsconnect deploy streamlit --name cloud --title "jive" --entrypoint src/hermes/streamlit_app.py . --verbose
