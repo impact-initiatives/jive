@@ -7,16 +7,17 @@ import streamlit as st
 # for deployments to posit
 _HERE = Path(__file__).resolve()
 
-for _base in (
-    _HERE.parents[1],  # src/ in both layouts
-    _HERE.parents[4] / "common",  # monorepo: ../../common/*/src
-    _HERE.parents[2] / "vendor",  # bundle: <root>/vendor/*/src
-):
-    if not _base.is_dir():
-        continue
-    for _src in sorted(_base.glob("*/src")):
-        if _src.is_dir() and str(_src) not in sys.path:
-            sys.path.append(str(_src))
+_bases = [_HERE.parents[1]]  # src/ that holds hermes (both layouts)
+for _extra in (
+    _HERE.parents[4] / "common",  # monorepo workspace packages
+    _HERE.parents[2] / "vendor",
+):  # bundle: vendored workspace packages
+    if _extra.is_dir():
+        _bases.extend(sorted(_extra.glob("*/src")))
+
+for _src in _bases:
+    if _src.is_dir() and str(_src) not in sys.path:
+        sys.path.insert(0, str(_src))
 
 from hermes.config import get_settings  # noqa: E402
 from hermes.i18n import LANGUAGE_KEY, _  # noqa: E402

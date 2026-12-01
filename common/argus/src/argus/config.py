@@ -88,7 +88,7 @@ class Settings(BaseSettings):
             yield Path(__file__).resolve().parents[4] / "common/argus_schemas"
             seen: set[Path] = set()
             for base in (Path.cwd(), *Path.cwd().parents):
-                for rel in ("common/argus_schemas", "argus_schemas"):
+                for rel in ("vendor/argus_schemas", "common/argus_schemas", "argus_schemas"):
                     path = (base / rel).resolve()
                     if path not in seen:
                         seen.add(path)
