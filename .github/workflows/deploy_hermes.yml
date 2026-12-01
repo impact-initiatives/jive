@@ -23,7 +23,7 @@ jobs:
         run: uv sync --locked
 
       - name: Export requirements for deployment
-        run: uv export --format requirements-txt --no-hashes --no-dev --output-file=src/hermes/requirements.txt
+        run: uv export --format requirements-txt --no-hashes --no-dev --output-file=requirements.txt
 
       - name: Register Posit Cloud server
         env:
