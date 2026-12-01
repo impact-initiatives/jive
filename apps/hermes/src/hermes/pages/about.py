@@ -1,12 +1,16 @@
 import streamlit as st
 
-st.title("Hermes and Argus")
+st.title("Jive, Argus and Hermes")
 st.markdown("""
-Hermes is a frontend for the Argus validation framework. It allows users to easily run programme
-and dataset specific checks on an ad-hoc basis prior to or part of submitting a dataset for any 
-formal review process.
+Jive is a collection of components aimed at automating aspects of the RQA dataset review and
+validation process. Two of these components are Argus and Hermes.
 
-## What is Argus
+## What is Hermes?
+Hermes is a frontend web application for the Argus validation framework. It allows users to easily 
+run the programme and dataset specific checks built into Argus on an ad-hoc basis prior to 
+submitting a dataset for any formal review process.
+
+## What is Argus?
 Argus is designed to allow for the review and validation of different excel based datasets. 
 This is performed through the construction of a dataset schema and specifying a list of validation 
 rules that are required to be run against the data.
@@ -64,7 +68,7 @@ This separation is intentional. It means:
 dataset type
 - Rules and schemas can evolve independently
 
-### Argus and Hermes is Open Source
+## Argus and Hermes is Open Source
 
 Argus and Hermes is open source and available on GitHub. See the 
 [Argus code here](https://github.com/impact-initiatives/jive/tree/main/common/argus)

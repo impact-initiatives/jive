@@ -6,13 +6,29 @@ name: Deploy Hermes
 on:
   workflow_dispatch:
     inputs:
-      jive_version:
-        description: 'Jive version being deployed.'
+      release_tag:
+        description: 'Release tag in format "YYYYMMDDXX".'
         required: true
         type: string
+      # environment:
+      #   description: 'Target environment (maps to opentofu file).'
+      #   type: choice
+      #   options: [dev, test]
+      #   required: true
+  workflow_call:
+    inputs:
+      release_tag:
+        description: 'Release tag in format "YYYYMMDDXX".'
+        required: true
+        type: string
+      # environment:
+      #   description: 'Target environment (maps to opentofu file).'
+      #   type: choice
+      #   options: [dev, test]
+      #   required: true
 
 env:
-  JIVE_VERSION: ${{ inputs.jive_version || 'test'}}
+  JIVE_VERSION: ${{ inputs.release_tag || 'test'}}
 
 permissions:
   contents: read

@@ -49,7 +49,7 @@ page = st.navigation(
 LOCALES = {"en": "English"}  # , "fr": "Français"}
 
 st.sidebar.selectbox(
-    label=_("sidebar.language"),
+    label=f"🌏 {_('sidebar.language')}",
     options=list(LOCALES),
     format_func=lambda locale: LOCALES[locale],
     key=LANGUAGE_KEY,
