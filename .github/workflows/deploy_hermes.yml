@@ -43,4 +43,4 @@ jobs:
 
       - name: Deploy
         working-directory: ../deploy/apps/hermes
-        run: uvx  --from rsconnect-python rsconnect deploy streamlit --name posit-cloud --title "jive" --entrypoint src/hermes/streamlit_app.py 
+        run: uvx  --from rsconnect-python rsconnect deploy streamlit --name posit-cloud --title "jive" --entrypoint src/hermes/streamlit_app.py .
