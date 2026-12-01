@@ -50,19 +50,3 @@ repos:
     - id: actionlint
       args: ["-verbose", "-ignore", "^.*reusable workflow call \"\\$/.+ is not following the format .*$"]
 
-# - repo: https://github.com/astral-sh/uv-pre-commit
-#   rev: 0.13.9
-#   hooks:
-#     # Keep the Posit Connect Cloud requirements.txt of hermes in sync with its uv.lock
-#     - id: uv-export
-#       name: uv-export (hermes requirements.txt for Posit Connect Cloud)
-#       files: ^apps/hermes/(uv\.lock|pyproject\.toml)$
-#       args:
-#         - --project=apps/hermes
-#         - --locked
-#         - --no-hashes
-#         - --no-dev
-#         - --no-emit-project
-#         - --no-emit-local
-#         - --output-file=apps/hermes/src/hermes/requirements.txt
-#         - --quiet
