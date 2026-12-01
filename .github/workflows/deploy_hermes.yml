@@ -8,6 +8,9 @@ on:
         type: string
   pull_request:
 
+env:
+  JIVE_VERSION: ${{ inputs.jive_version || 'test'}}
+
 permissions:
   contents: read
 
@@ -46,7 +49,6 @@ jobs:
 
       - name: Deploy
         env:
-          JIVE_VERSION: ${{ inputs.jive_version }}
           JIVE_DOCUMENTATION: ${{ secrets.JIVE_DOCUMENTATION }}
           POSIT_HERMES_APP_ID: ${{ vars.POSIT_HERMES_APP_ID }}
 
