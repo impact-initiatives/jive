@@ -55,9 +55,11 @@ jobs:
         run: |
           uvx  --from rsconnect-python rsconnect \
           deploy streamlit \
-          --app-id $POSIT_HERMES_APP_ID  \
+          
           --name cloud \
           --title "jive" \
           --entrypoint src/hermes/streamlit_app.py . \
           -E "JIVE_VERSION=$JIVE_VERSION" \
           -E "JIVE_DOCUMENTATION=$JIVE_DOCUMENTATION"
+
+# --app-id $POSIT_HERMES_APP_ID  \
