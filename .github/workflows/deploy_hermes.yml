@@ -22,17 +22,15 @@ jobs:
       - name: Sync environment
         run: uv sync --locked
 
-      - name: Export requirements for deployment
-        run: uv export --format requirements-txt --no-hashes --no-dev --output-file=requirements.txt
-
-      - name: Assemble deployment tree
+      - name: Stage vendored dependencies
         run: |
-          mkdir -p ../deploy/apps ../deploy/common
-          rsync -a --exclude='.venv/' --exclude='__pycache__/' ./ ../deploy/apps/hermes/
-          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/argus       ../deploy/common/
-          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/argus_schemas       ../deploy/common/
-          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/jive_i18n   ../deploy/common/
-          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/jive_logging ../deploy/common/
+          mkdir -p vendor
+          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/argus         vendor/
+          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/argus_schemas vendor/
+          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/jive_i18n     vendor/
+          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/jive_logging  vendor/
+          uv export --format requirements-txt --no-hashes --no-dev -o requirements.txt
+          sed -i 's|-e \.\./\.\./common/|-e ./vendor/|' requirements.txt
 
       - name: Register Posit Cloud server
         env:
