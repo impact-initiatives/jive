@@ -11,7 +11,7 @@ dependencies = [
     "argus",
     "pydantic>=2.14.4",
     "xlsxwriter>=3.3.4",
-    "jive_i18n"
+    "jive_i18n",
 ]
 
 [dependency-groups]

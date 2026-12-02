@@ -1,5 +1,3 @@
-"""Per-validator findings with severity/rule filters, search, and CSV export."""
-
 import io
 import re
 
@@ -9,16 +7,14 @@ import xlsxwriter
 from argus.orchestrator.output_models import ValidatorResponse
 from argus.validators.base import SeverityLevel, ValidationResult
 
-from hermes.common import (
-    FOCUS_RULE_KEY,
-    SEVERITY_ORDER,
+from hermes.common.data import (
     ValidationData,
-    build_severity_badge,
     get_item_frame,
     get_validator_items,
     load_session_results,
-    render_rule_help,
 )
+from hermes.common.docs import render_rule_help
+from hermes.config import FOCUS_RULE_KEY, SEVERITY_ORDER, build_severity_badge
 
 st.title("Results Details")
 

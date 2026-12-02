@@ -5,14 +5,10 @@ import re
 import streamlit as st
 
 from hermes.common import (
-    SEVERITY_HELP,
-    SEVERITY_ORDER,
-    build_rules_index,
     build_severity_badge,
-    load_readme,
-    load_rule_doc,
-    rule_display,
 )
+from hermes.common.docs import build_rules_index, load_readme, load_rule_doc, rule_display
+from hermes.config import SEVERITY_HELP, SEVERITY_ORDER
 
 # --- overview readme
 

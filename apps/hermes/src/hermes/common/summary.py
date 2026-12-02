@@ -1,0 +1,261 @@
+import contextlib
+from datetime import datetime
+from typing import Any
+
+import polars as pl
+import streamlit as st
+from argus.orchestrator.output_models import PipelineResponse
+from argus.validators.base import SeverityLevel
+
+from hermes.common.data import (
+    ValidationData,
+    get_validator_items,
+    render_message_groups,
+    severity_message_groups,
+    validator_messages,
+)
+from hermes.common.docs import render_rule_help
+from hermes.config import (
+    ACTIONABLE_ISSUES,
+    FOCUS_RULE_KEY,
+    RESULTS_PAGE,
+    SEVERITY_HELP,
+    SEVERITY_ICON,
+    VALIDATOR_CRITICAL_ISSUES,
+    build_severity_badge,
+    sort_severities,
+)
+
+
+def render_critical_issues(results: PipelineResponse) -> None:
+    """Builds one card per rule where the rule result is reported as
+    a an entry VALIDATOR_CRITICAL_FAILURES
+
+    If a rule is run multiple times and reports critical failures
+    the messages are consolidated.
+
+    """
+
+    # turn results into a dict of rules, results and messages
+    critical_validator_responses: dict[str, dict[str, Any]] = {}
+    for severity, validator in get_validator_items(results):
+        if validator.result not in VALIDATOR_CRITICAL_ISSUES:
+            continue
+        entry = critical_validator_responses.setdefault(
+            validator.name, {"severities": [], "result_names": [], "messages": []}
+        )
+        if severity not in entry["severities"]:
+            entry["severities"].append(severity)
+        result_name = validator.result.name
+        if result_name not in entry["result_names"]:
+            entry["result_names"].append(result_name)
+        for message in validator_messages(validator):
+            if message not in entry["messages"]:
+                entry["messages"].append(message)
+
+    # only display the section if there are issues
+    if not critical_validator_responses:
+        return
+
+    st.subheader("Critical Issues")
+    st.text(
+        f"These {len(critical_validator_responses)} issues can prevent validation rules from"
+        + " running. Address these issues and re-run the validation process."
+    )
+
+    # build the cards
+    for rule_name, entry in critical_validator_responses.items():
+        icons = " · ".join(build_severity_badge(severity) for severity in entry["severities"])
+        result_names = " / ".join(entry["result_names"])
+        heading = f"{icons} **{rule_name}** — reported `{result_names}`"
+        render_summary_card(
+            heading,
+            rule_name,
+            f"failure_details_{rule_name}",
+            [(entry["severities"][0], entry["messages"])] if entry["messages"] else [],
+            "No validator-level messages were recorded.",
+        )
+
+
+def render_summary(data: ValidationData) -> None:
+    """Render the full results summary: status banner, context line, KPI strip,
+    validator-failure section, per-rule roll-up, and passed-checks paragraph."""
+    results = data.response
+
+    #  status banner
+    if results.success:
+        st.success("✅ **JIVE VALIDATION PASSED**")
+    else:
+        st.error("❌ **JIVE VALIDATION FAILED**")
+
+    #  context line
+    metadata = results.metadata
+    validated_at = ""
+    if metadata.validation_date:
+        with contextlib.suppress(ValueError):
+            validated_at = datetime.fromisoformat(metadata.validation_date).strftime(
+                "%Y-%m-%d %H:%M:%S"
+            )
+
+    st.caption(
+        f"File: **{metadata.file_name}** · "
+        f"Programme: **{metadata.programme_type}** · "
+        f"Output: **{metadata.output_type}** · "
+        f"Validated: {validated_at}"
+    )
+
+    #  counts grouped by result severity
+    frame = data.validators_frame
+    actionable_rows = frame.filter(
+        pl.col("severity").is_in([severity.value for severity in ACTIONABLE_ISSUES])
+    )
+    actionable_rules = set(actionable_rows["rule"].to_list())
+    passed_rules = sorted(
+        set(
+            frame.filter(
+                (pl.col("severity") == "passed") & (~pl.col("rule").is_in(actionable_rules))
+            )["rule"].to_list()
+        )
+    )
+
+    #  KPI strip
+    kpi_order = [
+        SeverityLevel.ADMIN_ERROR,
+        SeverityLevel.ERROR,
+        SeverityLevel.WARNING,
+        SeverityLevel.PASSED,
+    ]
+    grouped = actionable_rows.group_by("severity").agg(pl.col("failed_checks").sum())
+    failed_counts = dict(zip(grouped["severity"], grouped["failed_checks"], strict=False))
+
+    metric_values = {**failed_counts, "passed": len(passed_rules)}
+    metric_columns = st.columns(len(kpi_order))
+    for column, severity in zip(metric_columns, kpi_order, strict=False):
+        # column.markdown(f"{SEVERITY_ICON_BADGE[severity]}")
+        column.metric(
+            label=f"{build_severity_badge(severity)}",
+            value=f"{metric_values.get(severity.value, 0):,}",
+            help=SEVERITY_HELP[severity],
+        )
+
+    #  failing validators and issue roll-up
+    render_critical_issues(results)
+    render_issue_summary(frame, results)
+
+    # show passed checks
+    if passed_rules:
+        st.markdown(
+            f"*{len(passed_rules)} core quality checks passed successfully ✅ "
+            f"({', '.join(passed_rules)}).*"
+        )
+    else:
+        st.markdown("*No core checks passed.*")
+
+
+def render_summary_card(
+    heading: str,
+    rule_name: str,
+    button_key: str,
+    message_groups: list[tuple[SeverityLevel, list[str]]],
+    empty_caption: str,
+) -> None:
+    """Bordered card with a heading, the rule's help button, and a button that
+    opens the results page filtered to the rule."""
+    with st.container(border=True):
+        heading_column, help_column, link_column = st.columns(
+            [4, 1.5, 1.5], vertical_alignment="center"
+        )
+        heading_column.markdown(heading)
+        with help_column:
+            render_rule_help(rule_name)
+        with link_column:
+            if st.button("View details →", key=button_key, use_container_width=True):
+                st.session_state[FOCUS_RULE_KEY] = rule_name
+                st.switch_page(RESULTS_PAGE)
+        render_message_groups(message_groups, empty_caption)
+
+
+def render_issue_summary(frame: pl.DataFrame, results: PipelineResponse) -> None:
+    """Builds an issues summary table. Has one row per rule which consolidates
+    all the issues, severities generated by that rule. only lists
+    ACTIONABLE_ISSUES severities
+
+    Contains a row selection option which reveals more details below the table
+
+    """
+
+    # check if there are any issues to display
+    actionable_validator_responses = frame.filter(
+        pl.col("severity").is_in([severity.value for severity in ACTIONABLE_ISSUES])
+    )
+    if actionable_validator_responses.height == 0:
+        return
+
+    st.subheader("Summary Of Validation Issues")
+
+    consolidate_issues_df = (
+        actionable_validator_responses.group_by("rule")
+        .agg(
+            pl.col("failed_checks").sum().alias("failed_checks"),
+            pl.col("issues").sum().alias("issues_found"),
+            pl.col("severity").min().alias("most_severe"),
+            pl.col("severity").unique().alias("severities"),
+        )
+        .sort("most_severe", "rule")
+    )
+
+    # join severities for the issues
+    severity_labels = [
+        " ".join(
+            SEVERITY_ICON[severity]
+            for severity in sort_severities(SeverityLevel(value) for value in values)
+        )
+        for values in consolidate_issues_df["severities"].to_list()
+    ]
+
+    # issues to display
+    display_df = (
+        consolidate_issues_df.with_columns(pl.Series("severity_label", severity_labels))
+        .select(
+            ["rule", "severity_label", "failed_checks", "issues_found", "most_severe", "severities"]
+        )
+        .with_row_index("_row")
+    )
+
+    # display issues
+    selection = st.dataframe(
+        display_df.drop("_row", "most_severe", "severities"),
+        width="stretch",
+        hide_index=True,
+        selection_mode="single-row",
+        on_select="rerun",
+        key="issue_summary_selection",
+        column_config={
+            "rule": st.column_config.TextColumn("Rule", width="large"),
+            "severity_label": st.column_config.TextColumn("Severity"),
+            "failed_checks": st.column_config.NumberColumn("Failed Checks"),
+            "issues_found": st.column_config.NumberColumn("Issues Found"),
+        },
+    )
+
+    # check if a row is selected
+    selected_rows = selection.get("selection", {}).get("rows", [])
+    if not selected_rows:
+        st.caption("Select a row above to see its messages and open the results view.")
+        return
+
+    # display the details of the selected row
+    picked = display_df.row(int(selected_rows[0]), named=True)
+    severities = sort_severities(SeverityLevel(value) for value in picked["severities"])
+    icon = f"{build_severity_badge(severities[0])} " if len(severities) == 1 else ""
+    heading = (
+        f"{icon} **{picked['rule']}** — "
+        f"{picked['failed_checks']} failed check(s), {picked['issues_found']} issue(s)"
+    )
+    render_summary_card(
+        heading,
+        picked["rule"],
+        "issue_summary_drilldown",
+        severity_message_groups(results, picked["rule"]),
+        "This rule produced no messages.",
+    )

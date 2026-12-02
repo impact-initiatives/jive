@@ -2,12 +2,14 @@
 
 import streamlit as st
 
-from hermes.common import (
-    RESULTS_PAGE,
+from hermes.common.data import (
     SESSION_KEY,
     load_session_results,
-    render_summary,
     run_pipeline,
+)
+from hermes.common.summary import render_summary
+from hermes.config import (
+    RESULTS_PAGE,
 )
 from hermes.i18n import _, current_locale
 
@@ -56,6 +58,7 @@ if (
 # print the summary
 
 stored_results = load_session_results()
+
 if stored_results is not None:
     render_summary(stored_results)
     with st.bottom:
