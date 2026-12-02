@@ -121,8 +121,12 @@ def result_matches(validator: ValidatorResponse, result: ValidationResult, regex
     returns true."""
     if re.search(regex, result.message):
         return True
-    frame = get_item_frame(stored, validator, result)
-    return frame is not None and frame_contains(frame, regex)
+    if stored is not None:
+        # only have this to stop linting error as page wont load if stored is none at start of page
+        frame = get_item_frame(stored, validator, result)
+        return frame is not None and frame_contains(frame, regex)
+    else:
+        return False
 
 
 #  visible validators, in severity order

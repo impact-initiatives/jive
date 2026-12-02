@@ -167,13 +167,13 @@ def get_result_items(
             yield result.severity, validator, result
 
 
-def validator_messages(validator: ValidatorResponse) -> list[str]:
-    """Deduplicated, order-preserving messages across a validator's results."""
-    unique: list[str] = []
+def get_validator_messages(validator: ValidatorResponse) -> list[str]:
+    """Gets all validator response messages from details."""
+    messages: list[str] = []
     for result in validator.details:
-        if result.message and result.message not in unique:
-            unique.append(result.message)
-    return unique
+        if result.message and result.message not in messages:
+            messages.append(result.message)
+    return messages
 
 
 def render_message_groups(

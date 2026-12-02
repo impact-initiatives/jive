@@ -10,9 +10,9 @@ from argus.validators.base import SeverityLevel
 from hermes.common.data import (
     ValidationData,
     get_validator_items,
+    get_validator_messages,
     render_message_groups,
     severity_message_groups,
-    validator_messages,
 )
 from hermes.common.docs import render_rule_help
 from hermes.config import (
@@ -49,7 +49,7 @@ def render_critical_issues(results: PipelineResponse) -> None:
         result_name = validator.result.name
         if result_name not in entry["result_names"]:
             entry["result_names"].append(result_name)
-        for message in validator_messages(validator):
+        for message in get_validator_messages(validator):
             if message not in entry["messages"]:
                 entry["messages"].append(message)
 
