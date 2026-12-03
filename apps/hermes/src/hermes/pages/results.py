@@ -15,19 +15,20 @@ from hermes.common.data import (
 )
 from hermes.common.docs import render_rule_help
 from hermes.config import FOCUS_RULE_KEY, SEVERITY_ORDER, build_severity_badge
+from hermes.i18n import _
 
-st.title("Results Details")
+st.title(f"{_('results.title')}")
 
 validation_data: ValidationData | None = load_session_results()
 if validation_data is None:
-    st.info("No validation results yet. Validate a dataset on the main page first.")
+    st.info(f"{_('results.no_validation')}")
     st.stop()
 
 # --- findings: one per validator, results grouped by their own severity
 
 validator_responses = list(get_validator_items(validation_data.response))
 if not validator_responses:
-    st.success("The validation process produced no results to display.")
+    st.success(f"{_('results.no_results')}")
     st.stop()
 
 total_rows = sum(
@@ -36,9 +37,7 @@ total_rows = sum(
     for result in validator.details
 )
 st.caption(
-    f"{len(validator_responses)} result(s), {total_rows} detail row(s) in total. "
-    "Each section is one validator response: its messages and detail rows "
-    "are inside."
+    f"{_('results.summary', count_responses=len(validator_responses), total_rows=total_rows)}"
 )
 
 #  page filters
@@ -79,7 +78,7 @@ if pending_rule is not None and pending_rule in rule_options:
 
 # page filters
 severities = st.multiselect(
-    "Severities",
+    f"{_('results.severity_filter')}",
     options=list(severity_rank),
     default=default_severity,
     key="severity_filter",
@@ -87,7 +86,7 @@ severities = st.multiselect(
     args=("severity_filter",),
 )
 rules = st.multiselect(
-    "Rules",
+    f"{_('results.rule_filter')}",
     options=rule_options,
     default=[],
     key="rules_filter",
@@ -95,7 +94,7 @@ rules = st.multiselect(
     args=("rules_filter",),
 )
 search = st.text_input(
-    "Search messages and detail values",
+    f"{_('results.search_filter')}",
     placeholder="e.g. column name…",
     key="search_filter",
     on_change=_save_filter_state,
@@ -192,7 +191,7 @@ for bucket_severity, validator_response in validator_responses:
         filtered_validator_response_groups.sort(key=lambda group: SEVERITY_ORDER.index(group[0]))
         visible_validator_responses.append((validator_response, filtered_validator_response_groups))
 
-st.markdown(f"**{len(visible_validator_responses)}** finding(s) match the current filters.")
+st.markdown(f"{_('results.search_result', count=len(visible_validator_responses))}")
 
 # Display the results. one expander per validator, messages labelled with their severity
 
@@ -207,10 +206,7 @@ for validator_response, filtered_validator_response_groups in visible_validator_
     with st.expander(f"{validator_response.name} -- {severity_summary}"):
         render_rule_help(validator_response.name)
         if not any(results for _, results in filtered_validator_response_groups):
-            st.caption(
-                f"This validator reported `{validator_response.result.name}`; it has no row-level"
-                + " findings."
-            )
+            st.caption(f"{_('results.response_no_details', result=validator_response.result.name)}")
             continue
         for severity, results in filtered_validator_response_groups:
             # for each severity grouping in the parent
@@ -220,7 +216,7 @@ for validator_response, filtered_validator_response_groups in visible_validator_
 
                 result_details_df = get_item_frame(validation_data, validator_response, result)
                 if result_details_df is None:
-                    st.caption("This result has no further details.")
+                    st.caption(f"{_('results.result_no_details')}")
                 else:
                     st.dataframe(
                         result_details_df,
@@ -290,7 +286,7 @@ if visible_validator_responses:
     workbook.close()
     excel_buffer.seek(0)
     st.download_button(
-        "Download filtered results (Excel)",
+        f"{_('results.download')}",
         data=excel_buffer.getvalue(),
         file_name="hermes_validation_results.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

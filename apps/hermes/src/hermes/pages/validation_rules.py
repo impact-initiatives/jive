@@ -3,9 +3,21 @@
 import re
 
 import streamlit as st
+from argus.validators.base import SeverityLevel
 
 from hermes.common.docs import build_rules_index, load_readme, load_rule_document, rule_display
-from hermes.config import SEVERITY_HELP, SEVERITY_ORDER, build_severity_badge
+from hermes.config import SEVERITY_ORDER, build_severity_badge
+from hermes.i18n import _
+
+# severtiy descriptions
+SEVERITY_HELP: dict[SeverityLevel, str] = {
+    SeverityLevel.ADMIN_ERROR: _("severity.admin_error"),
+    SeverityLevel.ERROR: _("severity.error"),
+    SeverityLevel.WARNING: _("severity.warning"),
+    SeverityLevel.INFO: _("severity.info"),
+    SeverityLevel.ADMIN_INFO: _("severity.admin_info"),
+    SeverityLevel.PASSED: _("severity.passed"),
+}
 
 # --- overview readme
 
@@ -14,17 +26,17 @@ if readme:
     st.markdown(readme)
 
 
-st.markdown("**Validation Result Severities**")
+st.markdown(f"**{_('rules.severities')}**")
 for severity in SEVERITY_ORDER:
     st.markdown(f"{build_severity_badge(severity)} - {SEVERITY_HELP[severity]}")
 
 # --- search
 
-search_text = st.text_input("Search rule documentation", placeholder="e.g. rule name…")
+search_text = st.text_input(f"{_('rules.search')}", placeholder="e.g. rule name…")
 
 index = build_rules_index()
 if not index:
-    st.info("No rule documentation found.")
+    st.info(f"{_('rules.not_found')}")
     st.stop()
 
 # --- filtering
@@ -73,7 +85,7 @@ for folder, names in sorted(index.items()):
         visible_documentation_sections[folder] = matched_documentation
 
 if search_text and not visible_documentation_sections:
-    st.info(f"No rule documentation matches “{search_text}”.")
+    st.info(f"{_('rules.search_not_found', search_text=search_text)}")
     st.stop()
 
 # --- table of contents
@@ -91,7 +103,7 @@ st.markdown("\n".join(table_of_contents))
 for folder, matched_documentation in visible_documentation_sections.items():
     title, anchor = section_display(folder)
     st.header(title, anchor=anchor)
-    _, readme_body = rule_display(title, load_readme(folder))
+    _name, readme_body = rule_display(title, load_readme(folder))
     if readme_body:
         st.markdown(readme_body)
     st.divider()
@@ -100,5 +112,5 @@ for folder, matched_documentation in visible_documentation_sections.items():
         if body:
             st.markdown(body)
         else:
-            st.caption("No documentation file found for this rule.")
+            st.caption(f"{_('rules.rule_not_found')}")
         st.divider()

@@ -1,11 +1,12 @@
 import streamlit as st
 
 from hermes.config import get_settings
+from hermes.i18n import _
 
 settings = get_settings()
 
-st.title("Programme Documentation")
-st.markdown("Resources related to programmes and their dataset requirements.")
+st.title(f"{_('programme.title')}")
+st.markdown(f"{_('programme.description')}")
 st.divider()
 
 # loads readmes and other markdown files stored in argus docs

@@ -19,12 +19,13 @@ from hermes.config import (
     ACTIONABLE_ISSUES,
     FOCUS_RULE_KEY,
     RESULTS_PAGE,
-    SEVERITY_HELP,
     SEVERITY_ICON,
     VALIDATOR_CRITICAL_ISSUES,
     build_severity_badge,
     sort_severities,
 )
+from hermes.i18n import _
+from hermes.pages.validation_rules import SEVERITY_HELP
 
 
 def render_critical_issues(results: PipelineResponse) -> None:
@@ -57,11 +58,8 @@ def render_critical_issues(results: PipelineResponse) -> None:
     if not critical_validator_responses:
         return
 
-    st.subheader("Critical Issues")
-    st.text(
-        f"These {len(critical_validator_responses)} issues can prevent validation rules from"
-        + " running. Address these issues and re-run the validation process."
-    )
+    st.subheader(f"{_('summary.critical_title')}")
+    st.text(f"{_('summary.critical_description', count=len(critical_validator_responses))}")
 
     # build the cards
     for rule_name, entry in critical_validator_responses.items():
@@ -73,7 +71,7 @@ def render_critical_issues(results: PipelineResponse) -> None:
             rule_name,
             f"failure_details_{rule_name}",
             [(entry["severities"][0], entry["messages"])] if entry["messages"] else [],
-            "No validator-level messages were recorded.",
+            f"{_('summary.validator_no_messages')}",
         )
 
 
@@ -84,9 +82,9 @@ def render_summary(data: ValidationData) -> None:
 
     #  status banner
     if results.success:
-        st.success("✅ **JIVE VALIDATION PASSED**")
+        st.success(f"✅ **JIVE {_('summary.validation_passed')}**")
     else:
-        st.error("❌ **JIVE VALIDATION FAILED**")
+        st.error(f"❌ **JIVE {_('summary.validation_failed')}**")
 
     #  context line
     metadata = results.metadata
@@ -145,11 +143,11 @@ def render_summary(data: ValidationData) -> None:
     # show passed checks
     if passed_rules:
         st.markdown(
-            f"*{len(passed_rules)} core quality checks passed successfully ✅ "
-            f"({', '.join(passed_rules)}).*"
+            f"*{_('summary.count_passed', count=len(passed_rules))} ✅"
+            + f" ({', '.join(passed_rules)}).*"
         )
     else:
-        st.markdown("*No core checks passed.*")
+        st.markdown(f"*{_('summary.no_passed')}*")
 
 
 def render_summary_card(
@@ -169,7 +167,9 @@ def render_summary_card(
         with help_column:
             render_rule_help(rule_name)
         with link_column:
-            if st.button("View details →", key=button_key, use_container_width=True):
+            if st.button(
+                f"{_('summary.view_details_button')} →", key=button_key, use_container_width=True
+            ):
                 st.session_state[FOCUS_RULE_KEY] = rule_name
                 st.switch_page(RESULTS_PAGE)
         render_message_groups(message_groups, empty_caption)
@@ -191,7 +191,7 @@ def render_issue_summary(data: pl.DataFrame, results: PipelineResponse) -> None:
     if actionable_validator_responses.height == 0:
         return
 
-    st.subheader("Summary Of Validation Issues")
+    st.subheader(f"{_('summary.summary_title')}")
 
     consolidate_issues_df = (
         actionable_validator_responses.group_by("rule")
@@ -241,7 +241,7 @@ def render_issue_summary(data: pl.DataFrame, results: PipelineResponse) -> None:
     # check if a row is selected
     selected_rows = selection.get("selection", {}).get("rows", [])
     if not selected_rows:
-        st.caption("Select a row above to see its messages and open the results view.")
+        st.caption(f"{_('summary.select_summary')}")
         return
 
     # display the details of the selected row
@@ -257,5 +257,5 @@ def render_issue_summary(data: pl.DataFrame, results: PipelineResponse) -> None:
         picked["rule"],
         "issue_summary_drilldown",
         severity_message_groups(results, picked["rule"]),
-        "This rule produced no messages.",
+        f"{_('summary.rule_no_messages')}",
     )

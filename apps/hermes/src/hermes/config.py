@@ -59,17 +59,7 @@ SEVERITY_BADGE_COLOR: dict[SeverityLevel, str] = {
     SeverityLevel.ADMIN_INFO: "gray",
     SeverityLevel.PASSED: "green",
 }
-# severtiy descriptions
-SEVERITY_HELP: dict[SeverityLevel, str] = {
-    SeverityLevel.ADMIN_ERROR: "Application errors or schema design errors. Report these errors.",
-    SeverityLevel.ERROR: "Critical errors from the validation process related to the dataset that"
-    + " should be reviewed and addressed.",
-    SeverityLevel.WARNING: "Warnings from the validation process. Review and evaluate.",
-    SeverityLevel.INFO: "Information for user awareness.",
-    SeverityLevel.ADMIN_INFO: "Information about internal processes that could be useful for"
-    + " investigations/debugging.",
-    SeverityLevel.PASSED: "Validation rule that passed without any errors or warnings.",
-}
+
 # issues to display in the critical issues section on the summary page
 VALIDATOR_CRITICAL_ISSUES: frozenset[ValidatorResult] = frozenset(
     {
