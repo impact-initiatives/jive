@@ -17,8 +17,8 @@ VALIDATORS_FOLDER = "validators"
 _RULES_DIR = resources.files("argus") / "../docs"
 
 
-def _rule_doc_candidates(rule_name: str, locale: str) -> list[Traversable]:
-    """All locations one locale might hold a rule's doc in: the validators
+def _find_rule_documentation(rule_name: str, locale: str) -> list[Traversable]:
+    """All locations one locale might hold a rule's document in: the validators
     root, then every section subdirectory."""
     validators_dir = _RULES_DIR / locale / VALIDATORS_FOLDER
     candidates = [validators_dir / f"{rule_name}.md"]
@@ -31,28 +31,28 @@ def _rule_doc_candidates(rule_name: str, locale: str) -> list[Traversable]:
 
 
 @cache
-def _load_rule_doc(rule_name: str, locale: str) -> str | None:
-    """Cached doc lookup for one (rule, locale) pair."""
-    for candidate in _rule_doc_candidates(rule_name, locale):
+def _load_rule_document(rule_name: str, locale: str) -> str | None:
+    """Cached document lookup for one (rule, locale) pair."""
+    for candidate in _find_rule_documentation(rule_name, locale):
         if candidate.is_file():
             return candidate.read_text(encoding="utf-8")
     return None
 
 
-def load_rule_doc(rule_name: str) -> str | None:
-    """Load a rule's doc in the current locale, falling back to the fallback locale."""
+def load_rule_document(rule_name: str) -> str | None:
+    """Load a rule's document in the current locale, falling back to the fallback locale."""
     locale = current_locale()
-    doc = _load_rule_doc(rule_name, locale)
+    doc = _load_rule_document(rule_name, locale)
     if doc is not None:
         return doc
     fallback = settings.fallback_locale
-    return None if locale == fallback else _load_rule_doc(rule_name, fallback)
+    return None if locale == fallback else _load_rule_document(rule_name, fallback)
 
 
 def render_rule_help(rule_name: str) -> None:
     """'Adds a pop over button to display the rules documentation.
     Displays nothing when there is no documentation."""
-    doc = load_rule_doc(rule_name)
+    doc = load_rule_document(rule_name)
     if doc is None:
         return
     with st.popover("ℹ️ About this rule"):
@@ -86,6 +86,7 @@ def load_readme(folder: str = "") -> str | None:
 
 @cache
 def build_rules_index() -> dict[str, list[str]]:
+    """Find all the validation rule documentation"""
     locale_root = _RULES_DIR / settings.fallback_locale / VALIDATORS_FOLDER
     index: dict[str, list[str]] = {}
     for entry in sorted(locale_root.iterdir(), key=lambda item: item.name):
@@ -104,13 +105,14 @@ def build_rules_index() -> dict[str, list[str]]:
     return index
 
 
-def rule_display(name: str, doc: str | None) -> tuple[str, str | None]:
-    """(title, body) where title prefers the doc's own first heading."""
-    if not doc:
-        return name, doc
-    match = _FIRST_HEADING.search(doc)
+def rule_display(name: str, document: str | None) -> tuple[str, str | None]:
+    """Get name and document for a rule. If the document has its own heading
+    that is returned as the title."""
+    if not document:
+        return name, document
+    match = _FIRST_HEADING.search(document)
     if not match:
-        return name, doc
+        return name, document
     title = match.group(1).strip()
-    body = (doc[: match.start()] + doc[match.end() :]).lstrip("\n")
+    body = (document[: match.start()] + document[match.end() :]).lstrip("\n")
     return title, body

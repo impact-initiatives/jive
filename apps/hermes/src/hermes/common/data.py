@@ -84,11 +84,13 @@ def build_validator_response_summary(response: PipelineResponse) -> pl.DataFrame
 
 
 def _expand_details(details: dict[str, Any] | None) -> dict[str, list[str]]:
-    """Expand one item's details into columns of string lists.
+    """Turn one item's details dict into columns for a detail dataframe
 
-    List values explode to one element per row; scalar values become a
-    single row under their key. Columns are padded to a common height
-    afterwards by :func:`_pad_columns`.
+    Non-empty list values expand to one row per element (a column of
+    row-level findings); everything else — scalars, None, and empty
+    lists — becomes a single cell holding its string representation.
+    Columns may therefore have different lengths, which _pad_columns
+    evens out afterwards.
     """
     columns: dict[str, list[str]] = {}
     if not details:
@@ -102,7 +104,8 @@ def _expand_details(details: dict[str, Any] | None) -> dict[str, list[str]]:
 
 
 def _pad_columns(columns: dict[str, list[str]]) -> dict[str, list[str]]:
-    """Pad all columns to the same height so they can form a DataFrame."""
+    """Pad all columns to the same height so they can form a DataFrame.
+    Having different heights is unlikely given how argus works but just here for saftey"""
     height = max(len(values) for values in columns.values())
     return {key: values + [""] * (height - len(values)) for key, values in columns.items()}
 
@@ -149,8 +152,8 @@ def get_item_frame(
 ) -> pl.DataFrame | None:
     """The precomputed detail frame for one result, or None.
 
-    Matches by identity, which is safe: within a session the results page
-    reads the very objects stored under SESSION_KEY.
+    Matches by identity: within a session the results page
+    reads the objects stored under SESSION_KEY.
     """
     for index, candidate in enumerate(validator.details):
         if candidate is result:

@@ -20,12 +20,13 @@ def get_settings() -> Settings:
     return Settings()
 
 
-#: Path of the results page, opened by the drill-down buttons on the summary page.
+# Path of the results page, opened by the buttons on the summary page.
 RESULTS_PAGE = "pages/results.py"
-#: Written on the summary page when a rule is selected; read and popped by
-#: the results page to pre-filter the rules widget.
+# Written on the summary page when a rule is selected; used by
+# the results page to pre-filter the rules widget.
 FOCUS_RULE_KEY = "results_focus_rule"
 
+# order that severities should be displayed
 SEVERITY_ORDER: list[SeverityLevel] = [
     SeverityLevel.ADMIN_ERROR,
     SeverityLevel.ERROR,
@@ -34,11 +35,13 @@ SEVERITY_ORDER: list[SeverityLevel] = [
     SeverityLevel.ADMIN_INFO,
     SeverityLevel.PASSED,
 ]
+# severitites to display on the summary page
 ACTIONABLE_ISSUES: list[SeverityLevel] = [
     SeverityLevel.ADMIN_ERROR,
     SeverityLevel.ERROR,
     SeverityLevel.WARNING,
 ]
+# icons for severities
 SEVERITY_ICON: dict[SeverityLevel, str] = {
     SeverityLevel.ADMIN_ERROR: "🔥 Admin Error",
     SeverityLevel.ERROR: "❌ Error",
@@ -47,6 +50,7 @@ SEVERITY_ICON: dict[SeverityLevel, str] = {
     SeverityLevel.ADMIN_INFO: "ℹ️ Admin Info",
     SeverityLevel.PASSED: "✅ Passed",
 }
+# badge colour for severities
 SEVERITY_BADGE_COLOR: dict[SeverityLevel, str] = {
     SeverityLevel.ERROR: "red",
     SeverityLevel.ADMIN_ERROR: "violet",
@@ -55,6 +59,7 @@ SEVERITY_BADGE_COLOR: dict[SeverityLevel, str] = {
     SeverityLevel.ADMIN_INFO: "gray",
     SeverityLevel.PASSED: "green",
 }
+# severtiy descriptions
 SEVERITY_HELP: dict[SeverityLevel, str] = {
     SeverityLevel.ADMIN_ERROR: "Application errors or schema design errors. Report these errors.",
     SeverityLevel.ERROR: "Critical errors from the validation process related to the dataset that"
@@ -65,6 +70,7 @@ SEVERITY_HELP: dict[SeverityLevel, str] = {
     + " investigations/debugging.",
     SeverityLevel.PASSED: "Validation rule that passed without any errors or warnings.",
 }
+# issues to display in the critical issues section on the summary page
 VALIDATOR_CRITICAL_ISSUES: frozenset[ValidatorResult] = frozenset(
     {
         ValidatorResult.MISSING_COMPONENTS,
@@ -81,18 +87,21 @@ _RESULT_BUCKETS: list[tuple[SeverityLevel, str]] = [
 ]
 
 
-# --- severity model --------------------------------------------------------------
-
-
-#: Validator-level outcomes that get their own section on the summary page.
-#: (severity, PipelineResponse attribute) pairs covering every result bucket.
 def sort_severities(severities: Iterable[SeverityLevel]) -> list[SeverityLevel]:
     """Sort severities into SEVERITY_ORDER order."""
     return sorted(severities, key=SEVERITY_ORDER.index)
 
 
 def build_severity_badge(severity: SeverityLevel, extra_text: str | None = None) -> str:
-    """Markdown badge for one severity, with optional extra text inside it."""
+    """Markdown badge for one severity, with optional extra text inside it.
+
+    Args:
+        severity (SeverityLevel): Argus validation result severity level
+        extra_text (str | None, optional): text to add to badge. Defaults to None.
+
+    Returns:
+        str: streamlit badge string
+    """
     color = SEVERITY_BADGE_COLOR[severity]
     label = f"{SEVERITY_ICON[severity]} {extra_text}" if extra_text else SEVERITY_ICON[severity]
     return f":{color}-badge[{label}]"
