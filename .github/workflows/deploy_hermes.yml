@@ -1,0 +1,83 @@
+# TODO: support test and prod environments?
+# integrate into deploy_infrastructure
+
+
+name: Deploy Hermes
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag in format "YYYYMMDDXX".'
+        required: true
+        type: string
+      # environment:
+      #   description: 'Target environment (maps to opentofu file).'
+      #   type: choice
+      #   options: [dev, test]
+      #   required: true
+  workflow_call:
+    inputs:
+      release_tag:
+        description: 'Release tag in format "YYYYMMDDXX".'
+        required: true
+        type: string
+      # environment:
+      #   description: 'Target environment (maps to opentofu file).'
+      #   type: choice
+      #   options: [dev, test]
+      #   required: true
+
+env:
+  JIVE_VERSION: ${{ inputs.release_tag || 'test'}}
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./apps/hermes
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false      
+
+      - uses: astral-sh/setup-uv@v10.3.3
+
+      - name: Sync environment
+        run: uv sync --locked
+
+      - name: Stage dependencies
+        run: |
+          mkdir -p app
+          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/argus        app/
+          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/argus_schemas app/
+          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/jive_i18n    app/
+          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/jive_logging app/
+          uv export --format requirements-txt --no-hashes --no-dev --no-emit-project -o requirements.txt
+          grep -Ev '^(-e|\.)' requirements.txt > requirements.clean && mv requirements.clean requirements.txt
+
+      - name: Register Posit Cloud server
+        env:
+          CONNECT_CLOUD_CLIENT_ID: ${{ secrets.POSIT_CLIENT_ID }}
+          CONNECT_CLOUD_CLIENT_SECRET: ${{ secrets.POSIT_CLIENT_SECRET }}
+          POSIT_ACCOUNT: ${{ secrets.POSIT_ACCOUNT }}
+        run: uvx --from rsconnect-python rsconnect add --connect-cloud --name cloud --account "$POSIT_ACCOUNT"  
+
+      - name: Deploy
+        env:
+          JIVE_DOCUMENTATION: ${{ secrets.JIVE_DOCUMENTATION }}
+          POSIT_HERMES_APP_ID: ${{ vars.POSIT_HERMES_APP_ID }}
+
+        run: |
+          uvx  --from rsconnect-python rsconnect \
+          deploy streamlit \
+          --app-id $POSIT_HERMES_APP_ID  \
+          --name cloud \
+          --title "hermes" \
+          --entrypoint src/hermes/streamlit_app.py . \
+          -E "JIVE_VERSION=$JIVE_VERSION" \
+          -E "JIVE_DOCUMENTATION=$JIVE_DOCUMENTATION"
+

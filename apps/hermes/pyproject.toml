@@ -1,0 +1,38 @@
+[project]
+name = "hermes"
+version = "0.1.0"
+description = "Hermes - A Frontend for Argus Data Validation"
+readme = "README.md"
+
+requires-python = ">=3.14"
+dependencies = [
+    "polars>=2.1.0",
+    "streamlit>=1.67.0",
+    "argus",
+    "pydantic>=2.14.4",
+    "xlsxwriter>=3.3.4",
+    "jive_i18n",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "ruff>=0.17.4",
+]
+
+[tool.uv.sources]
+argus = { path = "../../common/argus" , editable = true }
+jive_i18n = { path = "../../common/jive_i18n" , editable = true }
+
+[project.scripts]
+hermes = "hermes:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["UP", "E", "F", "I", "B", "SIM"]

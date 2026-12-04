@@ -3,12 +3,12 @@ on:
   push:
     branches: [main]
     paths:
-      - 'common/argus/src/argus/locales/**/*.po'
-      - 'common/argus/src/argus/locales/update_files.sh'
+      - '**/*.po'
+      - 'common/i18n/**'
   pull_request:
     paths:
-      - 'common/argus/src/argus/locales/**/*.po'
-      - 'common/argus/src/argus/locales/update_files.sh'
+      - '**/*.po'
+      - 'common/i18n/**'
   workflow_dispatch:
  
 jobs:
@@ -28,23 +28,25 @@ jobs:
       - name: Install Gettext
         run: sudo apt-get install -y gettext
       
-      - name: Install uv
-        uses: astral-sh/setup-uv@v10.3.3
-      
-      - name: Install the project
-        run: uv sync --locked --all-extras --dev
-      
-      - name: Make File Executable
-        run: chmod +x ./src/argus/locales/update_files.sh
-      
-      - name: Rebuild Translation Files
-        run: ./src/argus/locales/update_files.sh
+      - name: Rebuild all translation files
+        run: |
+          set -euo pipefail
+          shims=$(git ls-files '*locales/update_files.sh')
+          if [[ -z "$shims" ]]; then
+            echo "::error::No locales/update_files.sh found"; exit 1
+          fi
+          echo "Found shims:"; echo "$shims"
+          while read -r shim; do
+            echo "::group::Rebuilding $(dirname "$shim")"
+            bash "$shim"
+            echo "::endgroup::"
+          done <<< "$shims"
 
       - name: Check for changes on PR (fail if outdated)
         if: ${{ github.event_name == 'pull_request' }}
         run: |
           if [[ -n $(git status --porcelain) ]]; then
-            echo "::error::Translation files are out of date. Run ./src/argus/locales/update_files.sh locally and commit the changes."
+            echo "::error::Translation files are out of date. Run each project's locales/update_files.sh locally and commit the changes."
             exit 1
           fi
 
@@ -54,6 +56,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git add '*.mo'
+          if git diff --cached --quiet; then
+            echo "No .mo changes to commit"
+            exit 0
+          fi
           git -c user.name="GitHub Actions" -c user.email="actions@github.com" \
             commit -m 'rebuild translation files'
           git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" HEAD:main

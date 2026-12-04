@@ -13,8 +13,8 @@ from ..common.list_matching import (
     unique_list,
 )
 from ..config import settings
+from ..i18n import _
 from ..loaders.base_excel_loader import BaseExcelLoader
-from ..locales.il8n import _
 from ..models.base import (
     DynamicSheetMatching,
     SchemaColumnMap,
@@ -228,7 +228,6 @@ class DynamicDataset(BaseDataset):
 
         """
         results: list[ValidationResult] = []
-        rule = "DynamicSchemaCreation_match_data"
 
         min_matching_score: float = 0.8
         # get schema sheet names and already matched excel sheet names
@@ -312,7 +311,6 @@ class DynamicDataset(BaseDataset):
                     )
                     results.append(
                         ValidationResult(
-                            rule=rule,
                             message=_(
                                 "helpers.number_unique_columns",
                                 sheet=sheet.data_sheet_name,
@@ -381,7 +379,6 @@ class DynamicDataset(BaseDataset):
 
         results.append(
             ValidationResult(
-                rule=rule,
                 message="Sheet matching results.",
                 severity=SeverityLevel.ADMIN_INFO,
                 details=pl.DataFrame(

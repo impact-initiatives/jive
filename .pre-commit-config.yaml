@@ -49,3 +49,4 @@ repos:
   hooks:
     - id: actionlint
       args: ["-verbose", "-ignore", "^.*reusable workflow call \"\\$/.+ is not following the format .*$"]
+

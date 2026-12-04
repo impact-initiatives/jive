@@ -1,3 +1,4 @@
+from collections.abc import Iterator
 from pathlib import Path
 
 from pydantic import computed_field
@@ -5,12 +6,6 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    # model_config: SettingsConfigDict = SettingsConfigDict(
-    #     env_file=".env",
-    #     env_ignore_empty=True,
-    #     extra="ignore",
-    # )
-
     MIN_FUZZY_MATCH_SCORE: int = 80
     FUZZY_MATCH_STRING_LENGTH_RATIO: float = 0.7
 
@@ -84,23 +79,27 @@ class Settings(BaseSettings):
     @computed_field
     @property
     def schemas_directory(self) -> Path:
-        # the directory will change based on where argus is running from:
-        # (worker, stand alone, docker)
+        # find the schemas repository
+        tried: list[str] = []
 
-        schema_locations: list[Path] = [
-            Path.cwd() / "common/argus_schemas",
-            Path.cwd() / "../argus_schemas/",
-            Path.cwd() / "../common/argus_schemas/",
-            Path.cwd() / "../../common/argus_schemas/",
-        ]
+        def candidates() -> Iterator[Path]:
+            # depending on where this is running, the path to the schemas folder may change
+            # for deployments (docker, posit etc)
+            yield Path(__file__).resolve().parents[4] / "common/argus_schemas"
+            seen: set[Path] = set()
+            for base in (Path.cwd(), *Path.cwd().parents):
+                for rel in ("app/argus_schemas", "common/argus_schemas", "argus_schemas"):
+                    path = (base / rel).resolve()
+                    if path not in seen:
+                        seen.add(path)
+                        yield path
 
-        found: Path | None = next((p for p in schema_locations if p.is_dir()), None)
-        if found is None:
-            raise FileNotFoundError(
-                f"argus_schemas directory not found; looked in: "
-                f"{[str(p.resolve()) for p in schema_locations]}"
-            )
-        return found.resolve()
+        for candidate in candidates():
+            if candidate.is_dir():
+                return candidate
+            tried.append(str(candidate))
+
+        raise FileNotFoundError(f"argus_schemas directory not found; looked in: {tried}")
 
     FALLBACK_PROGRAMME: str = "other"
     FALLBACK_OUTPUT: str = "dataset"

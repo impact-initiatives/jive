@@ -1,21 +1,8 @@
-from typing import Any
-
 from pydantic import AliasChoices, BaseModel, Field
 
+from ..validators.base import ValidatorResponse
 
-class ResultItemModel(BaseModel):
-    rule: str
-    message: str
-    severity: str
-    sheet_name: str | None = None
-    column_name: str | None = None
-    details: dict[str, Any] | None = None
-
-    def get_details_length(self, default_return_value: int = 1):
-        "Returns default_return_value = 1 as in there is only one issue and its the message."
-        if self.details is None:
-            return default_return_value
-        return len(next(iter(self.details.values())))
+# Not actually used by argus but can be used to map the dict/json output into a pydantic model
 
 
 class SummaryModel(BaseModel):
@@ -39,16 +26,16 @@ class PipelineResponse(BaseModel):
 
     success: bool
     summary: SummaryModel
-    admin_errors: list[ResultItemModel] = Field(
+    admin_errors: list[ValidatorResponse] = Field(
         default_factory=list, validation_alias=AliasChoices("admin_errors", "admin_error")
     )
-    admin_info: list[ResultItemModel] = Field(default_factory=list)
-    errors: list[ResultItemModel] = Field(
+    admin_info: list[ValidatorResponse] = Field(default_factory=list)
+    errors: list[ValidatorResponse] = Field(
         default_factory=list, validation_alias=AliasChoices("errors", "error")
     )
-    warnings: list[ResultItemModel] = Field(
+    warnings: list[ValidatorResponse] = Field(
         default_factory=list, validation_alias=AliasChoices("warnings", "warning")
     )
-    info: list[ResultItemModel] = Field(default_factory=list)
-    passed: list[ResultItemModel] = Field(default_factory=list)
+    info: list[ValidatorResponse] = Field(default_factory=list)
+    passed: list[ValidatorResponse] = Field(default_factory=list)
     metadata: MetadataModel

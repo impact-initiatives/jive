@@ -20,6 +20,7 @@ htmlcov/
 logs/
 output/
 scripts/
+!common/jive_i18n/scripts
 dataset_config/
 config_directory/
 data/

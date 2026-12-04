@@ -1,0 +1,174 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-03 12:02+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+### uploade page
+
+msgid "sidebar.language"
+msgstr "Language"
+
+msgid "upload.title"
+msgstr "Validate a Dataset"
+
+msgid "upload.programme_dropdown.title"
+msgstr "Programme Type"
+
+msgid "upload.programme_dropdown.placeholder"
+msgstr "Select a programme type..."
+
+msgid "upload.output_dropdown.title"
+msgstr "Output Type"
+
+msgid "upload.output_dropdown.placeholder"
+msgstr "Select an output type..."
+
+msgid "upload.file_upload.title"
+msgstr "Choose a dataset file to validate"
+
+msgid "upload.file_upload.button"
+msgstr "Run validation"
+
+msgid "upload.file_upload.spinner"
+msgstr "Validating…"
+
+msgid "upload.view_all_results"
+msgstr "View all result details →"
+
+msgid "upload.no_file"
+msgstr "Upload a file above and run the validation to see the summary here."
+
+#### validation rules page
+
+msgid "rules.severities"
+msgstr "Validation Result Severities"
+
+msgid "rules.search"
+msgstr "Search rule documentation"
+
+msgid "rules.not_found"
+msgstr "No rule documentation found."
+
+msgid "rules.search_not_found"
+msgstr "No rule documentation matches '{search_text}'."
+
+msgid "rules.rule_not_found"
+msgstr "No documentation file found for this rule."
+
+msgid "docs.about"
+msgstr "About this rule"
+
+
+### results page
+
+msgid "results.title"
+msgstr "Results Details"
+
+msgid "results.no_validation"
+msgstr "No validation results yet. Validate a dataset on the main page first."
+
+msgid "results.no_results"
+msgstr "The validation process produced no results to display."
+
+msgid "results.summary"
+msgstr "{count_responses} result(s), {total_rows} detail row(s) in total. Each section is one validator response: its messages and detail rows are inside."
+
+msgid "results.severity_filter"
+msgstr "Severities"
+
+msgid "results.rule_filter"
+msgstr "Rules"
+
+msgid "results.search_filter"
+msgstr "Search messages and detail values"
+
+msgid "results.search_result"
+msgstr "**{count}** finding(s) match the current filters."
+
+msgid "results.response_no_details"
+msgstr "This validator reported `{result}`; it has no row-level findings."
+
+msgid "results.result_no_details"
+msgstr "This result has no further details."
+
+msgid "results.download"
+msgstr "Download filtered results (Excel)"
+
+### programme documentation page
+
+msgid "programme.title"
+msgstr "Programme Documentation"
+
+msgid "programme.description"
+msgstr "Resources related to programmes and their dataset requirements."
+
+### Summary section
+
+msgid "summary.critical_title"
+msgstr "Critical Issues"
+
+msgid "summary.critical_description"
+msgstr "These {count} issues can prevent validation rules from running. Address these issues and re-run the validation process."
+
+msgid "summary.validator_no_messages"
+msgstr "No validator-level messages were recorded."
+
+msgid "summary.validation_passed"
+msgstr "VALIDATION PASSED"
+
+msgid "summary.validation_failed"
+msgstr "VALIDATION FAILED"
+
+msgid "summary.count_passed"
+msgstr "{count} core quality checks passed successfully"
+
+msgid "summary.no_pass"
+msgstr "No core checks passed."
+
+msgid "summary.view_details_button"
+msgstr "View details"
+
+msgid "summary.summary_title"
+msgstr "Summary Of Validation Issues"
+
+msgid "summary.select_summary"
+msgstr "Select a row above to see its messages and open the results view."
+
+msgid "summary.rule_no_messages"
+msgstr "This rule produced no messages."
+
+
+### config
+
+msgid "severity.admin_error"
+msgstr "Application errors or schema design errors. Report these errors."
+
+msgid "severity.error"
+msgstr "Critical errors from the validation process related to the dataset that should be reviewed and addressed."
+
+msgid "severity.warning"
+msgstr "Warnings from the validation process. Review and evaluate."
+
+msgid "severity.info"
+msgstr "Information for user awareness."
+
+msgid "severity.admin_info"
+msgstr "Information about internal processes that could be useful for investigations/debugging."
+
+msgid "severity.passed"
+msgstr "Validation rule that passed without any errors or warnings."
+

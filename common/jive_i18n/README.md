@@ -8,7 +8,7 @@ Internationalisation (I18N) and localisation (L10N) services are provided throug
 To use an existing message a few steps need to be followed. 
 1. Import the helper method if not already done. Note, some base classes like `BaseValidator` already contain a helper function. 
 ```python
-from locales.il8n import _
+from locales.i18n import _
 ```
 2. Set a key and the required parameters. For a `ValidationResult` this would look something like this:
 ```python

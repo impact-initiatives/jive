@@ -10,11 +10,13 @@ dependencies = [
     "pydantic-settings>=2.16.1",
     "pyyaml>=6.0.3",
     "rapidfuzz>=3.14.6",
-    "jive_logging"
+    "jive_logging",
+    "jive_i18n",
 ]
 
 [tool.uv.sources]
 jive_logging = { path = "../../common/jive_logging" , editable = true }
+jive_i18n = { path = "../../common/jive_i18n" , editable = true }
 
 
 [dependency-groups]
