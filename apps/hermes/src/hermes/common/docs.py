@@ -18,36 +18,81 @@ VALIDATORS_FOLDER = "validators"
 _ARGUS_RULES_DIR = resources.files("argus") / "../docs"
 
 
-def _find_rule_documentation(rule_name: str, locale: str) -> list[Traversable]:
-    """All locations one locale might hold a rule's document in: the validators
-    root, then every section subdirectory."""
-    validators_dir = _ARGUS_RULES_DIR / locale / VALIDATORS_FOLDER
-    candidates = [validators_dir / f"{rule_name}.md"]
-    candidates.extend(
-        directory / f"{rule_name}.md"
-        for directory in validators_dir.iterdir()
-        if directory.is_dir()
-    )
+def _find_documents(
+    locale_dir: Path | Traversable,
+    *,
+    file_name: str,
+    folder: str = "",
+    search_subdirs: bool = False,
+) -> list[Traversable]:
+    """All locations one locale might hold a document in: its normal path,
+    plus (optionally) every section subdirectory."""
+    target = locale_dir / folder / file_name if folder else locale_dir / file_name
+    candidates = [target]
+    if search_subdirs:
+        candidates.extend(
+            directory / file_name for directory in locale_dir.iterdir() if directory.is_dir()
+        )
     return candidates
 
 
 @cache
-def _load_rule_document(rule_name: str, locale: str) -> str | None:
-    """Cached document lookup for one (rule, locale) pair."""
-    for candidate in _find_rule_documentation(rule_name, locale):
-        if candidate.is_file():
+def _load_markdown(
+    locale: str,
+    base_directory: Path | Traversable,
+    root_folder: str,
+    file_name: str,
+    folder: str = "",
+    search_subdirs: bool = False,
+) -> str | None:
+    """Cached document lookup for one (locale, path parameters) combination."""
+    locale_dir = base_directory / locale / root_folder
+    for candidate in _find_documents(
+        locale_dir, file_name=file_name, folder=folder, search_subdirs=search_subdirs
+    ):
+        try:
             return candidate.read_text(encoding="utf-8")
+        except FileNotFoundError, NotADirectoryError:
+            continue
     return None
+
+
+def _load_localised(**path_params: str | Path | bool | Traversable) -> str | None:
+    """Load a document in the current locale, falling back to the fallback locale."""
+    locale = current_locale()
+    document = _load_markdown(locale, **path_params)
+    if document is not None:
+        return document
+    return (
+        None
+        if locale == settings.fallback_locale
+        else _load_markdown(settings.fallback_locale, **path_params)
+    )
 
 
 def load_rule_document(rule_name: str) -> str | None:
     """Load a rule's document in the current locale, falling back to the fallback locale."""
-    locale = current_locale()
-    doc = _load_rule_document(rule_name, locale)
-    if doc is not None:
-        return doc
-    fallback = settings.fallback_locale
-    return None if locale == fallback else _load_rule_document(rule_name, fallback)
+    return _load_localised(
+        base_directory=_ARGUS_RULES_DIR,
+        root_folder=VALIDATORS_FOLDER,
+        file_name=f"{rule_name}.md",
+        search_subdirs=True,
+    )
+
+
+def load_readme(
+    folder: str = "",
+    base_directory: Path | Traversable = _ARGUS_RULES_DIR,
+    root_folder: str = VALIDATORS_FOLDER,
+    file_name: str = RULES_README_NAME,
+) -> str | None:
+    """Load a folder's readme in the current locale, falling back to the fallback locale."""
+    return _load_localised(
+        base_directory=base_directory,
+        root_folder=root_folder,
+        file_name=file_name,
+        folder=folder,
+    )
 
 
 def render_rule_help(rule_name: str) -> None:
@@ -58,42 +103,6 @@ def render_rule_help(rule_name: str) -> None:
         return
     with st.popover(f"ℹ️ {_('docs.about')}"):
         st.markdown(doc)
-
-
-@cache
-def _load_readme(
-    locale: str,
-    base_directory: Path | Traversable,
-    root_folder: str,
-    file_name: str,
-    folder: str = "",
-) -> str | None:
-    """Cached readme lookup for one (locale, folder) pair."""
-    validators_dir = base_directory / locale / root_folder
-    path = validators_dir / folder / file_name if folder else validators_dir / file_name
-    try:
-        return path.read_text(encoding="utf-8")
-    except FileNotFoundError, NotADirectoryError:
-        return None
-
-
-def load_readme(
-    folder: str = "",
-    base_directory: Path | Traversable = _ARGUS_RULES_DIR,
-    root_folder: str = VALIDATORS_FOLDER,
-    file_name: str = RULES_README_NAME,
-) -> str | None:
-    """Load a folder's readme in the current locale, falling back to the fallback locale."""
-    locale = current_locale()
-    readme = _load_readme(locale, base_directory, root_folder, file_name, folder)
-    if readme is not None:
-        return readme
-    fallback = settings.fallback_locale
-    return (
-        None
-        if locale == fallback
-        else _load_readme(fallback, base_directory, root_folder, file_name, folder)
-    )
 
 
 @cache
