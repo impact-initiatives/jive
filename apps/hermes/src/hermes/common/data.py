@@ -8,7 +8,7 @@ from argus.orchestrator.output_models import PipelineResponse
 from argus.orchestrator.validation_pipeline import ValidationPipeline
 from argus.validators.base import SeverityLevel, ValidationResult, ValidatorResponse
 
-from hermes.config import (
+from hermes.common.severity import (
     _RESULT_BUCKETS,
     ACTIONABLE_ISSUES,
     SEVERITY_ORDER,

@@ -3,21 +3,10 @@
 import re
 
 import streamlit as st
-from argus.validators.base import SeverityLevel
 
 from hermes.common.docs import build_rules_index, load_readme, load_rule_document, rule_display
-from hermes.config import SEVERITY_ORDER, build_severity_badge
+from hermes.common.severity import SEVERITY_HELP, SEVERITY_ORDER, build_severity_badge
 from hermes.i18n import _
-
-# severtiy descriptions
-SEVERITY_HELP: dict[SeverityLevel, str] = {
-    SeverityLevel.ADMIN_ERROR: _("severity.admin_error"),
-    SeverityLevel.ERROR: _("severity.error"),
-    SeverityLevel.WARNING: _("severity.warning"),
-    SeverityLevel.INFO: _("severity.info"),
-    SeverityLevel.ADMIN_INFO: _("severity.admin_info"),
-    SeverityLevel.PASSED: _("severity.passed"),
-}
 
 # --- overview readme
 

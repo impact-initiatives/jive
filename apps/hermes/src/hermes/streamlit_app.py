@@ -30,21 +30,18 @@ settings = get_settings()
 logging.getLogger("fastexcel.types.dtype").setLevel(level=logging.ERROR)
 
 
-st.set_page_config(
-    page_title=_("project.title"),
-    layout="wide",
-)
+st.set_page_config(page_title=_("project.title"), layout="wide", page_icon="👁️")
 
 page = st.navigation(
     {
         "Validator": [
-            st.Page("pages/upload.py", title=_("project.upload_page"), default=True),
-            st.Page("pages/results.py", title=_("project.results_page")),
+            st.Page("views/upload.py", title=_("project.upload_page"), default=True),
+            st.Page("views/results.py", title=_("project.results_page")),
         ],
         "Resources": [
-            st.Page("pages/about.py", title=_("project.about_page")),
-            st.Page("pages/validation_rules.py", title=_("project.rules_page")),
-            st.Page("pages/programme_documentation.py", title=_("project.programme_page")),
+            st.Page("views/about.py", title=_("project.about_page")),
+            st.Page("views/validation_rules.py", title=_("project.rules_page")),
+            st.Page("views/programme_documentation.py", title=_("project.programme_page")),
         ],
     }
 )

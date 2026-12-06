@@ -1,5 +1,4 @@
 # TODO: support test and prod environments?
-# integrate into deploy_infrastructure
 
 
 name: Deploy Hermes

@@ -14,7 +14,8 @@ from hermes.common.data import (
     load_session_results,
 )
 from hermes.common.docs import render_rule_help
-from hermes.config import FOCUS_RULE_KEY, SEVERITY_ORDER, build_severity_badge
+from hermes.common.severity import SEVERITY_ORDER, build_severity_badge
+from hermes.config import FOCUS_RULE_KEY
 from hermes.i18n import _
 
 st.title(f"{_('results.title')}")

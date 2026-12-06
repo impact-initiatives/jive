@@ -15,17 +15,19 @@ from hermes.common.data import (
     severity_message_groups,
 )
 from hermes.common.docs import render_rule_help
-from hermes.config import (
+from hermes.common.severity import (
     ACTIONABLE_ISSUES,
-    FOCUS_RULE_KEY,
-    RESULTS_PAGE,
+    SEVERITY_HELP,
     SEVERITY_ICON,
     VALIDATOR_CRITICAL_ISSUES,
     build_severity_badge,
     sort_severities,
 )
+from hermes.config import (
+    FOCUS_RULE_KEY,
+    RESULTS_PAGE,
+)
 from hermes.i18n import _
-from hermes.pages.validation_rules import SEVERITY_HELP
 
 
 def render_critical_issues(results: PipelineResponse) -> None:
