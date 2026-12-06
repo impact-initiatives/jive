@@ -62,8 +62,8 @@ st.sidebar.link_button(
     url="https://github.com/impact-initiatives/jive/issues",
     use_container_width=True,
     on_click="ignore",
-    # icon="↗️",
-    # icon_position="right",
+    icon=":material/open_in_new:",
+    icon_position="right",
 )
 st.sidebar.caption(f"*Version: {settings.jive_version}*")
 
