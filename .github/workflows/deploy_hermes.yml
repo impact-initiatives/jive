@@ -26,6 +26,13 @@ on:
       #   type: choice
       #   options: [dev, test]
       #   required: true
+    secrets:
+      POSIT_CLIENT_SECRET:
+        required: true
+      POSIT_CLIENT_ID:
+        required: true
+      POSIT_ACCOUNT:
+        required: true
 
 env:
   JIVE_VERSION: ${{ inputs.release_tag || 'test'}}
@@ -68,7 +75,6 @@ jobs:
 
       - name: Deploy
         env:
-          JIVE_DOCUMENTATION: ${{ secrets.JIVE_DOCUMENTATION }}
           POSIT_HERMES_APP_ID: ${{ vars.POSIT_HERMES_APP_ID }}
 
         run: |
@@ -78,6 +84,5 @@ jobs:
           --name cloud \
           --title "hermes" \
           --entrypoint src/hermes/streamlit_app.py . \
-          -E "JIVE_VERSION=$JIVE_VERSION" \
-          -E "JIVE_DOCUMENTATION=$JIVE_DOCUMENTATION"
+          -E "JIVE_VERSION=$JIVE_VERSION" 
 

@@ -21,6 +21,10 @@ on:
         description: 'Deploy validation worker job'
         type: boolean
         default: false
+      deploy_hermes:
+        description: 'Deploy Hermes app'
+        type: boolean
+        default: false
       config_only:
         description: 'Apply config changes only.'
         type: boolean
@@ -65,7 +69,7 @@ jobs:
   # deploys images and infrastructure updates/changes 
   # ensures the release chain is followed (dev > test > prod)
   # if deploying to prod there must be a coresponding published github release
-  deploy:
+  deploy_azure:
     needs: [build_api_image, build_worker_validator_image]
     if: >
         always()
@@ -271,3 +275,20 @@ jobs:
       - name: Tofu apply
         working-directory: infra
         run: tofu apply -input=false -auto-approve tfplan
+
+  deploy_hermes:
+    needs: deploy_azure
+    name: Deploy Hermes
+    if: >
+      always()
+      && (inputs.deploy_hermes)
+      && !(contains(fromJSON('["failure", "cancelled"]'), needs.deploy_azure.result))
+    # && inputs.environment == 'prod'  
+    uses: $/.github/workflows/deploy_hermes.yml
+    with:
+      release_tag: ${{ inputs.image_tag }}
+    secrets:
+      POSIT_CLIENT_SECRET: ${{ secrets.POSIT_CLIENT_SECRET }}          
+      POSIT_CLIENT_ID: ${{ secrets.POSIT_CLIENT_ID }}
+      POSIT_ACCOUNT: ${{ secrets.POSIT_ACCOUNT }}
+
