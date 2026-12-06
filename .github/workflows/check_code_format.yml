@@ -63,7 +63,7 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}  
           fetch-depth: 0 
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.0
       - name: Check formatting
         run: uvx ruff format . --check
       - name: Check linting
@@ -109,4 +109,4 @@ jobs:
           persist-credentials: false
 
       - name: Run zizmor
-        uses: zizmorcore/zizmor-action@v0.8.1 
+        uses: zizmorcore/zizmor-action@v0.9.2 
