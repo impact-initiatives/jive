@@ -28,7 +28,7 @@ msgid "project.results_page"
 msgstr "Validation Results"
 
 msgid "project.about_page"
-msgstr "About Hermes, Argus and Jive"
+msgstr "About Jive, Argus and Hermes"
 
 msgid "project.rules_page"
 msgstr "Validation Rules"

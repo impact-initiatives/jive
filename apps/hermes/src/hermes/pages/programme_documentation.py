@@ -1,16 +1,13 @@
+from importlib import resources
+
 import streamlit as st
 
-from hermes.config import get_settings
-from hermes.i18n import _
+from hermes.common.docs import load_readme
 
-settings = get_settings()
-
-st.title(f"{_('programme.title')}")
-st.markdown(f"{_('programme.description')}")
-st.divider()
-
-# loads readmes and other markdown files stored in argus docs
-for key, value in settings.jive_documentation.items():
-    st.subheader(key)
-    for ikey, ivalue in value.items():
-        st.markdown(f"[{ikey}]({ivalue})")
+st.markdown(
+    load_readme(
+        base_directory=resources.files("hermes") / "../docs",
+        root_folder="",
+        file_name="programme_documentation.md",
+    )
+)
