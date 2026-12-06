@@ -21,7 +21,7 @@ See the `readme` in the individual components below for more details.
 
 
 ### api
-[api](api) - a FastAPI ingress (webhook endpoint). Used for receiving requests from Jira.
+[api](api) - a [FastAPI](https://fastapi.tiangolo.com/) ingress (webhook endpoint). Used for receiving requests from Jira.
 
 ### workers
 Individual workers that are deployed as container apps or jobs.
@@ -31,7 +31,7 @@ Individual workers that are deployed as container apps or jobs.
 ### apps
 User facing applications like web applications.
 
-[hermes](apps/hermes/) - Hermes is a [Streamlit](https://streamlit.io/) based front-end for [Argus](../../common/argus/) that allows users to easily 
+[hermes](apps/hermes/) - Hermes is a [Streamlit](https://streamlit.io/) based front-end for [Argus](common/argus/) that allows users to easily 
 run the programme and dataset specific checks built into [argus](common/argus/) on an ad-hoc basis.
 
 ### common

@@ -18,11 +18,14 @@ dependencies = [
 dev = [
     "pre-commit>=4.7.0",
     "ruff>=0.17.4",
+    "jive_logging"
 ]
 
 [tool.uv.sources]
 argus = { path = "../../common/argus" , editable = true }
 jive_i18n = { path = "../../common/jive_i18n" , editable = true }
+jive_logging = { path = "../../common/jive_logging" , editable = true }
+
 
 [project.scripts]
 hermes = "hermes:main"

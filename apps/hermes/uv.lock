@@ -274,6 +274,7 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "jive-logging" },
     { name = "pre-commit" },
     { name = "ruff" },
 ]
@@ -290,6 +291,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "jive-logging", editable = "../../common/jive_logging" },
     { name = "pre-commit", specifier = ">=4.7.0" },
     { name = "ruff", specifier = ">=0.17.4" },
 ]

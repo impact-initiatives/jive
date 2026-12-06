@@ -1,4 +1,3 @@
-import logging
 import sys
 from pathlib import Path
 
@@ -24,10 +23,12 @@ from hermes.i18n import (  # noqa: E402
     LANGUAGE_KEY,  # noqa: E402
     _,  # noqa: E402
 )
+from hermes.logs import get_logger  # noqa: E402
+
+# just for setting the logging config.
+logger = get_logger("hermes")
 
 settings = get_settings()
-
-logging.getLogger("fastexcel.types.dtype").setLevel(level=logging.ERROR)
 
 
 st.set_page_config(page_title=_("project.title"), layout="wide", page_icon="👁️")
