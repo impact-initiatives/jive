@@ -106,9 +106,9 @@ def render_rule_help(rule_name: str) -> None:
 
 
 @cache
-def build_rules_index() -> dict[str, list[str]]:
+def build_rules_index(root_folder: str = VALIDATORS_FOLDER) -> dict[str, list[str]]:
     """Find all the validation rule documentation"""
-    locale_root = _ARGUS_RULES_DIR / settings.fallback_locale / VALIDATORS_FOLDER
+    locale_root = _ARGUS_RULES_DIR / settings.fallback_locale / root_folder
     index: dict[str, list[str]] = {}
     for entry in sorted(locale_root.iterdir(), key=lambda item: item.name):
         if entry.is_dir():

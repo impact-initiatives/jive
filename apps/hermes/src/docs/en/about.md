@@ -76,4 +76,6 @@ Details on the currently supported schemas is
 [available here](https://github.com/impact-initiatives/jive/tree/main/common/argus_schemas).
 
 Details on the currently supported validation rules is 
-[available here](https://github.com/impact-initiatives/jive/tree/main/common/argus/src/docs/validators).
+[available here](https://github.com/impact-initiatives/jive/tree/main/common/argus/src/docs/en/validators).
+
+More technical details on how Argus works is available in the [user documentation](https://github.com/impact-initiatives/jive/tree/main/common/argus/src/docs/en/user-guide)

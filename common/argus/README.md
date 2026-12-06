@@ -67,7 +67,7 @@ Results and errors will be returned as a `PipelineResponse` object which contain
       "admin_error": int,
       "admin_info": int,
    },
-   // details of all the validation rules
+   // details of all the validator responses (ValidatorResponse)
    "error":       [...],  
    "warning":     [...],  
    "info":        [...],
