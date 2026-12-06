@@ -1,3 +1,57 @@
+# jive_i18n Project
+This project is intended to facilitate standardised text translations for Jive components.
+
+## Prerequisites
+* Python 3.14+
+* [uv](https://docs.astral.sh/uv/) package manager
+
+## Add jive_i18n to a project
+1. To use these componenets in another project within this repository it needs to be included in the projects `pyproject.toml` file.
+
+First add it as a dependency
+```toml
+dependencies = [
+    ...
+    "jive_i18n",
+]
+```
+
+Then add the source directory
+```toml
+[tool.uv.sources]
+jive_i18n = { path = "../../common/jivejive_i18n_logging", editable = true  }
+```
+
+2. The project will need a `i18n.py` file in the project folder. See [argus i18n](../argus/src/argus/i18n.py) for a minimum working example.
+3. The project will need a `update_files.sh` file in the `locales` folder (see section below). This can be copied from [another project](../argus/src/argus/locales/update_files.sh) as it just points to the main file in this project.
+4. Import the method into any required modules
+```python
+from <project>.i18n import _  # change to the relevant project
+```
+
+## Storing Translations
+Each project that incorporates translations will need to store translations in a particular structure inside of a `locales` folder. 
+```text
+<project_folder>
+├─ src
+├── <project_folder>
+├─── locales
+├─── other folders
+```
+Then inside the `locales` folder, folders for the particular locales will be needed (`en`, `fr` etc). Each locale will need an `LC_MESSAGES` folder which contains the relevant `.po` files.
+
+```text
+<project_folder>
+├─ src
+├── <project_folder>
+├─── locales
+├──── en
+├───── LC_MESSAGES
+├──── fr
+├───── LC_MESSAGES
+├─── other folders
+```
+See the folowing sections for creating, managing and using the translations.
 # Translation File Management
 This guide covers the creation and management of translation files used in this project. 
 
@@ -8,7 +62,7 @@ Internationalisation (I18N) and localisation (L10N) services are provided throug
 To use an existing message a few steps need to be followed. 
 1. Import the helper method if not already done. Note, some base classes like `BaseValidator` already contain a helper function. 
 ```python
-from locales.i18n import _
+from <project>.i18n import _
 ```
 2. Set a key and the required parameters. For a `ValidationResult` this would look something like this:
 ```python

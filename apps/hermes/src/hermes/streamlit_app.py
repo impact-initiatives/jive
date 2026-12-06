@@ -4,6 +4,8 @@ from pathlib import Path
 
 import streamlit as st
 
+from hermes.i18n import _
+
 # for deployments to posit
 _HERE = Path(__file__).resolve()
 
@@ -20,7 +22,7 @@ for _src in _bases:
         sys.path.insert(0, str(_src))
 
 from hermes.config import get_settings  # noqa: E402
-from hermes.i18n import LANGUAGE_KEY, _  # noqa: E402
+from hermes.i18n import LANGUAGE_KEY  # noqa: E402
 
 settings = get_settings()
 
@@ -28,20 +30,20 @@ logging.getLogger("fastexcel.types.dtype").setLevel(level=logging.ERROR)
 
 
 st.set_page_config(
-    page_title="Hermes - A Frontend for Argus Data Validation",
+    page_title=_("project.title"),
     layout="wide",
 )
 
 page = st.navigation(
     {
         "Validator": [
-            st.Page("pages/upload.py", title="Validate a Dataset", default=True),
-            st.Page("pages/results.py", title="Validation Results"),
+            st.Page("pages/upload.py", title=_("project.upload_page"), default=True),
+            st.Page("pages/results.py", title=_("project.results_page")),
         ],
         "Resources": [
-            st.Page("pages/about.py", title="About"),
-            st.Page("pages/validation_rules.py", title="Validation Rules"),
-            st.Page("pages/programme_documentation.py", title="Programme Documentation"),
+            st.Page("pages/about.py", title=_("project.about_page")),
+            st.Page("pages/validation_rules.py", title=_("project.rules_page")),
+            st.Page("pages/programme_documentation.py", title=_("project.programme_page")),
         ],
     }
 )
@@ -55,7 +57,16 @@ st.sidebar.selectbox(
     key=LANGUAGE_KEY,
 )
 
-st.sidebar.markdown(f"Version: {settings.jive_version}")
+st.sidebar.divider()
+st.sidebar.link_button(
+    _("sidebar.report_issue"),
+    url="https://github.com/impact-initiatives/jive/issues",
+    use_container_width=True,
+    on_click="ignore",
+    # icon="↗️",
+    # icon_position="right",
+)
+st.sidebar.caption(f"*Version: {settings.jive_version}*")
 
 
 page.run()

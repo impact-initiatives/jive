@@ -17,10 +17,32 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-### uploade page
+### Main Application
+msgid "project.title"
+msgstr "Hermes - A Frontend for Argus Data Validation"
+
+msgid "project.upload_page"
+msgstr "Validate a Dataset"
+
+msgid "project.results_page"
+msgstr "Validation Results"
+
+msgid "project.about_page"
+msgstr "About Hermes, Argus and Jive"
+
+msgid "project.rules_page"
+msgstr "Validation Rules"
+
+msgid "project.programme_page"
+msgstr "Programme Documentation"
 
 msgid "sidebar.language"
 msgstr "Language"
+
+msgid "sidebar.report_issue"
+msgstr "Report An Issue"
+
+### uploade page
 
 msgid "upload.title"
 msgstr "Validate a Dataset"
