@@ -4,8 +4,6 @@ from pathlib import Path
 
 import streamlit as st
 
-from hermes.i18n import _
-
 # for deployments to posit
 _HERE = Path(__file__).resolve()
 
@@ -22,7 +20,10 @@ for _src in _bases:
         sys.path.insert(0, str(_src))
 
 from hermes.config import get_settings  # noqa: E402
-from hermes.i18n import LANGUAGE_KEY  # noqa: E402
+from hermes.i18n import (  # noqa: E402
+    LANGUAGE_KEY,  # noqa: E402
+    _,  # noqa: E402
+)
 
 settings = get_settings()
 
