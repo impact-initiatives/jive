@@ -51,6 +51,12 @@ msgstr "Une feuille 'sampling_info' est attendue lorsque des pondérations sont 
 msgid "missing_sheets_validator.optional_missing_sheets"
 msgstr "{count} feuilles facultatives n'ont pas été trouvées. Vérifiez si ces feuilles sont requises ou non pour ce jeu de données. Consultez la sortie pour plus de détails."
 
+msgid "missing_sheets_validator.optional_missing_sheets.issue"
+msgstr "Feuille facultative introuvable"
+
+msgid "missing_sheets_validator.missing_sheets.issue"
+msgstr "Feuille introuvable"
+
 #: src/argus/validators/data_validators/cleaning_log_to_clean_validator.py:204
 msgid "cleaning_log_to_clean_validator.multiple_changes"
 msgstr "{count} identifiants avaient plusieurs modifications pour la même question. Ces derniers n'ont pas été validés. Consultez la sortie pour plus de détails."

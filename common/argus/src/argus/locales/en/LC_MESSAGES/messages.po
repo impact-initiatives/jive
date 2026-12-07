@@ -51,6 +51,12 @@ msgstr "A sheet for 'sampling_info' is expected when weights are added to the cl
 msgid "missing_sheets_validator.optional_missing_sheets"
 msgstr "{count} optional sheets were not found. Check if these sheets are required or not for this dataset. See the output for details."
 
+msgid "missing_sheets_validator.optional_missing_sheets.issue"
+msgstr "Optional sheet not found"
+
+msgid "missing_sheets_validator.missing_sheets.issue"
+msgstr "Sheet not found"
+
 #: src/argus/validators/data_validators/cleaning_log_to_clean_validator.py:204
 msgid "cleaning_log_to_clean_validator.multiple_changes"
 msgstr "{count} Ids had multiple changes for the same question. These were not validated. Check the output for details."

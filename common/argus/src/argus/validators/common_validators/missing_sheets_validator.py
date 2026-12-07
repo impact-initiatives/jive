@@ -59,7 +59,9 @@ class MissingSheetsCheck(BaseValidator):
 
             if missing_sheets:
                 issue_df = pl.DataFrame({"sheet": missing_sheets}).with_columns(
-                    pl.lit("Sheet not found").alias("issue")
+                    pl.lit(self._(key="missing_sheets_validator.missing_sheets.issue")).alias(
+                        "issue"
+                    )
                 )
                 results.append(
                     ValidationResult(
@@ -74,7 +76,9 @@ class MissingSheetsCheck(BaseValidator):
             if optional_missing_sheets:
                 if "sampling_info" in optional_missing_sheets:
                     issue_df = pl.DataFrame({"sheet": ["sampling_info"]}).with_columns(
-                        pl.lit("Optional sheet not found").alias("issue")
+                        pl.lit(
+                            self._(key="missing_sheets_validator.optional_missing_sheets.issue")
+                        ).alias("issue")
                     )
                     results.append(
                         ValidationResult(
@@ -87,7 +91,9 @@ class MissingSheetsCheck(BaseValidator):
                 optional_missing_sheets = filter_list(optional_missing_sheets, ["sampling_info"])
                 if optional_missing_sheets:
                     issue_df = pl.DataFrame({"sheet": optional_missing_sheets}).with_columns(
-                        pl.lit("Optional sheet not found").alias("issue")
+                        pl.lit(
+                            self._(key="missing_sheets_validator.optional_missing_sheets.issue")
+                        ).alias("issue")
                     )
                     results.append(
                         ValidationResult(

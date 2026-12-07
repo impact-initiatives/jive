@@ -5,7 +5,7 @@ This is an extension of the minimum standards checklist. It lists additional req
 
 **NOTE**: 
 - Check the [schema files](../../../../../argus_schemas/other/) to get the exact current requirements for the base sheets.
-- The code that implements this is [available here](../../../argus/models/dynamic_schema.py).
+- The code that implements this is [available here](../../../argus/models/dynamic_schema.py) with an explanation of the process [available here](dynamic-schema-generation.md).
 
 ## Quant Data Cleaning
 
