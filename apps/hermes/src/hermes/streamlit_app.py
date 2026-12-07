@@ -35,11 +35,11 @@ st.set_page_config(page_title=_("project.title"), layout="wide", page_icon="👁
 
 page = st.navigation(
     {
-        "Validator": [
+        _("project.validator_group"): [
             st.Page("views/upload.py", title=_("project.upload_page"), default=True),
             st.Page("views/results.py", title=_("project.results_page")),
         ],
-        "Resources": [
+        _("project.resources_group"): [
             st.Page("views/about.py", title=_("project.about_page")),
             st.Page("views/validation_rules.py", title=_("project.rules_page")),
             st.Page("views/programme_documentation.py", title=_("project.programme_page")),
@@ -47,7 +47,7 @@ page = st.navigation(
     }
 )
 
-LOCALES = {"en": "English"}  # , "fr": "Français"}
+LOCALES = {"en": "English", "fr": "Français - AI"}
 
 st.sidebar.selectbox(
     label=f"🌏 {_('sidebar.language')}",

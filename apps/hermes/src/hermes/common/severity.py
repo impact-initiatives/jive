@@ -3,8 +3,6 @@ from collections.abc import Iterable
 
 from argus.validators.base import SeverityLevel, ValidatorResult
 
-from hermes.i18n import _
-
 SEVERITY_ORDER: list[SeverityLevel] = [
     SeverityLevel.ADMIN_ERROR,
     SeverityLevel.ERROR,
@@ -56,12 +54,12 @@ _RESULT_BUCKETS: list[tuple[SeverityLevel, str]] = [
 
 # severtiy descriptions
 SEVERITY_HELP: dict[SeverityLevel, str] = {
-    SeverityLevel.ADMIN_ERROR: _("severity.admin_error"),
-    SeverityLevel.ERROR: _("severity.error"),
-    SeverityLevel.WARNING: _("severity.warning"),
-    SeverityLevel.INFO: _("severity.info"),
-    SeverityLevel.ADMIN_INFO: _("severity.admin_info"),
-    SeverityLevel.PASSED: _("severity.passed"),
+    SeverityLevel.ADMIN_ERROR: "severity.admin_error",
+    SeverityLevel.ERROR: "severity.error",
+    SeverityLevel.WARNING: "severity.warning",
+    SeverityLevel.INFO: "severity.info",
+    SeverityLevel.ADMIN_INFO: "severity.admin_info",
+    SeverityLevel.PASSED: "severity.passed",
 }
 
 

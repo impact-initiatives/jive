@@ -3,7 +3,7 @@ These errors can fall into two main categories. Any errors under this category s
 
 ### Admin Errors
 These are errors with the underlying validation process and could be issues related to:
-- Underying code
+- Underlying code
 - Dataset schemas
 - Loading excel files
 

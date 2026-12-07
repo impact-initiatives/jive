@@ -12,7 +12,7 @@ The `country` column in the `clean_data`, `meb_analysis` and `mfs_analysis` shee
 
 Returns an `error` if any infringing column values were found.
 
-**Check 1 (D005)**
+**Check 2 (D005)**
 
 The `round` column in the `clean_data` sheet should start with `country`, contain
 `month` and end with `year`.

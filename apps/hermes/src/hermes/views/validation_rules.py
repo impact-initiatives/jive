@@ -17,7 +17,7 @@ if readme:
 
 st.markdown(f"**{_('rules.severities')}**")
 for severity in SEVERITY_ORDER:
-    st.markdown(f"{build_severity_badge(severity)} - {SEVERITY_HELP[severity]}")
+    st.markdown(f"{build_severity_badge(severity)} - {_(SEVERITY_HELP[severity])}")
 
 # --- search
 

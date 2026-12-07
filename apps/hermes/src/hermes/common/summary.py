@@ -98,10 +98,10 @@ def render_summary(data: ValidationData) -> None:
             )
 
     st.caption(
-        f"File: **{metadata.file_name}** · "
-        f"Programme: **{metadata.programme_type}** · "
-        f"Output: **{metadata.output_type}** · "
-        f"Validated: {validated_at}"
+        f"{_('summary.caption_file')}: **{metadata.file_name}** · "
+        f"{_('summary.caption_programme')}: **{metadata.programme_type}** · "
+        f"{_('summary.caption_output')}: **{metadata.output_type}** · "
+        f"{_('summary.caption_validated')}: {validated_at}"
     )
 
     #  counts grouped by result severity
@@ -135,7 +135,7 @@ def render_summary(data: ValidationData) -> None:
         column.metric(
             label=f"{build_severity_badge(severity)}",
             value=f"{metric_values.get(severity.value, 0):,}",
-            help=SEVERITY_HELP[severity],
+            help=_(SEVERITY_HELP[severity]),
         )
 
     #  failing validators and issue roll-up

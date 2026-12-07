@@ -12,8 +12,340 @@ msgstr ""
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: src/argus/validators/schema_validators/unexpected_sheets_validator.py:28
+msgid "unexpected_sheets_validator.unexpected_sheets"
+msgstr "{count} feuilles inattendues ont été trouvées dans le jeu de données. Vérifiez si ces feuilles doivent être publiées/archivées. Consultez la sortie pour plus de détails."
+
+#: src/argus/validators/schema_validators/unexpected_sheets_validator.py:41
+msgid "unexpected_sheets_validator.hidden_sheets"
+msgstr "{count} feuilles masquées sont présentes dans le jeu de données. Vérifiez si elles doivent être affichées ou supprimées avant la publication/l'archivage du jeu de données. Consultez la sortie pour plus de détails."
+
+#: src/argus/validators/schema_validators/column_name_validator.py:52
+msgid "column_name_validator.labels"
+msgstr "{count} feuilles contenaient des noms de colonnes qui semblent être des étiquettes plutôt que des variables. Consultez la sortie pour plus de détails."
+
+#: src/argus/validators/schema_validators/duplicate_sheet_match_validator.py:41
+msgid "duplicate_sheet_match_validator.duplicate_sheets"
+msgstr "{count} feuilles ont été associées à la même feuille de schéma. Il ne devrait y avoir au maximum qu'une correspondance 1-1 pour chaque feuille."
+
+msgid "mandatory_column_validator.optional_columns"
+msgstr "{count} colonnes de données étaient facultatives mais n'ont pas été trouvées. Vérifiez si ces colonnes doivent être incluses. Consultez la sortie pour plus de détails."
+
+msgid "mandatory_column_validator.missing_item"
+msgstr "{count} {item_type} de données étaient attendus mais n'ont pas été trouvés. Consultez la sortie pour plus de détails."
+
+#: src/argus/validators/schema_validators/missing_sheets_validator.py:56
+msgid "missing_sheets_validator.missing_sheets"
+msgstr "{count} feuilles supplémentaires étaient attendues mais n'ont pas été trouvées. Consultez la sortie pour plus de détails."
+
+#: src/argus/validators/schema_validators/missing_sheets_validator.py:69
+msgid "missing_sheets_validator.sampling_info"
+msgstr "Une feuille 'sampling_info' est attendue lorsque des pondérations sont ajoutées aux données nettoyées. Ajoutez cette feuille si nécessaire."
+
+#: src/argus/validators/schema_validators/missing_sheets_validator.py:81
+msgid "missing_sheets_validator.optional_missing_sheets"
+msgstr "{count} feuilles facultatives n'ont pas été trouvées. Vérifiez si ces feuilles sont requises ou non pour ce jeu de données. Consultez la sortie pour plus de détails."
+
+#: src/argus/validators/data_validators/cleaning_log_to_clean_validator.py:204
+msgid "cleaning_log_to_clean_validator.multiple_changes"
+msgstr "{count} identifiants avaient plusieurs modifications pour la même question. Ces derniers n'ont pas été validés. Consultez la sortie pour plus de détails."
+
+msgid "cleaning_log_to_clean_validator.multiple_changes.issue"
+msgstr "Plusieurs modifications pour le même '{question_column}' et le même '{id_column}'."
+
+#: src/argus/validators/data_validators/cleaning_log_to_clean_validator.py:232
+msgid "cleaning_log_to_clean_validator.same_value"
+msgstr "{count} ligne(s) avaient '{old_value_column}' égal à '{new_value_column}'. Consultez la sortie pour plus de détails."
+
+msgid "cleaning_log_to_clean_validator.same_value.issue"
+msgstr "Même valeur pour '{old_value_column}' et '{new_value_column}'."
+
+#: src/argus/validators/data_validators/cleaning_log_to_clean_validator.py:281
+msgid "cleaning_log_to_clean_validator.missing_questions"
+msgstr "Des questions sont listées dans '{cleaning_log_sheet}' mais n'ont pas été trouvées dans '{clean_data_sheet}'. Consultez la sortie pour plus de détails."
+
+msgid "cleaning_log_to_clean_validator.missing_questions.issue"
+msgstr "'{column}' introuvable dans la feuille '{sheet}'."
+
+#: src/argus/validators/data_validators/cleaning_log_to_clean_validator.py:459
+msgid "cleaning_log_to_clean_validator.differences"
+msgstr "{count} différences ont été trouvées dans la feuille '{cleaning_log_sheet}' qui ne sont pas reflétées dans la feuille '{clean_data_sheet}'. Consultez la sortie pour plus de détails."
+
+msgid "cleaning_log_to_clean_validator.differences.issue"
+msgstr "Modification non reflétée dans la feuille '{sheet}'."
+
+msgid "cleaning_log_to_clean_validator.no_changes"
+msgstr "Aucune modification n'a été trouvée dans la feuille '{sheet}'. Vérifiez que les modifications sont enregistrées dans la colonne '{column}' en utilisant l'une de ces valeurs : {values}."
+
+#: src/argus/validators/data_validators/column_data_type_validator.py:217
+msgid "column_data_type_validator.numeric_check"
+msgstr "{count} valeurs non numériques ont été trouvées dans '{sheet}' alors que des valeurs numériques étaient attendues. Consultez la sortie pour plus de détails."
+
+msgid "column_data_type_validator.numeric_check.issue"
+msgstr "La valeur devrait être numérique."
+
+#: src/argus/validators/data_validators/column_data_type_validator.py:274
+msgid "column_data_type_validator.temporal_check"
+msgstr "{count} valeurs non temporelles ont été trouvées dans '{sheet}' alors que des valeurs temporelles étaient attendues. Consultez la sortie pour plus de détails."
+
+msgid "column_data_type_validator.temporal_check.issue"
+msgstr "La valeur devrait être temporelle. Par exemple : une date."
+
+#: src/argus/validators/data_validators/consent_check_validator.py:155
+msgid "consent_check_validator.consent_check"
+msgstr "{count} ligne(s) dans '{sheet}' n'ont pas donné de consentement. Consultez la sortie pour plus de détails."
+
+#: src/argus/validators/data_validators/cross_sheet_id_check_validator.py:130
+msgid "cross_sheet_id_check_validator.id_check_isnotin"
+msgstr "{count} valeurs d'identifiant pour la feuille '{child_sheet}' et la colonne '{child_column}' n'ont pas été trouvées dans la colonne '{master_column}' de la feuille '{master_sheet}'. Consultez la sortie pour plus de détails."
+
+msgid "cross_sheet_id_check_validator.id_check_isin"
+msgstr "{count} valeurs d'identifiant pour la feuille '{child_sheet}' et la colonne '{child_column}' ont été trouvées dans la colonne '{master_column}' de la feuille '{master_sheet}'. Consultez la sortie pour plus de détails."
+
+msgid "cross_sheet_id_check_validator.id_check_isin.issue"
+msgstr "L'uuid de la feuille source ne devrait pas être présent dans la feuille cible."
+
+msgid "cross_sheet_id_check_validator.id_check_isnotin.issue"
+msgstr "Uuid présent dans la feuille source mais introuvable dans la feuille cible."
+
+#: src/argus/validators/data_validators/cross_sheet_row_sum_check_validator.py:150
+msgid "cross_sheet_row_sum_check_validator.row_sum"
+msgstr "La somme des nombres de lignes des feuilles {child_sheets} n'est pas égale au nombre de lignes de {master_sheet} ({count_master}). La différence est de {count_diff}."
+
+#: src/argus/validators/data_validators/nan_check_validator.py:147
+msgid "nan_check_validator.nan_values"
+msgstr "{count} valeurs potentiellement invalides ont été trouvées. Consultez la sortie pour plus de détails."
+
+#: src/argus/validators/data_validators/pii_validator.py:135
+msgid "pii_validator.pii_data"
+msgstr "La feuille '{sheet}' contient des données personnelles (PII) potentielles. Consultez la sortie pour plus de détails."
+
+#: src/argus/validators/data_validators/pii_validator.py:148
+msgid "pii_validator.pii_columns"
+msgstr "{count} colonnes potentiellement identifiables (PII) ont été trouvées. Consultez la sortie pour plus de détails."
+
+#: src/argus/validators/data_validators/raw_clean_cleaning_log_validator.py:346
+msgid "raw_clean_cleaning_log_validator.cleaning_log_diff"
+msgstr "{count} différences ont été trouvées dans la feuille '{clean_sheet}' qui ne sont pas reflétées dans la feuille '{log_sheet}'. Consultez la sortie pour plus de détails."
+
+msgid "raw_clean_cleaning_log_validator.cleaning_log_diff.issue"
+msgstr "Modification non reflétée dans '{sheet}'."
+
+msgid "cleaning_log.all_values"
+msgstr "{count} valeurs de '{question_column}' dans la feuille '{sheet}' avaient une valeur {uuid_column} de 'all' et n'ont pas été évaluées. Colonnes : {columns}."
+
+#: src/argus/validators/data_validators/raw_clean_cleaning_log_validator.py:363
+msgid "raw_clean_cleaning_log_validator.diff_no_cleaning_log"
+msgstr "{count} différences ont été trouvées entre la feuille '{clean_sheet}' et '{raw_sheet}' mais aucun journal de nettoyage n'a été trouvé. Consultez la sortie pour plus de détails."
+
+#: src/argus/validators/data_validators/survey_choices_validator.py:368
+msgid "survey_choices_validator.invalid_values"
+msgstr "{count} valeurs trouvées ne sont pas reflétées dans la feuille {choices_sheet}. Consultez la sortie pour plus de détails."
+
+msgid "survey_choices_validator.missing_choices"
+msgstr "{count} questions étaient listées dans la feuille '{survey_sheet}' comme 'select one' ou 'select multiple' mais n'avaient aucune option listée dans la feuille '{choices_sheet}'. Consultez la sortie pour plus de détails."
+
+msgid "survey_choices_validator.missing_binary_questions"
+msgstr "{count} questions binaires étaient attendues mais n'ont pas été trouvées. Consultez la sortie pour plus de détails."
+
+msgid "survey_choices_validator.issue.value_has_difference"
+msgstr "Valeur absente de la feuille des options"
+
+msgid "survey_choices_validator.issue.binary_value_has_difference"
+msgstr "Incohérence entre la colonne parente et la colonne binaire, ou valeur binaire invalide"
+
+msgid "survey_choices_validator.missing_choices.issue"
+msgstr "Aucune option listée dans la feuille '{sheet}'"
+
+msgid "survey_choices_validator.missing_binary_questions.issue"
+msgstr "Colonne introuvable"
+
+#: src/argus/validators/data_validators/unique_column_validator.py:72
+msgid "unique_column_validator.non_unique"
+msgstr "{count} valeurs non uniques ont été trouvées dans des colonnes qui devraient contenir des valeurs uniques. Consultez la sortie pour plus de détails."
+
+#: src/argus/validators/schema_helpers.py:64
+msgid "schema_helpers.get_schema_process_value"
+msgstr "Des process_values étaient attendus pour la colonne '{column}' du processus '{process}' mais n'ont pas été trouvés."
+
+#: src/argus/validators/schema_helpers.py:132
+msgid "helpers.get_loaded_column"
+msgstr "Une colonne pour '{column}' dans la feuille {sheet_type} '{sheet}' est attendue."
+
+#: src/argus/validators/schema_helpers.py:192
+msgid "helpers.get_loaded_sheet"
+msgstr "Une feuille {sheet_type} pour '{sheet}' est attendue."
+
+msgid "schema_helpers.missing_items"
+msgstr "{count} {item_source} {item_type} étaient attendus mais n'ont pas été trouvés. Consultez la sortie pour plus de détails."
+
+#: src/argus/validators/data_helpers.py:156
+msgid "helpers.number_unique_columns"
+msgstr "Une seule colonne d'identifiant unique était attendue pour '{sheet}' mais {count} ont été trouvées."
+
+#: src/argus/validators/data_helpers.py:166
+msgid "data_helpers.get_data_sheet_id.count_invalid"
+msgstr "{count} colonnes uniques étaient attendues pour la feuille de schéma '{sheet}' et la feuille Excel correspondante '{excel_sheet}'."
+
+#: src/argus/validators/data_helpers.py:240
+msgid "data_helpers.get_matching_columns"
+msgstr "Une seule colonne d'identifiant liable était attendue pour les feuilles '{source_sheet}' et '{target_sheet}' mais {count} ont été trouvées."
+
+#: src/argus/validators/data_helpers.py:284
+msgid "data_helpers.get_matching_columns_alt"
+msgstr "Une seule colonne d'identifiant liable était attendue pour les feuilles '{source_sheet}' et '{target_sheet}', mais '{source_sheet}' en avait {source_count} et '{target_sheet}' en avait {target_count}."
+
+#: src/argus/validators/data_helpers.py:419
+msgid "data_helpers.get_id_linking_columns.no_columns"
+msgstr "Impossible de trouver des colonnes d'identifiant potentiellement liables pour la feuille '{source_sheet}' et la feuille '{target_sheet}'."
+
+#: src/argus/validators/data_helpers.py:456
+msgid "data_helpers.get_id_linking_columns.linked_columns"
+msgstr "La colonne '{source_column}' de la feuille '{source_sheet}' a été liée à la colonne '{target_column}' de la feuille '{target_sheet}'."
+
+#: src/argus/validators/data_helpers.py:510
+msgid "data_helpers.check_id_column_overlap"
+msgstr "Trop de valeurs de la colonne '{source_column}' de la feuille '{source_sheet}' n'ont pas été trouvées dans la colonne '{target_column}' de la feuille '{target_sheet}' ; les colonnes n'ont donc pas pu être liées. Chevauchement : {overlap}. Chevauchement minimum : {min_overlap}."
+#: msgstr "Column '{source_column}' in sheet '{source_sheet}' had an overlap of {overlap} with column '{target_column}' in sheet '{target_sheet}'. A minimum of {min_overlap} is required for these columns to be considered linkable id columns."
+
+#: src/argus/validators/data_helpers.py:543
+msgid "data_helpers.check_data_exists"
+msgstr "La feuille {sheet} ne contenait aucune donnée, la règle de validation n'a donc pas pu être exécutée. Si cette feuille n'a légitimement aucune ligne, cette erreur peut être ignorée."
+
+#: src/argus/orchestrator/validation_pipeline.py:131
+msgid "validation_pipeline.calamine_cell_error"
+msgstr "Le chargement du fichier Excel '{file}' a rencontré une erreur. Vérifiez que les feuilles Excel ne contiennent pas de colonnes vides sans en-tête : {error}."
+
+#: src/argus/orchestrator/validation_pipeline.py:184
+msgid "validation_pipeline.passed"
+msgstr "Le validateur '{name}' a réussi."
+
+msgid "validation_pipeline.limit_details"
+msgstr "(Détails limités à {count} enregistrements.)"
+
+#: src/argus/loaders/base_excel_loader.py:64
+msgid "base_excel_loader.match_excel_columns_to_schema.multiple_literal_matches"
+msgstr "La colonne '{column}' de la feuille de schéma '{sheet}' avait {count} correspondances avec des colonnes. Il ne devrait y en avoir qu'une seule. Vérifiez le schéma."
+
+#: src/argus/loaders/base_excel_loader.py:94
+msgid "base_excel_loader.match_excel_columns_to_schema.fuzzy_match"
+msgstr "La colonne '{column}' de la feuille de schéma '{sheet}' a été mise en correspondance approximative avec une colonne Excel. Si cette correspondance était exacte, envisagez de renommer cette colonne à l'avenir. Consultez la sortie pour plus de détails."
+
+#: src/argus/loaders/base_excel_loader.py:111
+msgid "base_excel_loader.match_excel_columns_to_schema.fuzzy_match_miltiple"
+msgstr "La colonne '{column}' de la feuille de schéma '{sheet}' a été mise en correspondance approximative avec {count} colonnes Excel et n'a donc pas été associée, car cela entraînerait des erreurs de validation. Consultez la sortie pour plus de détails."
+
+#: src/argus/loaders/base_excel_loader.py:172
+msgid "base_excel_loader.match_excel_sheet_to_schema.fuzzy_match"
+msgstr "La feuille Excel '{excel_sheet}' a été mise en correspondance approximative avec la feuille de schéma '{schema_sheet}'. Si cette correspondance était exacte, envisagez de renommer cette feuille Excel en {schema_sheet} à l'avenir."
+
+#: src/argus/loaders/base_excel_loader.py:189
+msgid "base_excel_loader.match_excel_sheet_to_schema.fuzzy_match_multiple"
+msgstr "La feuille Excel '{excel_sheet}' a été mise en correspondance approximative avec {count} feuilles de schéma et n'a donc pas été associée. Cela entraînera des erreurs de validation indiquant que des feuilles Excel sont introuvables. Consultez la sortie pour plus de détails."
+
+msgid "base_excel_loader.match_excel_sheet_to_schema.matching_term"
+msgstr "La feuille Excel '{excel_sheet}' a été associée à la feuille de schéma '{schema_sheet}' à l'aide du terme de correspondance '{matching_term}'."
+
+#: src/argus/loaders/base_excel_loader.py:225
+msgid "base_excel_loader.check_duplicate_columns"
+msgstr "La feuille Excel '{excel_sheet}' contient {count} noms de colonnes en double et n'a pas pu être chargée. Consultez la sortie pour plus de détails."
+
+msgid "excel_loader._load_excel_sheet.unnamed_columns"
+msgstr "{count} colonnes de la feuille Excel {sheet} n'avaient pas de nom et ont été supprimées. Vérifiez si ces colonnes doivent faire partie du jeu de données ou non. Consultez la sortie pour plus de détails."
+
+#: src/argus/loaders/excel_loader.py:214
+msgid "excel_loader.load.multiple_matches"
+msgstr "La feuille Excel {sheet} a été associée à plusieurs feuilles de schéma. Cela entraînera des erreurs de validation indiquant que des feuilles Excel sont introuvables."
+
+#: src/argus/models/dynamic_model.py:601
+msgid "base_dataset.validate_schema.no_parent"
+msgstr "{count} feuilles '{sheet_type}' n'ont pas été rattachées à un parent. Il ne devrait y avoir qu'une seule feuille {sheet_type} sans parent. Consultez la sortie pour plus de détails."
+
+msgid "base_dataset.validate_schema.no_parent.issue"
+msgstr "Aucune feuille parente"
+
+msgid "base_dataset.validate_schema.multiple_parents"
+msgstr "Les feuilles '{sheet_type}' ont été associées à {count} parents différents. Il ne devrait y avoir qu'une seule feuille parente. Feuilles parentes : {parents}"
+
+msgid "base_dataset.validate_schema.missing_links"
+msgstr "{count} feuilles '{sheet_type}' n'ont pas été liées à une feuille '{linked_sheet_type}' ; les règles de validation associées n'ont donc pas pu être créées. Consultez la sortie pour plus de détails."
+
+msgid "base_dataset.validate_schema.missing_links.issue"
+msgstr "Aucune feuille '{sheet}' liée"
+
+msgid "jmmi_column_name_validator.items_not_in_dictionary"
+msgstr "{count} colonnes listaient des articles absents du dictionnaire des articles JMMI. Vérifiez que vos articles sont correctement nommés ou contactez le siège pour ajouter de nouveaux articles. Consultez la sortie pour plus de détails."
+
+msgid "jmmi_column_name_validator.items_not_in_dictionary.issue"
+msgstr "Article absent du dictionnaire des articles."
+
+msgid "jmmi_column_name_validator.missing_prefix_or_suffix"
+msgstr "{count} variables spécifiques au pays n'avaient ni préfixe ni suffixe. Consultez la sortie pour plus de détails."
+
+msgid "jmmi_column_name_validator.missing_prefix_or_suffix.issue"
+msgstr "Préfixe ou suffixe manquant."
+
+msgid "jmmi_column_name_validator.variables_not_in_dictionary"
+msgstr "{count} colonnes contenaient des variables absentes du dictionnaire des noms de colonnes standard JMMI. Vérifiez que vos articles sont correctement nommés ou contactez le siège pour ajouter de nouveaux articles. Consultez la sortie pour plus de détails."
+
+msgid "jmmi_column_name_validator.variables_not_in_dictionary.issue"
+msgstr "Variable absente du dictionnaire des noms de colonnes."
+
+msgid "jmmi_column_name_validator.invalid_columns"
+msgstr "{count} colonnes ont été trouvées alors qu'elles ne devraient pas être incluses dans le jeu de données. Consultez la sortie pour plus de détails."
+
+msgid "jmmi_column_name_validator.invalid_columns.issue"
+msgstr "La colonne doit être supprimée."
+
+msgid "jmmi_column_name_validator.standardisable_columns"
+msgstr "{count} colonnes spécifiques au pays, pouvant être standardisées, ont été trouvées. Consultez la sortie pour plus de détails."
+
+msgid "jmmi_column_name_validator.standardisable_columns.issue"
+msgstr "La colonne contient des articles et des variables standardisés."
+
+msgid "jmmi_meb_analysis_validator.suffix_check"
+msgstr "{no_expected} colonnes dans la feuille '{sheet}' devaient contenir des colonnes avec le suffixe '{expected_suffix}', mais seulement {count} ont été trouvées."
+
+msgid "jmmi_meb_analysis_validator.numeric_suffix_check"
+msgstr "Les colonnes numériques de la feuille '{sheet}' doivent comporter un suffixe, mais {count} n'en avaient pas. Suffixes attendus : {expected_suffixes}. Consultez la sortie pour plus de détails."
+
+msgid "jmmi_meb_analysis_validator.numeric_suffix_check_non_numeric_columns"
+msgstr "{count} colonnes non numériques de la feuille '{sheet}' avaient un suffixe numérique. Vérifiez si ces colonnes devraient porter ce suffixe ou si les données sont bien toutes numériques. Consultez la sortie pour plus de détails."
+
+# msgid "jmmi_meb_analysis_validator.meb_official_columns_missing"
+# msgstr "{count} non-numeric columns in the sheet '{sheet}' had a numeric suffix. Check if these columns should have this suffix or that the data is all numeric. Check output for details."
+
+# msgid "jmmi_meb_analysis_validator.meb_parallel_columns_missing"
+# msgstr "{count} non-numeric columns in the sheet '{sheet}' had a numeric suffix. Check if these columns should have this suffix or that the data is all numeric. Check output for details."
+
+# msgid "jmmi_meb_analysis_validator.no_meb_columns"
+# msgstr "{count} non-numeric columns in the sheet '{sheet}' had a numeric suffix. Check if these columns should have this suffix or that the data is all numeric. Check output for details."
+
+msgid "jmmi_data_validator.data_issues"
+msgstr "{count} valeurs de colonnes ont échoué à la validation. Consultez la sortie pour plus de détails."
+
+msgid "jmmi_data_validator.data_issues.invalid_country.issue"
+msgstr "{column} doit être composé de 3 lettres majuscules."
+
+msgid "jmmi_data_validator.data_issues.invalid_round.issue"
+msgstr "'{main_column}' doit commencer par '{start_column}', contenir '{contain_column}' et se terminer par '{end_column}'."
+
+msgid "empty_column_validator.empty_values"
+msgstr "{count} valeurs de colonnes étaient vides alors que des valeurs étaient attendues. Consultez la sortie pour plus de détails."
+
+msgid "skip_logic_validator.failed_conversions"
+msgstr "{count} expressions de logique de saut (skip logic) n'ont pas pu être évaluées. Consultez la sortie pour plus de détails."
+
+msgid "skip_logic_validator.invalid_values"
+msgstr "{count} valeurs de colonnes ne correspondaient pas à la logique de saut de la colonne. Consultez la sortie pour plus de détails."
+
+msgid "skip_logic_validator.invalid_values.issue.empty_value"
+msgstr "Aucune valeur trouvée alors que la question requise n'avait pas été sautée."
+
+msgid "skip_logic_validator.invalid_values.issue.not_empty_value"
+msgstr "Valeur trouvée alors que la question avait été sautée."

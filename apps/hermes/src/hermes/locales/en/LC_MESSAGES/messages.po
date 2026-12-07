@@ -12,7 +12,7 @@ msgstr ""
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -35,6 +35,12 @@ msgstr "Validation Rules"
 
 msgid "project.programme_page"
 msgstr "Programme Documentation"
+
+msgid "project.validator_group"
+msgstr "Validation"
+
+msgid "project.resources_group"
+msgstr "Resources"
 
 msgid "sidebar.language"
 msgstr "Language"
@@ -172,6 +178,18 @@ msgstr "Select a row above to see its messages and open the results view."
 
 msgid "summary.rule_no_messages"
 msgstr "This rule produced no messages."
+
+msgid "summary.caption_file"
+msgstr "File"
+
+msgid "summary.caption_programme"
+msgstr "Programme"
+
+msgid "summary.caption_output"
+msgstr "Output"
+
+msgid "summary.caption_validated"
+msgstr "Validated"
 
 
 ### config
