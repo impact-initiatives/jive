@@ -174,6 +174,8 @@ class SurveyChoicesCheck(BaseValidator):
             missing_binary_quesitons: list[dict[str, str]] = []
             value_difference_suffix = "value_has_difference"
             binary_value_difference_suffix = "binary_value_has_difference"
+            # binary columns can have different separators
+            binary_separators: list[str] = [".", "/"]
 
             results_df: pl.DataFrame = pl.DataFrame(
                 [
@@ -407,27 +409,43 @@ class SurveyChoicesCheck(BaseValidator):
                     value_difference_expressions.append(value_difference_expression)
 
                     # build list of binary columns
-                    questions_binary = [f"{question}.{choice}".lower() for choice in valid_choices]
+                    questions_binary: list[dict[str, list[str]]] = [
+                        {
+                            choice: [
+                                f"{question}{separator}{choice}".lower()
+                                for separator in binary_separators
+                            ]
+                        }
+                        for choice in valid_choices
+                    ]
 
                     for question_binary in questions_binary:
-                        if question_binary not in data_loaded_sheets[sheet].data.columns:
+                        matching_questions = match_list(
+                            next(iter(question_binary.values())),
+                            data_loaded_sheets[sheet].data.columns,
+                        )
+                        if not matching_questions or len(matching_questions) > 1:
                             # check if column exists
                             missing_binary_quesitons.append(
                                 {
                                     "sheet": sheet,
                                     "question": question,
-                                    "value": question_binary,
+                                    "value": ", ".join(next(iter(question_binary.values()))),
                                     "issue": self._(
                                         "survey_choices_validator.missing_binary_questions.issue",
                                     ),
                                 }
                             )
                             continue
+                        # should only be one match
+                        matching_question = matching_questions[0]
+                        filtered_questions_binary.append(matching_question)
 
-                        filtered_questions_binary.append(question_binary)
-                        choice_name: str = (
-                            question_binary.replace(f"{question}.", "").strip().lower()
-                        )
+                        choice_name = matching_question
+                        for separator in binary_separators:
+                            choice_name = (
+                                choice_name.removeprefix(f"{question}{separator}").strip().lower()
+                            )
                         question_to_list_expression = (
                             pl.col(question)
                             .cast(pl.String)
@@ -438,7 +456,10 @@ class SurveyChoicesCheck(BaseValidator):
                             .list
                         )
                         binary_question_expression_base = (
-                            pl.col(question_binary).cast(pl.String).fill_null("").str.strip_chars()
+                            pl.col(matching_question)
+                            .cast(pl.String)
+                            .fill_null("")
+                            .str.strip_chars()
                         )
 
                         # binary column should be 1 or 0 if the parent column has a value
@@ -468,7 +489,7 @@ class SurveyChoicesCheck(BaseValidator):
                                 )
                                 .otherwise(True)
                             )
-                            .alias(f"{question_binary}_{binary_value_difference_suffix}")
+                            .alias(f"{matching_question}_{binary_value_difference_suffix}")
                         )
                         binary_value_difference_expressions.append(
                             binary_value_difference_expression
