@@ -73,7 +73,7 @@ graph TD
 This steps attempts to link each `cleaning_log` sheet to at lease one `clean_data` sheet. For each possible combination of `cleaning_log` and `clean_data` sheets:
 
 1. Find possible linking columns based on column name matches in `_find_linking_column`.
-2. For each possible linking column, calculate a similarity score between the two sheet names and the overlap of the values in the matched columns in `_get_similarity_score`.
+2. For each possible linking column, calculate a similarity score between the two sheet names and the overlap of the values in the matched columns in `_get_similarity_score`. If the log is empty then only the name similarity is used.
 3. If the column with the highest similarity score has a score greater than a minimum matching score then these sheets are linked
 
 Because of loops, its possible that a `cleaning_log` will be matched to multiple `clean_data` sheets. 
