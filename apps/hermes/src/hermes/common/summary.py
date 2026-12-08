@@ -22,6 +22,7 @@ from hermes.common.severity import (
     SEVERITY_ORDER,
     VALIDATOR_CRITICAL_ISSUES,
     build_severity_badge,
+    build_severity_list,
     sort_severities,
 )
 from hermes.config import (
@@ -80,17 +81,24 @@ def render_critical_issues(results: PipelineResponse) -> None:
         """,
         unsafe_allow_html=True,
     )
+
     with st.container(border=True, key="container-critical"):
-        st.subheader(f"{_('summary.critical_title')}")
-        st.text(
+        title_col, help_col = st.columns([8, 1], vertical_alignment="center")
+        title_col.subheader(f"🚨 {_('summary.critical_title')}")
+        with (
+            help_col,
+            st.container(horizontal=True, horizontal_alignment="right"),
+            st.popover(icon="❔", label="", type="primary"),
+        ):
+            build_severity_list()
+        st.markdown(
             f"{_('summary.critical_description', count=len(critical_validator_responses_sorted))}"
         )
 
         # build the cards
         for rule_name, entry in critical_validator_responses_sorted:
             icons = " · ".join(build_severity_badge(severity) for severity in entry["severities"])
-            result_names = " / ".join(entry["result_names"])
-            heading = f"{icons} **{rule_name}** — reported `{result_names}`"
+            heading = f"{icons} **{rule_name}**"
             render_summary_card(
                 heading,
                 rule_name,

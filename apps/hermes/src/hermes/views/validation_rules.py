@@ -5,7 +5,9 @@ import re
 import streamlit as st
 
 from hermes.common.docs import build_rules_index, load_readme, load_rule_document, rule_display
-from hermes.common.severity import SEVERITY_HELP, SEVERITY_ORDER, build_severity_badge
+from hermes.common.severity import (
+    build_severity_list,
+)
 from hermes.i18n import _
 
 # --- overview readme
@@ -15,9 +17,7 @@ if readme:
     st.markdown(readme)
 
 
-st.markdown(f"**{_('rules.severities')}**")
-for severity in SEVERITY_ORDER:
-    st.markdown(f"{build_severity_badge(severity)} - {_(SEVERITY_HELP[severity])}")
+build_severity_list()
 
 # --- search
 

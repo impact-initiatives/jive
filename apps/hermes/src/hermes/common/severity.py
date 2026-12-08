@@ -1,7 +1,10 @@
 # order that severities should be displayed
 from collections.abc import Iterable
 
+import streamlit as st
 from argus.validators.base import SeverityLevel, ValidatorResult
+
+from hermes.i18n import _
 
 SEVERITY_ORDER: list[SeverityLevel] = [
     SeverityLevel.ADMIN_ERROR,
@@ -81,3 +84,11 @@ def build_severity_badge(severity: SeverityLevel, extra_text: str | None = None)
     color = SEVERITY_BADGE_COLOR[severity]
     label = f"{SEVERITY_ICON[severity]} {extra_text}" if extra_text else SEVERITY_ICON[severity]
     return f":{color}-badge[{label}]"
+
+
+def build_severity_list(filter: list[SeverityLevel] | None = None, heading: bool = True):
+    if heading:
+        st.markdown(f"**{_('rules.severities')}**")
+    for severity in SEVERITY_ORDER:
+        if filter is None or severity in filter:
+            st.markdown(f"{build_severity_badge(severity)} - {_(SEVERITY_HELP[severity])}")
