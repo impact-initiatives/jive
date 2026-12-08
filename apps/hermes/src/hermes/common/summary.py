@@ -19,6 +19,7 @@ from hermes.common.severity import (
     ACTIONABLE_ISSUES,
     SEVERITY_HELP,
     SEVERITY_ICON,
+    SEVERITY_ORDER,
     VALIDATOR_CRITICAL_ISSUES,
     build_severity_badge,
     sort_severities,
@@ -60,21 +61,43 @@ def render_critical_issues(results: PipelineResponse) -> None:
     if not critical_validator_responses:
         return
 
-    st.subheader(f"{_('summary.critical_title')}")
-    st.text(f"{_('summary.critical_description', count=len(critical_validator_responses))}")
-
-    # build the cards
-    for rule_name, entry in critical_validator_responses.items():
-        icons = " · ".join(build_severity_badge(severity) for severity in entry["severities"])
-        result_names = " / ".join(entry["result_names"])
-        heading = f"{icons} **{rule_name}** — reported `{result_names}`"
-        render_summary_card(
-            heading,
-            rule_name,
-            f"failure_details_{rule_name}",
-            [(entry["severities"][0], entry["messages"])] if entry["messages"] else [],
-            f"{_('summary.validator_no_messages')}",
+    # sort the responses
+    critical_validator_responses_sorted = sorted(
+        critical_validator_responses.items(),
+        key=lambda keyvals: (
+            min(SEVERITY_ORDER.index(severity) for severity in keyvals[1]["severities"]),
+            -len(keyvals[1]["messages"]),
+        ),
+    )
+    st.markdown(
+        """<style>
+            .st-key-container-critical {
+            border: 2px solid #FF4B4B !important;
+            border-radius: 0.5rem;
+            background-color: rgba(255, 75, 75, 0.05);
+            box-shadow: 0 1px 4px rgba(255, 75, 75, 0.15);
+        }</style>
+        """,
+        unsafe_allow_html=True,
+    )
+    with st.container(border=True, key="container-critical"):
+        st.subheader(f"{_('summary.critical_title')}")
+        st.text(
+            f"{_('summary.critical_description', count=len(critical_validator_responses_sorted))}"
         )
+
+        # build the cards
+        for rule_name, entry in critical_validator_responses_sorted:
+            icons = " · ".join(build_severity_badge(severity) for severity in entry["severities"])
+            result_names = " / ".join(entry["result_names"])
+            heading = f"{icons} **{rule_name}** — reported `{result_names}`"
+            render_summary_card(
+                heading,
+                rule_name,
+                f"failure_details_{rule_name}",
+                [(entry["severities"][0], entry["messages"])] if entry["messages"] else [],
+                f"{_('summary.validator_no_messages')}",
+            )
 
 
 def render_summary(data: ValidationData) -> None:
@@ -118,6 +141,8 @@ def render_summary(data: ValidationData) -> None:
         )
     )
 
+    render_critical_issues(results)
+
     #  KPI strip
     kpi_order = [
         SeverityLevel.ADMIN_ERROR,
@@ -139,7 +164,7 @@ def render_summary(data: ValidationData) -> None:
         )
 
     #  failing validators and issue roll-up
-    render_critical_issues(results)
+
     render_issue_summary(frame, results)
 
     # show passed checks
