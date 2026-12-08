@@ -49,6 +49,7 @@ class NaNDataCheck(BaseValidator):
         """
         with self._validation() as response:
             results: list[ValidationResult] = []
+            ignore_suffix_options: list[str] = ["_id"]
 
             output_difference_df = pl.DataFrame(
                 [
@@ -76,6 +77,15 @@ class NaNDataCheck(BaseValidator):
                     data_loaded_sheets[sheet].data.columns,
                     settings.IGNORE_COLUMNS_FOR_VALIDATION,
                 )
+
+                # ignore columns with certain suffixs
+                filtered_columns = [
+                    col
+                    for col in filtered_columns
+                    for suffix in ignore_suffix_options
+                    if col == col.removesuffix(suffix)
+                ]
+
                 filtered_df = data_loaded_sheets[sheet].data.select(filtered_columns)
 
                 # build expression to find possible invalid values or NaNs
@@ -105,57 +115,58 @@ class NaNDataCheck(BaseValidator):
                     )
                     nan_value_expressions.append(expression)
 
-                # get a df that has nan/invalid data in a row
-                nan_df = filtered_df.with_columns(nan_value_expressions)
-                has_nan = pl.any_horizontal(
-                    [pl.col(f"is_{column}_nan_value") for column in filtered_columns]
-                )
-                nan_only_df = nan_df.filter(has_nan)
-
-                # create df of only invalid data
-                # transform data from a wide format to a long format and join to flags.
-                # this allows for filtering nan values in a single operation
-                if not nan_only_df.is_empty():
-                    id_column = sheet_ids[sheet][0].data_column_name
-
-                    # unvpvot values
-                    values_df = nan_only_df.unpivot(
-                        index=[id_column],
-                        on=filtered_columns,
-                        variable_name="column",
-                        value_name="value",
+                if nan_value_expressions:
+                    # get a df that has nan/invalid data in a row
+                    nan_df = filtered_df.with_columns(nan_value_expressions)
+                    has_nan = pl.any_horizontal(
+                        [pl.col(f"is_{column}_nan_value") for column in filtered_columns]
                     )
+                    nan_only_df = nan_df.filter(has_nan)
 
-                    # unpivot flags. Extract question name from flag column name
-                    flags_df = nan_only_df.unpivot(
-                        index=[id_column],
-                        on=[f"is_{c}_nan_value" for c in filtered_columns],
-                        variable_name="flag_column_name",
-                        value_name="is_changed",
-                    ).with_columns(
-                        pl.col("flag_column_name")
-                        .str.replace("^is_", "", literal=False)
-                        .str.replace("_nan_value$", "", literal=False)
-                        .alias("column")
-                    )
+                    # create df of only invalid data
+                    # transform data from a wide format to a long format and join to flags.
+                    # this allows for filtering nan values in a single operation
+                    if not nan_only_df.is_empty():
+                        id_column = sheet_ids[sheet][0].data_column_name
 
-                    # join all together
-                    # Filter only rows where the NaN flag is True
-                    merged_df = values_df.join(
-                        flags_df, on=[id_column, "column"], how="inner"
-                    ).filter(pl.col("is_changed"))
+                        # unvpvot values
+                        values_df = nan_only_df.unpivot(
+                            index=[id_column],
+                            on=filtered_columns,
+                            variable_name="column",
+                            value_name="value",
+                        )
 
-                    # get the valies
-                    output_df = merged_df.select(
-                        [
-                            pl.col(id_column).cast(pl.String).alias("uuid"),
-                            pl.lit(sheet).alias("sheet"),
-                            pl.col("column"),
-                            pl.col("value").cast(pl.String).alias("value"),
-                        ]
-                    )
-                    # concat results to those from previous sheets
-                    output_difference_df = pl.concat([output_difference_df, output_df])
+                        # unpivot flags. Extract question name from flag column name
+                        flags_df = nan_only_df.unpivot(
+                            index=[id_column],
+                            on=[f"is_{c}_nan_value" for c in filtered_columns],
+                            variable_name="flag_column_name",
+                            value_name="is_changed",
+                        ).with_columns(
+                            pl.col("flag_column_name")
+                            .str.replace("^is_", "", literal=False)
+                            .str.replace("_nan_value$", "", literal=False)
+                            .alias("column")
+                        )
+
+                        # join all together
+                        # Filter only rows where the NaN flag is True
+                        merged_df = values_df.join(
+                            flags_df, on=[id_column, "column"], how="inner"
+                        ).filter(pl.col("is_changed"))
+
+                        # get the valies
+                        output_df = merged_df.select(
+                            [
+                                pl.col(id_column).cast(pl.String).alias("uuid"),
+                                pl.lit(sheet).alias("sheet"),
+                                pl.col("column"),
+                                pl.col("value").cast(pl.String).alias("value"),
+                            ]
+                        )
+                        # concat results to those from previous sheets
+                        output_difference_df = pl.concat([output_difference_df, output_df])
 
             if output_difference_df.height > 0:
                 results.append(
