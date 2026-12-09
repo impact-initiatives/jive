@@ -149,6 +149,9 @@ msgstr "Resources related to programmes and their dataset requirements."
 msgid "summary.critical_title"
 msgstr "Critical Issues"
 
+msgid "summary.about"
+msgstr "About"
+
 msgid "summary.critical_description"
 msgstr "These **{count}** issues can prevent validation rules from running. Address these issues and re-run the validation process."
 

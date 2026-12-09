@@ -83,14 +83,14 @@ def render_critical_issues(results: PipelineResponse) -> None:
     )
 
     with st.container(border=True, key="container-critical"):
-        title_col, help_col = st.columns([8, 1], vertical_alignment="center")
-        title_col.subheader(f"🚨 {_('summary.critical_title')}")
+        title_col, help_col = st.columns([8, 2], vertical_alignment="center")
+        title_col.subheader(f"{_('summary.critical_title')}", icon="🚨")
         with (
             help_col,
             st.container(horizontal=True, horizontal_alignment="right"),
-            st.popover(icon="❔", label="", type="primary"),
+            st.popover(icon="❔", label=f"**{_('summary.about')}**", type="secondary"),
         ):
-            build_severity_list()
+            build_severity_list(filter=[SeverityLevel.ADMIN_ERROR, SeverityLevel.ERROR])
         st.markdown(
             f"{_('summary.critical_description', count=len(critical_validator_responses_sorted))}"
         )
@@ -115,9 +115,9 @@ def render_summary(data: ValidationData) -> None:
 
     #  status banner
     if results.success:
-        st.success(f"✅ **JIVE {_('summary.validation_passed')}**")
+        st.success(f"**JIVE {_('summary.validation_passed')}**", icon="✅")
     else:
-        st.error(f"❌ **JIVE {_('summary.validation_failed')}**")
+        st.error(f"**JIVE {_('summary.validation_failed')}**", icon="❌")
 
     #  context line
     metadata = results.metadata

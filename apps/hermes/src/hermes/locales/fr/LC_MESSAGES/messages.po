@@ -149,6 +149,9 @@ msgstr "Ressources relatives aux programmes et aux exigences de leurs jeux de do
 msgid "summary.critical_title"
 msgstr "Problèmes critiques"
 
+msgid "summary.about"
+msgstr "À propos"
+
 msgid "summary.critical_description"
 msgstr "Ces **{count}** problèmes peuvent empêcher l'exécution des règles de validation. Corrigez ces problèmes puis relancez le processus de validation."
 
