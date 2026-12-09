@@ -1,6 +1,6 @@
-## Erreur d'orchestrateur – Problèmes critiques
+## Orchestrateur – Problèmes critiques
 
-Toute erreur relevant de cette catégorie doit être résolue avant de traiter les autres erreurs de validation. Ces erreurs peuvent se diviser en deux grandes catégories.
+Les problèmes critiques sont des problèmes qui empêchent certaines parties du processus de validation de s'exécuter et doivent être résolus avant de traiter les autres erreurs de validation. Ces problèmes se divisent en deux grandes catégories.
 
 ### Erreurs administrateur
 
@@ -14,4 +14,4 @@ Si une erreur administrateur est rencontrée, elle doit être signalée.
 
 ### Erreurs
 
-Il s'agit d'erreurs liées au jeu de données en cours de validation qui empêchent l'exécution d'une règle de validation. Elles sont généralement dues à des problèmes structurels du fichier Excel, c'est-à-dire des feuilles ou des colonnes manquantes ou incorrectement nommées.
+Il s'agit d'erreurs liées au jeu de données qui empêchent l'exécution d'une règle de validation. Elles sont généralement dues à des problèmes structurels du fichier Excel, c'est-à-dire des feuilles ou des colonnes manquantes ou incorrectement nommées.
