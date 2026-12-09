@@ -204,7 +204,10 @@ for validator_response, filtered_validator_response_groups in visible_validator_
         else build_severity_badge(severity)
         for severity, results in filtered_validator_response_groups
     )
-    with st.expander(f"{validator_response.name} -- {severity_summary}"):
+    with st.expander(
+        f"{validator_response.name} -- {severity_summary}",
+        expanded=(validator_response.name == pending_rule),
+    ):
         render_rule_help(validator_response.name)
         if not any(results for _, results in filtered_validator_response_groups):
             st.caption(f"{_('results.response_no_details', result=validator_response.result.name)}")

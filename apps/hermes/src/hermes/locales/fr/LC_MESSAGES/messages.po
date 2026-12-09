@@ -66,7 +66,7 @@ msgid "upload.output_dropdown.placeholder"
 msgstr "Sélectionnez un type de sortie..."
 
 msgid "upload.file_upload.title"
-msgstr "Choisissez un fichier de données à valider"
+msgstr "Fichier du jeu de données"
 
 msgid "upload.file_upload.button"
 msgstr "Lancer la validation"
@@ -78,7 +78,7 @@ msgid "upload.view_all_results"
 msgstr "Voir tous les détails des résultats"
 
 msgid "upload.no_file"
-msgstr "Téléversez un fichier ci-dessus et lancez la validation pour voir le résumé ici."
+msgstr "Importez un fichier et sélectionnez ses propriétés ci-dessus. Lancez ensuite la validation pour afficher le résumé ici."
 
 #### validation rules page
 
