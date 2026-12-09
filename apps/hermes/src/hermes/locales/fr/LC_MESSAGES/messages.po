@@ -75,7 +75,7 @@ msgid "upload.file_upload.spinner"
 msgstr "Validation en cours…"
 
 msgid "upload.view_all_results"
-msgstr "Voir tous les détails des résultats →"
+msgstr "Voir tous les détails des résultats"
 
 msgid "upload.no_file"
 msgstr "Téléversez un fichier ci-dessus et lancez la validation pour voir le résumé ici."
@@ -150,7 +150,7 @@ msgid "summary.critical_title"
 msgstr "Problèmes critiques"
 
 msgid "summary.critical_description"
-msgstr "Ces {count} problèmes peuvent empêcher l'exécution des règles de validation. Corrigez ces problèmes puis relancez le processus de validation."
+msgstr "Ces **{count}** problèmes peuvent empêcher l'exécution des règles de validation. Corrigez ces problèmes puis relancez le processus de validation."
 
 msgid "summary.validator_no_messages"
 msgstr "Aucun message au niveau du validateur n'a été enregistré."

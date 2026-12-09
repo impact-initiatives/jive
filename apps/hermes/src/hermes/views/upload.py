@@ -62,7 +62,12 @@ stored_results = load_session_results()
 if stored_results is not None:
     render_summary(stored_results)
     with st.bottom:
-        if st.button(_("upload.view_all_results"), use_container_width=True):
+        if st.button(
+            _("upload.view_all_results"),
+            use_container_width=True,
+            icon=":material/arrow_forward:",
+            icon_position="right",
+        ):
             st.switch_page(RESULTS_PAGE)
 else:
     st.info(_("upload.no_file"))

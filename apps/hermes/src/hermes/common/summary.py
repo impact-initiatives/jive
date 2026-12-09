@@ -203,7 +203,11 @@ def render_summary_card(
             render_rule_help(rule_name)
         with link_column:
             if st.button(
-                f"{_('summary.view_details_button')} →", key=button_key, use_container_width=True
+                f"{_('summary.view_details_button')}",
+                key=button_key,
+                use_container_width=True,
+                icon=":material/arrow_forward:",
+                icon_position="right",
             ):
                 st.session_state[FOCUS_RULE_KEY] = rule_name
                 st.switch_page(RESULTS_PAGE)
