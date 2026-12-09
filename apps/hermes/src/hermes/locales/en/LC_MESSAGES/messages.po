@@ -100,6 +100,9 @@ msgstr "No documentation file found for this rule."
 msgid "docs.about"
 msgstr "About this rule"
 
+msgid "docs.about_error"
+msgstr "About this error"
+
 
 ### results page
 

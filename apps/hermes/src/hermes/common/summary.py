@@ -5,7 +5,7 @@ from typing import Any
 import polars as pl
 import streamlit as st
 from argus.orchestrator.output_models import PipelineResponse
-from argus.validators.base import SeverityLevel
+from argus.validators.base import SeverityLevel, ValidatorResult
 
 from hermes.common.data import (
     ValidationData,
@@ -31,6 +31,9 @@ from hermes.config import (
 )
 from hermes.i18n import _
 
+# name of the md file
+CRITICAL_ERRORS_RULE = "ArgusOrchestrator"
+
 
 def render_critical_issues(results: PipelineResponse) -> None:
     """Builds one card per rule where the rule result is reported as
@@ -51,7 +54,7 @@ def render_critical_issues(results: PipelineResponse) -> None:
         )
         if severity not in entry["severities"]:
             entry["severities"].append(severity)
-        result_name = validator.result.name
+        result_name = validator.result
         if result_name not in entry["result_names"]:
             entry["result_names"].append(result_name)
         for message in get_validator_messages(validator):
@@ -105,6 +108,7 @@ def render_critical_issues(results: PipelineResponse) -> None:
                 f"failure_details_{rule_name}",
                 [(entry["severities"][0], entry["messages"])] if entry["messages"] else [],
                 f"{_('summary.validator_no_messages')}",
+                entry["result_names"],
             )
 
 
@@ -191,6 +195,7 @@ def render_summary_card(
     button_key: str,
     message_groups: list[tuple[SeverityLevel, list[str]]],
     empty_caption: str,
+    response_result: list[ValidatorResult] | None = None,
 ) -> None:
     """Bordered card with a heading, the rule's help button, and a button that
     opens the results page filtered to the rule."""
@@ -200,7 +205,14 @@ def render_summary_card(
         )
         heading_column.markdown(heading)
         with help_column:
-            render_rule_help(rule_name)
+            if response_result is not None and set(response_result).issubset(
+                VALIDATOR_CRITICAL_ISSUES
+            ):
+                # display the orchestrator errors md file for critical errors
+                render_rule_help(CRITICAL_ERRORS_RULE, "docs.about_error")
+            else:
+                render_rule_help(rule_name)
+
         with link_column:
             if st.button(
                 f"{_('summary.view_details_button')}",

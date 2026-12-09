@@ -95,13 +95,13 @@ def load_readme(
     )
 
 
-def render_rule_help(rule_name: str) -> None:
+def render_rule_help(rule_name: str, label: str = "docs.about") -> None:
     """'Adds a pop over button to display the rules documentation.
     Displays nothing when there is no documentation."""
     doc = load_rule_document(rule_name)
     if doc is None:
         return
-    with st.popover(f"ℹ️ {_('docs.about')}"):
+    with st.popover(f"ℹ️ {_(label)}"):
         st.markdown(doc)
 
 
