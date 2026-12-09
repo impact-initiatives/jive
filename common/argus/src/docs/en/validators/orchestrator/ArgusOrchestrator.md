@@ -1,16 +1,15 @@
-## Orchestrator Errors
-These errors can fall into two main categories. Any errors under this category should be resolved before addressing other validation errors.
+## Orchestrator Error - Critical Issues
+Any errors under this category should be resolved before addressing other validation errors. These errors can fall into two main categories.
 
 ### Admin Errors
 These are errors with the underlying validation process and could be issues related to:
-- Underlying code
+- Underlying application code
 - Dataset schemas
 - Loading excel files
 
 If an admin error is encountered it should be reported.
 
 ### Errors
-These are errors related to the specific dataset and could be related to:
-- Structural issues with the excel file. I.e - missing sheets, incorrectly named sheets/columns.
+These are errors related to the dataset being validated that prevent a validation rule from running. These are generally related to structural issues with the excel file. i.e: missing or incorrectly named sheets or columns.
 
 

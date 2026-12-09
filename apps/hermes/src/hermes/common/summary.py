@@ -22,7 +22,6 @@ from hermes.common.severity import (
     SEVERITY_ORDER,
     VALIDATOR_CRITICAL_ISSUES,
     build_severity_badge,
-    build_severity_list,
     sort_severities,
 )
 from hermes.config import (
@@ -91,9 +90,8 @@ def render_critical_issues(results: PipelineResponse) -> None:
         with (
             help_col,
             st.container(horizontal=True, horizontal_alignment="right"),
-            st.popover(icon="❔", label=f"**{_('summary.about')}**", type="secondary"),
         ):
-            build_severity_list(filter=[SeverityLevel.ADMIN_ERROR, SeverityLevel.ERROR])
+            render_rule_help(CRITICAL_ERRORS_RULE, "summary.about", icon="❔")
         st.markdown(
             f"{_('summary.critical_description', count=len(critical_validator_responses_sorted))}"
         )
