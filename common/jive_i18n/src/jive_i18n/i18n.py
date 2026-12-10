@@ -58,7 +58,7 @@ class I18nService:
                 self._cache[locale] = self._cache.get("en", gettext.NullTranslations())
         return self._cache[locale]
 
-    def _(self, key: str, **kwargs: str | int | float) -> str:
+    def translate(self, key: str, **kwargs: str | int | float) -> str:
         """
         Lookup message by key and format it.
         The 'key' passed here must match the 'msgid' in the .po file.

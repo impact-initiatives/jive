@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 
-from argus.i18n import _
+from argus.i18n import translate
 
 from ..common.list_matching import (
     FuzzMatch,
@@ -244,7 +244,7 @@ class BaseExcelLoader:
             return result
 
     def _(self, key: str, **kwargs: str | int | float):
-        return _(key, **kwargs)
+        return translate(key, **kwargs)
 
 
 @dataclass(slots=True)

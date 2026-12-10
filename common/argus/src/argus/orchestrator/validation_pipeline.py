@@ -8,7 +8,7 @@ from fastexcel import CalamineCellError
 from jive_logging.logger import get_logger
 
 from ..config import settings
-from ..i18n import _, i18n
+from ..i18n import i18n, translate
 from ..loaders.base import DataSheetMap
 from ..loaders.base_excel_loader import ExcelLoaderData
 from ..loaders.excel_loader import ExcelLoader, ExcelSource
@@ -36,11 +36,6 @@ _BUCKET_PRECEDENCE: tuple[tuple[str, frozenset[SeverityLevel]], ...] = (
 )
 
 
-class OrchestratorError(Exception):
-    def __init__(self, details: list[ValidationResult]):
-        self.details = details
-
-
 class ValidationPipeline:
     def __init__(self):
         self.set_errors: set[SeverityLevel] = set([SeverityLevel.ADMIN_ERROR, SeverityLevel.ERROR])
@@ -53,13 +48,15 @@ class ValidationPipeline:
             return Path(override).name
         if isinstance(source, (Path, str)):
             return Path(source).name
-        # file-like: open files, BytesIO with a name set, Streamlit UploadedFile, ...
+        # file-like: open files, BytesIO with a name set, Streamlit UploadedFile,
         name = getattr(source, "name", None)
         if isinstance(name, str) and name:
             return Path(name).name
         return ""
 
-    def _setup_schema(self, programme_type: str, output_type: str, locale: str):
+    def _setup_schema(
+        self, programme_type: str, output_type: str, locale: str
+    ) -> DynamicDefinedDataset | DynamicDataset:
         """Initialise schema and validators based on dataset type.
 
         Raises:
@@ -111,7 +108,7 @@ class ValidationPipeline:
                 Defaults to "en".
 
         Returns:
-            dict[str, Any]: json results
+            PipelineResponse: Responses from the pipeline components and validation rules
         """
         locale = locale.lower()
         token = i18n.set_locale(locale)
@@ -129,7 +126,6 @@ class ValidationPipeline:
         logger.info("Compiling validation results.", extra={"file": self.filename})
         return self._compile_results(
             results=results,
-            filepath=filepath,
             programme_type=programme_type,
             output_type=output_type,
         )
@@ -147,7 +143,8 @@ class ValidationPipeline:
             filepath (Path): The excel filepath.
 
         Returns:
-            list[ValidationResult]: validation results.
+            list[ValidatorResponse]: validation responses from the validation rules or orchestrator
+            components.
 
         """
         all_responses: list[ValidatorResponse] = []
@@ -264,7 +261,7 @@ class ValidationPipeline:
         except CalamineCellError as ce:
             orchestrator_results.append(
                 ValidationResult(
-                    message=_(
+                    message=translate(
                         "validation_pipeline.calamine_cell_error", file=self.filename, error=str(ce)
                     ),
                     severity=SeverityLevel.ERROR,
@@ -381,7 +378,6 @@ class ValidationPipeline:
         results: list[ValidatorResponse],
         programme_type: str,
         output_type: str,
-        filepath: ExcelSource,
     ) -> PipelineResponse:
         """Compile validator responses into the typed pipeline output."""
         buckets: dict[str, list[ValidatorResponse]] = {
@@ -427,7 +423,7 @@ class ValidationPipeline:
                     result.details[key] = value[: settings.LIMIT_DETAILS_THRESHOLD]
                     was_truncated = True
             if was_truncated:
-                result.message = f"{result.message} " + _(
+                result.message = f"{result.message} " + translate(
                     "validation_pipeline.limit_details", count=settings.LIMIT_DETAILS_THRESHOLD
                 )
 

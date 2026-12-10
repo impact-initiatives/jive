@@ -8,24 +8,24 @@ from hermes.common.docs import build_rules_index, load_readme, load_rule_documen
 from hermes.common.severity import (
     build_severity_list,
 )
-from hermes.i18n import _
+from hermes.i18n import translate
 
 # --- overview readme
 
 readme = load_readme()
 if readme:
-    st.markdown(readme)
+    _ = st.markdown(readme)
 
 
 build_severity_list()
 
 # --- search
 
-search_text = st.text_input(f"{_('rules.search')}", placeholder="e.g. rule name…")
+search_text = st.text_input(f"{translate('rules.search')}", placeholder="e.g. rule name…")
 
 index = build_rules_index()
 if not index:
-    st.info(f"{_('rules.not_found')}")
+    _ = st.info(f"{translate('rules.not_found')}")
     st.stop()
 
 # --- filtering
@@ -74,7 +74,7 @@ for folder, names in sorted(index.items()):
         visible_documentation_sections[folder] = matched_documentation
 
 if search_text and not visible_documentation_sections:
-    st.info(f"{_('rules.search_not_found', search_text=search_text)}")
+    _ = st.info(f"{translate('rules.search_not_found', search_text=search_text)}")
     st.stop()
 
 # --- table of contents
@@ -85,21 +85,18 @@ for folder, matched_documentation in visible_documentation_sections.items():
     table_of_contents.append(f"- [{title}](#{anchor})")
     for title, _body in matched_documentation:
         table_of_contents.append(f"  - [{title}](#{build_heading_link(title)})")
-st.markdown("\n".join(table_of_contents))
+_ = st.markdown("\n".join(table_of_contents))
 
 # --- sections
 
 for folder, matched_documentation in visible_documentation_sections.items():
     title, anchor = section_display(folder)
-    st.header(title, anchor=anchor)
+    _ = st.header(title, anchor=anchor)
     _name, readme_body = rule_display(title, load_readme(folder))
     if readme_body:
-        st.markdown(readme_body)
-    st.divider()
+        _ = st.markdown(readme_body)
+    _ = st.divider()
     for title, body in matched_documentation:
-        st.subheader(title, anchor=build_heading_link(title))
-        if body:
-            st.markdown(body)
-        else:
-            st.caption(f"{_('rules.rule_not_found')}")
-        st.divider()
+        _ = st.subheader(title, anchor=build_heading_link(title))
+        _ = st.markdown(body) if body else st.caption(f"{translate('rules.rule_not_found')}")
+        _ = st.divider()

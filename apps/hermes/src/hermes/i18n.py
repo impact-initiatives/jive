@@ -16,10 +16,10 @@ def current_locale() -> str:
     return st.session_state.get(LANGUAGE_KEY, settings.fallback_locale)
 
 
-def _(key: str, **kwargs: str | int | float) -> str:
+def translate(key: str, **kwargs: str | int | float) -> str:
     """Translate a message key in the current locale."""
     token = i18n.set_locale(current_locale())
     try:
-        return i18n._(key, **kwargs)
+        return i18n.translate(key, **kwargs)
     finally:
         i18n.reset_locale(token)

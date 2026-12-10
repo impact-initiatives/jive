@@ -4,7 +4,7 @@ import streamlit as st
 
 from hermes.common.docs import load_readme
 
-st.markdown(
+_ = st.markdown(
     load_readme(
         base_directory=resources.files("hermes") / "../docs", root_folder="", file_name="about.md"
     )

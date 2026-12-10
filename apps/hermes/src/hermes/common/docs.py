@@ -7,7 +7,7 @@ from pathlib import Path
 import streamlit as st
 
 from hermes.config import get_settings
-from hermes.i18n import _, current_locale
+from hermes.i18n import current_locale, translate
 
 settings = get_settings()
 
@@ -101,8 +101,8 @@ def render_rule_help(rule_name: str, label: str = "docs.about", icon: str = "ℹ
     doc = load_rule_document(rule_name)
     if doc is None:
         return
-    with st.popover(f"{icon} {_(label)}"):
-        st.markdown(doc)
+    with st.popover(f"{icon} {translate(label)}"):
+        _ = st.markdown(doc)
 
 
 @cache

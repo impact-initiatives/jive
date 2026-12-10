@@ -2,7 +2,7 @@ import logging
 
 from jive_logging.logger import LoggingConfig, configure, get_logger
 
-configure(
+_ = configure(
     LoggingConfig(log_file="jive-hermes.log", third_party_levels={"fastexcel": logging.ERROR})
 )
 

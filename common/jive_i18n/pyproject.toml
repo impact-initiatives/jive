@@ -19,6 +19,9 @@ dev = [
 [project.scripts]
 jive_i18n = "jive_i18n:main"
 
+[tool.uv.build-backend]
+module-name = "jive_i18n"
+
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"

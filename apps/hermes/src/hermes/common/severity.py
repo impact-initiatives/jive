@@ -4,7 +4,7 @@ from collections.abc import Iterable
 import streamlit as st
 from argus.validators.base import SeverityLevel, ValidatorResult
 
-from hermes.i18n import _
+from hermes.i18n import translate
 
 SEVERITY_ORDER: list[SeverityLevel] = [
     SeverityLevel.ADMIN_ERROR,
@@ -46,7 +46,7 @@ VALIDATOR_CRITICAL_ISSUES: frozenset[ValidatorResult] = frozenset(
         ValidatorResult.ORCHESTRATOR_ERROR,
     }
 )
-_RESULT_BUCKETS: list[tuple[SeverityLevel, str]] = [
+RESULT_BUCKETS: list[tuple[SeverityLevel, str]] = [
     (SeverityLevel.ADMIN_ERROR, "admin_errors"),
     (SeverityLevel.ERROR, "errors"),
     (SeverityLevel.WARNING, "warnings"),
@@ -88,7 +88,9 @@ def build_severity_badge(severity: SeverityLevel, extra_text: str | None = None)
 
 def build_severity_list(filter: list[SeverityLevel] | None = None, heading: bool = True):
     if heading:
-        st.markdown(f"**{_('rules.severities')}**")
+        _ = st.markdown(f"**{translate('rules.severities')}**")
     for severity in SEVERITY_ORDER:
         if filter is None or severity in filter:
-            st.markdown(f"{build_severity_badge(severity)} - {_(SEVERITY_HELP[severity])}")
+            _ = st.markdown(
+                f"{build_severity_badge(severity)} - {translate(SEVERITY_HELP[severity])}"
+            )

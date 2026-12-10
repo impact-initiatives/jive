@@ -9,8 +9,8 @@ from argus.orchestrator.validation_pipeline import ValidationPipeline
 from argus.validators.base import SeverityLevel, ValidationResult, ValidatorResponse
 
 from hermes.common.severity import (
-    _RESULT_BUCKETS,
     ACTIONABLE_ISSUES,
+    RESULT_BUCKETS,
     SEVERITY_ORDER,
     build_severity_badge,
     sort_severities,
@@ -46,7 +46,7 @@ def get_validator_items(
     response: PipelineResponse,
 ) -> Generator[tuple[SeverityLevel, ValidatorResponse]]:
     """get ``(severity, validator)`` for every validator, in severity order."""
-    for severity, attribute in _RESULT_BUCKETS:
+    for severity, attribute in RESULT_BUCKETS:
         for validator in getattr(response, attribute):
             yield severity, validator
 
@@ -186,16 +186,16 @@ def render_message_groups(
     contains multiple severities, so a single-severity card doesn't repeat
     what its heading already states."""
     if not message_groups:
-        st.caption(empty_caption)
+        _ = st.caption(empty_caption)
         return
     single_severity = len(message_groups) == 1
     for severity, messages in message_groups:
         if not single_severity:
-            st.markdown(f"{build_severity_badge(severity)}")
+            _ = st.markdown(f"{build_severity_badge(severity)}")
         if len(messages) == 1:
-            st.markdown(messages[0])
+            _ = st.markdown(messages[0])
         else:
-            st.markdown("\n".join(f"- {message}" for message in messages))
+            _ = st.markdown("\n".join(f"- {message}" for message in messages))
 
 
 def severity_message_groups(

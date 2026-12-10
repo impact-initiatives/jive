@@ -6,7 +6,7 @@ from enum import StrEnum, auto
 from pathlib import Path
 from typing import Any
 
-from argus.i18n import _
+from argus.i18n import translate
 
 
 class SeverityLevel(StrEnum):
@@ -57,7 +57,7 @@ class ValidatorResponse:
 
 class MissingComponents(Exception):
     def __init__(self, details: list[ValidationResult]):
-        self.details = details
+        self.details: list[ValidationResult] = details
 
 
 class BaseValidator(ABC):
@@ -73,7 +73,7 @@ class BaseValidator(ABC):
         pass
 
     def _(self, key: str, **kwargs: str | int | float):
-        return _(key, **kwargs)
+        return translate(key, **kwargs)
 
     @contextmanager
     def _validation(self) -> Generator[ValidatorResponse]:

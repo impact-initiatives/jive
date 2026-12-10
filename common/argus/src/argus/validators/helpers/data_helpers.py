@@ -1,6 +1,6 @@
 import polars as pl
 
-from argus.i18n import _
+from argus.i18n import translate
 
 from ...common.list_matching import get_set_overlap, match_sheet_columns, match_sheet_columns_ids
 from ...common.schema_matching import get_matching_unique_columns
@@ -20,7 +20,7 @@ def get_data_loaded_sheet(
     Args:
         data (ExcelLoaderData): excel data
         sheet_name (str): name of sheet to load
-        rule (str): validation rule
+
         check_data (bool): check to see if the dataframe actually contains data
 
     Returns:
@@ -32,7 +32,7 @@ def get_data_loaded_sheet(
 
     if loaded_sheet is None:
         result = ValidationResult(
-            message=_("helpers.get_loaded_sheet", sheet=sheet_name, sheet_type="data"),
+            message=translate("helpers.get_loaded_sheet", sheet=sheet_name, sheet_type="data"),
             severity=SeverityLevel.ERROR,
             sheet_name=sheet_name,
         )
@@ -50,7 +50,7 @@ def get_data_loaded_sheets(
     Args:
         data (ExcelLoaderData): excel data
         sheet_names (List[str]): list of sheet names to load
-        rule (str): validation rule
+
         check_data (bool): check to see if the dataframe actually contains data
 
     Returns:
@@ -82,7 +82,7 @@ def get_data_loaded_column(
     Args:
         loaded_sheet (SheetMap): sheet the column is on
         column_name (str): name of the column to find
-        rule (str): validation rule
+
 
     Returns:
         tuple[ValidationResult | None, ColumnMap | None]: validation error if any,
@@ -93,7 +93,7 @@ def get_data_loaded_column(
     column = loaded_sheet.get_column_map(column_name)
     if column is None:
         result = ValidationResult(
-            message=_(
+            message=translate(
                 "helpers.get_loaded_column",
                 column=column_name,
                 sheet=loaded_sheet.data_sheet_name,
@@ -114,7 +114,7 @@ def get_data_loaded_columns(
 
     Args:
         data (dict[str, SheetMap]): column names and data loaded sheet
-        rule (str): validation rule
+
 
     Returns:
         tuple[List[ValidationResult], dict[str, ColumnMap]]: list of validation errors
@@ -150,7 +150,7 @@ def get_data_sheet_id(
         sheet_name (str): name of sheet
         schema (BaseDatasetSchema): dataset schema
         loaded_sheet (SheetMap):  loaded sheet
-        rule (str): validation rule
+
         expected (int, optional): how many matches are expected. Defaults to 1.
 
     Returns:
@@ -162,13 +162,15 @@ def get_data_sheet_id(
 
     if not ids:
         result = ValidationResult(
-            message=_("helpers.number_unique_columns", sheet=loaded_sheet.data_sheet_name, count=0),
+            message=translate(
+                "helpers.number_unique_columns", sheet=loaded_sheet.data_sheet_name, count=0
+            ),
             severity=SeverityLevel.ERROR,
             sheet_name=loaded_sheet.data_sheet_name,
         )
     elif len(ids) != expected:
         result = ValidationResult(
-            message=_(
+            message=translate(
                 "data_helpers.get_data_sheet_id.count_invalid",
                 count=expected,
                 sheet=sheet_name,
@@ -190,7 +192,7 @@ def get_data_sheet_ids(
     Args:
         schema (BaseDatasetSchema): dataset schema
         data (dict[str, SheetMap]): name of sheet, loaded sheet
-        rule (str): validation rule
+
         expected (int, optional): how many matches are expected. Defaults to 1.
 
     Returns:
@@ -224,7 +226,7 @@ def get_matching_columns(
         source_sheet (str): source sheet
         target (List[ColumnMap]): list of target columns
         target_sheet (str): target sheet
-        rule (str): validation rule
+
 
     Returns:
         tuple[ValidationResult | None, list[ColumnMap]]: validation errors if any,
@@ -239,7 +241,7 @@ def get_matching_columns(
     # should only be one matching id column between the sheets.
     if len(matching_columns) != 1:
         result = ValidationResult(
-            message=_(
+            message=translate(
                 "data_helpers.get_matching_columns",
                 source_sheet=source_sheet,
                 target_sheet=target_sheet,
@@ -270,7 +272,7 @@ def get_matching_columns_alt(
         source_sheet (str): source sheet
         target (List[ColumnMap]): list of target columns
         target_sheet (str): target sheet
-        rule (str): validation rule
+
 
     Returns:
         tuple[ValidationResult | None, list[DataColumnMap], list[DataColumnMap]]:
@@ -281,7 +283,7 @@ def get_matching_columns_alt(
     source_columns, target_columns = match_sheet_columns_ids(source, target)
     if len(source_columns) != 1 or len(target_columns) != 1:
         result = ValidationResult(
-            message=_(
+            message=translate(
                 "data_helpers.get_matching_columns_alt",
                 source_sheet=source_sheet,
                 target_sheet=target_sheet,
@@ -416,7 +418,7 @@ def get_id_linking_columns(
             if result_match_alt is not None:
                 results.append(
                     ValidationResult(
-                        message=_(
+                        message=translate(
                             "data_helpers.get_id_linking_columns.no_columns",
                             source_sheet=source_sheet,
                             target_sheet=target_sheet,
@@ -456,7 +458,7 @@ def get_id_linking_columns(
 
     results.append(
         ValidationResult(
-            message=_(
+            message=translate(
                 "data_helpers.get_id_linking_columns.linked_columns",
                 source_sheet=source_sheet,
                 source_column=source_sheet_id_column.data_column_name,
@@ -493,7 +495,7 @@ def check_id_column_overlap(
         target_column (str): name of the target column
         target_dataframe (DataFrame): dataframe of the target dataset
         target_sheet (str): name of the target sheet
-        rule (str): validation rule
+
         min_overlap (float, optional): minimum overlap required to be considered linkable columns.
             Defaults to 0.9.
         exclude_id_values (list[str]): remove these items from the sets being compared. eg: 'all'
@@ -524,7 +526,7 @@ def check_id_column_overlap(
 
     if overlap < min_overlap:
         result = ValidationResult(
-            message=_(
+            message=translate(
                 "data_helpers.check_id_column_overlap",
                 source_sheet=source_sheet,
                 source_column=source_column,
@@ -545,14 +547,14 @@ def check_data_exists(data: pl.DataFrame, sheet: str) -> ValidationResult | None
     Args:
         data (pl.DataFrame): Dataframe to check
         sheet (str): Name of excel sheet
-        rule (str): validation Rule
+
 
     Returns:
         ValidationResult | None: error if no data in dataframe, else None
     """
     if data.height < 1:
         return ValidationResult(
-            message=_(
+            message=translate(
                 "data_helpers.check_data_exists",
                 sheet=sheet,
             ),

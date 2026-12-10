@@ -23,10 +23,11 @@ class ExcelLoader(BaseExcelLoader):
     def _to_source(source: ExcelSource) -> Path | str | bytes:
         """Normalise any supported input to something fastexcel accepts."""
         if isinstance(source, (Path, str)):
-            return source  # leave disk paths alone
+            # on local disk
+            return source
         if isinstance(source, bytes):
-            return source  # already bytes (e.g. an HTTP response body)
-        # BinaryIO: Streamlit UploadedFile, BytesIO, open binary file, ...
+            # HTTP response body, bytes
+            return source
         data = source.read()
         if not data:
             raise ValueError("Empty file-like object passed to ExcelLoader.load()")

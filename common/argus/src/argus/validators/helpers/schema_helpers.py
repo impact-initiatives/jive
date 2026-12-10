@@ -1,4 +1,4 @@
-from argus.i18n import _
+from argus.i18n import translate
 
 from ...models.base import ProcessValueMap, SchemaColumnMap, SchemaSheetMap
 from ...models.base_dataset_schemas import BaseDatasetSchema
@@ -16,7 +16,7 @@ def get_schema_process_value(
         process_value_map_name (str): name of process
         sheet_name (str): sheet name
         schema_column (ColumnMapping): schema column that process is linked to
-        rule (str): validation rule
+
 
     Returns:
         tuple[ValidationResult | None, ProcessValueMap | None]: validation errors if any
@@ -29,7 +29,7 @@ def get_schema_process_value(
 
     if process_values is None or len(process_values.values) == 0:
         result = ValidationResult(
-            message=_(
+            message=translate(
                 "schema_helpers.get_schema_process_value",
                 column=schema_column.standard_name,
                 process=process_value_map_name,
@@ -53,7 +53,7 @@ def get_schema_process_values(
     Args:
         data (dict[str, dict[str, ColumnMapping]]): sheet name,
              [process value name, schema column]
-        rule (str): validation rule
+
 
     Returns:
         tuple[List[ValidationResult], dict[str, ProcessValueMap]]: validation errors if
@@ -83,7 +83,7 @@ def get_schema_loaded_column(
     Args:
         loaded_sheet (SheetMapping): loaded schema sheet containing the column
         column (str): column to find
-        rule (str): validation rule
+
 
     Returns:
         tuple[ValidationResult | None, ColumnMapping | None]: validation errors if any,
@@ -96,7 +96,7 @@ def get_schema_loaded_column(
     if schema_column is None:
         # should not actually happen as its already mapped above.
         result = ValidationResult(
-            message=_(
+            message=translate(
                 "helpers.get_loaded_column",
                 column=column,
                 sheet=loaded_sheet.standard_name,
@@ -116,7 +116,7 @@ def get_schema_loaded_columns(
 
     Args:
         data (dict[str, SheetMapping]): column name, loaded schema sheet
-        rule (str): validation rule
+
 
     Returns:
         tuple[List[ValidationResult], dict[str, ColumnMapping]]: list of validation
@@ -147,7 +147,7 @@ def get_schema_loaded_sheet(
     Args:
         schema (BaseDatasetSchema): dataset scheema
         sheet_name (str): name of sheet to load
-        rule (str): validation rule
+
 
     Returns:
         tuple[ValidationResult | None, SheetMapping | None]: validation error if any,
@@ -158,7 +158,7 @@ def get_schema_loaded_sheet(
 
     if not schema_sheet:
         result = ValidationResult(
-            message=_("helpers.get_loaded_sheet", sheet=sheet_name, sheet_type="schema"),
+            message=translate("helpers.get_loaded_sheet", sheet=sheet_name, sheet_type="schema"),
             severity=SeverityLevel.ERROR,
             sheet_name=sheet_name,
         )
@@ -174,7 +174,7 @@ def get_schema_loaded_sheets(
     Args:
         schema (BaseDatasetSchema): dataset scheema
         sheet_names (List[str]): list of names of sheets to load
-        rule (str): validation rule
+
 
     Returns:
         tuple[List[ValidationResult], dict[str, SheetMapping]]: list of validation
@@ -229,7 +229,7 @@ def consolidate_messages(
                 items.append(result.sheet_name)
 
         result = ValidationResult(
-            message=_(
+            message=translate(
                 "schema_helpers.missing_items",
                 item_type=item_type,
                 item_source=item_source,

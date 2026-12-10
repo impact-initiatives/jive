@@ -16,20 +16,20 @@ from hermes.common.data import (
 from hermes.common.docs import render_rule_help
 from hermes.common.severity import SEVERITY_ORDER, build_severity_badge
 from hermes.config import FOCUS_RULE_KEY
-from hermes.i18n import _
+from hermes.i18n import translate
 
-st.title(f"{_('results.title')}")
+_ = st.title(f"{translate('results.title')}")
 
 validation_data: ValidationData | None = load_session_results()
 if validation_data is None:
-    st.info(f"{_('results.no_validation')}")
+    _ = st.info(f"{translate('results.no_validation')}")
     st.stop()
 
 # --- findings: one per validator, results grouped by their own severity
 
 validator_responses = list(get_validator_items(validation_data.response))
 if not validator_responses:
-    st.success(f"{_('results.no_results')}")
+    _ = st.success(f"{translate('results.no_results')}")
     st.stop()
 
 total_rows = sum(
@@ -37,8 +37,12 @@ total_rows = sum(
     for _, validator in validator_responses
     for result in validator.details
 )
-st.caption(
-    f"{_('results.summary', count_responses=len(validator_responses), total_rows=total_rows)}"
+_ = st.caption(
+    f"{
+        translate(
+            'results.summary', count_responses=len(validator_responses), total_rows=total_rows
+        )
+    }"
 )
 
 #  page filters
@@ -79,7 +83,7 @@ if pending_rule is not None and pending_rule in rule_options:
 
 # page filters
 severities = st.multiselect(
-    f"{_('results.severity_filter')}",
+    f"{translate('results.severity_filter')}",
     options=list(severity_rank),
     default=default_severity,
     key="severity_filter",
@@ -87,7 +91,7 @@ severities = st.multiselect(
     args=("severity_filter",),
 )
 rules = st.multiselect(
-    f"{_('results.rule_filter')}",
+    f"{translate('results.rule_filter')}",
     options=rule_options,
     default=[],
     key="rules_filter",
@@ -95,7 +99,7 @@ rules = st.multiselect(
     args=("rules_filter",),
 )
 search = st.text_input(
-    f"{_('results.search_filter')}",
+    f"{translate('results.search_filter')}",
     placeholder="e.g. column name…",
     key="search_filter",
     on_change=_save_filter_state,
@@ -192,7 +196,7 @@ for bucket_severity, validator_response in validator_responses:
         filtered_validator_response_groups.sort(key=lambda group: SEVERITY_ORDER.index(group[0]))
         visible_validator_responses.append((validator_response, filtered_validator_response_groups))
 
-st.markdown(f"{_('results.search_result', count=len(visible_validator_responses))}")
+_ = st.markdown(f"{translate('results.search_result', count=len(visible_validator_responses))}")
 
 # Display the results. one expander per validator, messages labelled with their severity
 
@@ -210,19 +214,21 @@ for validator_response, filtered_validator_response_groups in visible_validator_
     ):
         render_rule_help(validator_response.name)
         if not any(results for _, results in filtered_validator_response_groups):
-            st.caption(f"{_('results.response_no_details', result=validator_response.result.name)}")
+            _ = st.caption(
+                f"{translate('results.response_no_details', result=validator_response.result.name)}"
+            )
             continue
         for severity, results in filtered_validator_response_groups:
             # for each severity grouping in the parent
             for result in results:
                 # for each result in the severity grouping
-                st.markdown(f"{build_severity_badge(severity)} — {result.message}")
+                _ = st.markdown(f"{build_severity_badge(severity)} — {result.message}")
 
                 result_details_df = get_item_frame(validation_data, validator_response, result)
                 if result_details_df is None:
-                    st.caption(f"{_('results.result_no_details')}")
+                    _ = st.caption(f"{translate('results.result_no_details')}")
                 else:
-                    st.dataframe(
+                    _ = st.dataframe(
                         result_details_df,
                         width="stretch",
                         hide_index=True,
@@ -280,7 +286,7 @@ if visible_validator_responses:
                     )
 
         validator_frame = pl.concat(validator_frames, how="diagonal")
-        validator_frame.write_excel(
+        _ = validator_frame.write_excel(
             workbook,
             worksheet=_unique_sheet_name(validator_response.name),
             autofilter=True,
@@ -288,9 +294,9 @@ if visible_validator_responses:
         )
 
     workbook.close()
-    excel_buffer.seek(0)
-    st.download_button(
-        f"{_('results.download')}",
+    _ = excel_buffer.seek(0)
+    _ = st.download_button(
+        f"{translate('results.download')}",
         data=excel_buffer.getvalue(),
         file_name="hermes_validation_results.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
