@@ -1,6 +1,8 @@
 # JIVE — Jira IMPACT Validation Engine
 
-**JIVE** (Jira IMPACT Validation Engine) is a mono-repository for managing automated workflows that interact with Jira and other impact infrastrcture. It includes a number of shared and re-useable componets that Jive workers can use to perform specific workflows. Each has its own environment configuration and deployment files. 
+**JIVE** is a mono-repository that stores a collection of components aimed at automating aspects of the RQA dataset review and validation process.
+
+It includes a number of shared and re-useable componets that Jive workers and web applications can use to perform or support specific workflows. Each has its own environment configuration and deployment files. 
 
 See the `readme` in the individual components below for more details.
 
@@ -9,7 +11,8 @@ See the `readme` in the individual components below for more details.
 ```text
 
 ├── api                     
-├── workers                 
+├── workers     
+├── apps             
 ├── common  
 ├── infra                
 └── local        Local exploration and local Docker Compose setup
@@ -18,17 +21,23 @@ See the `readme` in the individual components below for more details.
 
 
 ### api
-[api](api) - a FastAPI ingress (webhook endpoint). Used for receiving requests from Jira.
+[api](api) - a [FastAPI](https://fastapi.tiangolo.com/) ingress (webhook endpoint). Used for receiving requests from Jira.
 
 ### workers
 Individual workers that are deployed as container apps or jobs.
 
-[validator](workers/validator/) - An asynchronous, event-driven microservice that automates Research Quality Assurance (RQA) data validation workflows.
+[validator](workers/validator/) - An asynchronous, event-driven microservice that automates Research Quality Assurance (RQA) data validation workflows for datasets submitted to Jira using the [argus](common/argus/) validation framework.
+
+### apps
+User facing applications like web applications.
+
+[hermes](apps/hermes/) - Hermes is a [Streamlit](https://streamlit.io/) based front-end for [Argus](common/argus/) that allows users to easily 
+run the programme and dataset specific checks built into [argus](common/argus/) on an ad-hoc basis.
 
 ### common
 Shared components that can be resued by workers or other components.
 
-[argus](common/argus/) - Framework for validating datasets submitted to RQA.
+[argus](common/argus/) - Framework for validating datasets against RQA standards and requirements.
 
 [argus schemas](common/argus_schemas/) - Dataset schemas and config files used by argus.
 
@@ -37,6 +46,8 @@ Shared components that can be resued by workers or other components.
 [worker_base](common/worker_base/) - Base worker components for interacting with the queue and Jira.
 
 [jive_logging](common/jive_logging/) - Logging componenets to facilitate standardised logging for all Jive components.
+
+[jive_i18n](common/jive_i18n/) - Translation components to facilitate standardised text translations for Jive components.
 
 
 ### Infra
@@ -58,4 +69,4 @@ chmod u+x ./local/sync_projects.sh
 ./local/sync_projects.sh
 ```
 
-This will run `uv sync --locked` for all the projects in the repository (excelp `local`).
+This will run `uv sync` for all the projects in the repository (excelp `local`).

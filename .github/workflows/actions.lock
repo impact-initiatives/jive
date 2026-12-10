@@ -7,7 +7,6 @@ workflows:
         - 'actions/checkout@v7.0.1'
     '.github/workflows/build_translation_files.yml':
         - 'actions/checkout@v7.0.1'
-        - 'astral-sh/setup-uv@v10.4.0'
     '.github/workflows/check_code_format.yml':
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v10.4.0'
@@ -18,6 +17,9 @@ workflows:
         - 'actions/github-script@v9.0.0'
         - 'azure/login@v3.1.0'
         - 'opentofu/setup-opentofu@v2.0.2'
+    '.github/workflows/deploy_hermes.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'astral-sh/setup-uv@v10.4.0'
     '.github/workflows/deploy_infrastructure.yml':
         - 'actions/checkout@v7.0.1'
         - 'azure/login@v3.1.0'

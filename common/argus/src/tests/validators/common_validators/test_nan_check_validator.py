@@ -103,3 +103,14 @@ class TestNaNDataCheck:
         result = validator.validate(data)
 
         do_basic_checks(result, 1)
+
+    def test_ignore_suffix(
+        self,
+    ):
+        data = build_excel_data(
+            {"raw_data": [("uuid", [1, 2, 3]), ("some_column_id", [12, 999, 13])]}
+        )
+        schema = build_schema("raw_data", [("uuid", True)])
+        validator = get_validator(schema, sheets=["raw_data"])
+        result = validator.validate(data)
+        do_basic_checks(result, 0)

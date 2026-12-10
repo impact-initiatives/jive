@@ -14,6 +14,8 @@ from tenacity import (
     wait_exponential,
 )
 
+from worker_base.config import Settings
+
 from .config import get_settings
 
 logger = get_logger("jive.impact_repo_client")
@@ -27,7 +29,7 @@ def _sanitize_url(url: str) -> str:
 
 class ImpactRepoClient:
     def __init__(self):
-        self.settings = get_settings()
+        self.settings: Settings = get_settings()
         self.session: None | Client = None
         self.session_created_at: None | float = None
 
@@ -90,7 +92,7 @@ class ImpactRepoClient:
             timeout=Timeout(None, connect=3.05, read=15.0),
             follow_redirects=True,
         )
-        response.raise_for_status()
+        _ = response.raise_for_status()
 
         # WordPress returns HTTP 200 even on failed login — verify cookies
         # Note: originally this was:
@@ -127,7 +129,7 @@ class ImpactRepoClient:
                 timeout=Timeout(None, connect=3.05, read=30.0),
                 follow_redirects=True,
             )
-            response.raise_for_status()
+            _ = response.raise_for_status()
 
             match = re.search(
                 r'href="(https://repository\.impact-initiatives\.org/[^"]+\.xlsx?)"',
@@ -182,7 +184,7 @@ class ImpactRepoClient:
         response = session.get(
             url, timeout=Timeout(None, connect=3.05, read=300.0), follow_redirects=True
         )
-        response.raise_for_status()
+        _ = response.raise_for_status()
 
         downloaded_bytes = 0
         with open(output_path, "wb") as f:

@@ -1,0 +1,219 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-03 12:02+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+### Main Application
+msgid "project.title"
+msgstr "Hermes - Une interface pour la validation des données Argus"
+
+msgid "project.upload_page"
+msgstr "Valider un jeu de données"
+
+msgid "project.results_page"
+msgstr "Résultats de la validation"
+
+msgid "project.about_page"
+msgstr "À propos de Jive, Argus et Hermes"
+
+msgid "project.rules_page"
+msgstr "Règles de validation"
+
+msgid "project.programme_page"
+msgstr "Documentation du programme"
+
+msgid "project.validator_group"
+msgstr "Validation"
+
+msgid "project.resources_group"
+msgstr "Ressources"
+
+msgid "sidebar.language"
+msgstr "Langue"
+
+msgid "sidebar.report_issue"
+msgstr "Signaler un problème"
+
+### uploade page
+
+msgid "upload.title"
+msgstr "Valider un jeu de données"
+
+msgid "upload.programme_dropdown.title"
+msgstr "Type de programme"
+
+msgid "upload.programme_dropdown.placeholder"
+msgstr "Sélectionnez un type de programme..."
+
+msgid "upload.output_dropdown.title"
+msgstr "Type de sortie"
+
+msgid "upload.output_dropdown.placeholder"
+msgstr "Sélectionnez un type de sortie..."
+
+msgid "upload.file_upload.title"
+msgstr "Fichier du jeu de données"
+
+msgid "upload.file_upload.button"
+msgstr "Lancer la validation"
+
+msgid "upload.file_upload.spinner"
+msgstr "Validation en cours…"
+
+msgid "upload.view_all_results"
+msgstr "Voir tous les détails des résultats"
+
+msgid "upload.no_file"
+msgstr "Importez un fichier et sélectionnez ses propriétés ci-dessus. Lancez ensuite la validation pour afficher le résumé ici."
+
+#### validation rules page
+
+msgid "rules.severities"
+msgstr "Sévérités des résultats de validation"
+
+msgid "rules.search"
+msgstr "Rechercher dans la documentation des règles"
+
+msgid "rules.not_found"
+msgstr "Aucune documentation de règle trouvée."
+
+msgid "rules.search_not_found"
+msgstr "Aucune documentation de règle ne correspond à « {search_text} »."
+
+msgid "rules.rule_not_found"
+msgstr "Aucun fichier de documentation trouvé pour cette règle."
+
+msgid "docs.about"
+msgstr "À propos de cette règle"
+
+msgid "docs.about_error"
+msgstr "À propos de cette erreur"
+
+
+### results page
+
+msgid "results.title"
+msgstr "Détails des résultats"
+
+msgid "results.no_validation"
+msgstr "Aucun résultat de validation pour le moment. Validez d'abord un jeu de données sur la page principale."
+
+msgid "results.no_results"
+msgstr "Le processus de validation n'a produit aucun résultat à afficher."
+
+msgid "results.summary"
+msgstr "{count_responses} résultat(s), {total_rows} ligne(s) de détail au total. Chaque section correspond à une réponse de validateur : ses messages et ses lignes de détail se trouvent à l'intérieur."
+
+msgid "results.severity_filter"
+msgstr "Sévérités"
+
+msgid "results.rule_filter"
+msgstr "Règles"
+
+msgid "results.search_filter"
+msgstr "Rechercher dans les messages et les valeurs de détail"
+
+msgid "results.search_result"
+msgstr "**{count}** constatation(s) correspondent aux filtres actuels."
+
+msgid "results.response_no_details"
+msgstr "Ce validateur a signalé `{result}` ; il n'y a aucune constatation au niveau des lignes."
+
+msgid "results.result_no_details"
+msgstr "Ce résultat n'a pas de détails supplémentaires."
+
+msgid "results.download"
+msgstr "Télécharger les résultats filtrés (Excel)"
+
+### programme documentation page
+
+msgid "programme.title"
+msgstr "Documentation du programme"
+
+msgid "programme.description"
+msgstr "Ressources relatives aux programmes et aux exigences de leurs jeux de données."
+
+### Summary section
+
+msgid "summary.critical_title"
+msgstr "Problèmes critiques"
+
+msgid "summary.about"
+msgstr "À propos"
+
+msgid "summary.critical_description"
+msgstr "Ces **{count}** problèmes peuvent empêcher l'exécution des règles de validation. Corrigez ces problèmes puis relancez le processus de validation."
+
+msgid "summary.validator_no_messages"
+msgstr "Aucun message au niveau du validateur n'a été enregistré."
+
+msgid "summary.validation_passed"
+msgstr "VALIDATION RÉUSSIE"
+
+msgid "summary.validation_failed"
+msgstr "VALIDATION ÉCHOUÉE"
+
+msgid "summary.count_passed"
+msgstr "{count} contrôles de qualité principaux ont réussi"
+
+msgid "summary.no_pass"
+msgstr "Aucun contrôle principal n'a réussi."
+
+msgid "summary.view_details_button"
+msgstr "Voir les détails"
+
+msgid "summary.summary_title"
+msgstr "Résumé des problèmes de validation"
+
+msgid "summary.select_summary"
+msgstr "Sélectionnez une ligne ci-dessus pour voir ses messages et ouvrir la vue des résultats."
+
+msgid "summary.rule_no_messages"
+msgstr "Cette règle n'a généré aucun message."
+
+msgid "summary.caption_file"
+msgstr "Fichier"
+
+msgid "summary.caption_programme"
+msgstr "Programme"
+
+msgid "summary.caption_output"
+msgstr "Sortie"
+
+msgid "summary.caption_validated"
+msgstr "Validé"
+
+
+### config
+
+msgid "severity.admin_error"
+msgstr "Erreurs d'application ou erreurs de conception de schéma. Signalez ces erreurs."
+
+msgid "severity.error"
+msgstr "Erreurs critiques du processus de validation liées au jeu de données qui doivent être examinées et corrigées."
+
+msgid "severity.warning"
+msgstr "Avertissements issus du processus de validation. À examiner et à évaluer."
+
+msgid "severity.info"
+msgstr "Informations destinées à la connaissance de l'utilisateur."
+
+msgid "severity.admin_info"
+msgstr "Informations sur les processus internes pouvant être utiles pour les enquêtes et le débogage."
+
+msgid "severity.passed"
+msgstr "Règle de validation qui a réussi sans aucune erreur ni aucun avertissement."

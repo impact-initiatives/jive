@@ -1,9 +1,9 @@
 import contextvars
 import gettext
-import os
 from _contextvars import Token
+from pathlib import Path
 
-from argus.config import settings
+from .config import settings
 
 # TODO: Add unique message ids so that messages in other languages
 # can be identified?
@@ -15,9 +15,13 @@ _current_locale: contextvars.ContextVar[str] = contextvars.ContextVar(
 
 
 class I18nService:
-    def __init__(self, domain: str = "messages"):
+    def __init__(
+        self,
+        localedir: str | Path,
+        domain: str = "messages",
+    ):
         self.domain: str = domain
-        self.localedir: str = os.path.abspath(os.path.dirname(os.path.abspath(__file__)))
+        self.localedir: str | Path = localedir
         self._cache: dict[str, gettext.NullTranslations] = {}
 
     def set_locale(self, locale: str) -> Token[str]:
@@ -54,7 +58,7 @@ class I18nService:
                 self._cache[locale] = self._cache.get("en", gettext.NullTranslations())
         return self._cache[locale]
 
-    def _(self, key: str, **kwargs: str | int | float) -> str:
+    def translate(self, key: str, **kwargs: str | int | float) -> str:
         """
         Lookup message by key and format it.
         The 'key' passed here must match the 'msgid' in the .po file.
@@ -80,11 +84,3 @@ class I18nService:
             except KeyError:
                 return f"[Error: Missing arg in {key}]"
         return template
-
-
-i18n = I18nService()
-
-
-def _(key: str, **kwargs: str | int | float) -> str:
-    """Lookup message by key and format it."""
-    return i18n._(key, **kwargs)
