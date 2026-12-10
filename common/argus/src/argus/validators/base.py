@@ -72,7 +72,7 @@ class BaseValidator(ABC):
     def name(self) -> str:
         pass
 
-    def _(self, key: str, **kwargs: str | int | float):
+    def translate(self, key: str, **kwargs: str | int | float):
         return translate(key, **kwargs)
 
     @contextmanager

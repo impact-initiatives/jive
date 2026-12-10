@@ -125,7 +125,7 @@ class JMMIColumnDataCheck(BaseValidator):
                     )
 
                     if invalid_country_df.height > 0:
-                        invalid_country_issue_message = self._(
+                        invalid_country_issue_message = self.translate(
                             "jmmi_data_validator.data_issues.invalid_country.issue",
                             column=country_loaded_column.data_column_name,
                         )
@@ -158,7 +158,7 @@ class JMMIColumnDataCheck(BaseValidator):
                     if result is not None:
                         results.append(result)
                     else:
-                        invalid_round_issue_message = self._(
+                        invalid_round_issue_message = self.translate(
                             "jmmi_data_validator.data_issues.invalid_round.issue",
                             main_column=round_loaded_columns[self.round_column].data_column_name,
                             start_column=round_loaded_columns[self.country_column].data_column_name,
@@ -251,7 +251,9 @@ class JMMIColumnDataCheck(BaseValidator):
                 )
                 results.append(
                     ValidationResult(
-                        message=self._("jmmi_data_validator.data_issues", count=issue_row_count),
+                        message=self.translate(
+                            "jmmi_data_validator.data_issues", count=issue_row_count
+                        ),
                         severity=SeverityLevel.ERROR,
                         details=results_df.to_dict(as_series=False),
                     )

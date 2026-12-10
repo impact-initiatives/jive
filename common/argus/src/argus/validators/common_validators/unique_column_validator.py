@@ -84,7 +84,7 @@ class UniqueColumnCheck(BaseValidator):
             if duplicated_ids_df.height > 0:
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "unique_column_validator.non_unique",
                             count=duplicated_ids_df.select(pl.col("count").sum()).item(),
                         ),

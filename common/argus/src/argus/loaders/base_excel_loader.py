@@ -63,7 +63,7 @@ class BaseExcelLoader:
                     # ideally this should not happen
                     results.append(
                         ValidationResult(
-                            message=self._(
+                            message=self.translate(
                                 "base_excel_loader.match_excel_columns_to_schema.multiple_literal_matches",
                                 sheet=schema_sheet.standard_name,
                                 column=column.standard_name,
@@ -90,7 +90,7 @@ class BaseExcelLoader:
 
                     results.append(
                         ValidationResult(
-                            message=self._(
+                            message=self.translate(
                                 "base_excel_loader.match_excel_columns_to_schema.fuzzy_match",
                                 sheet=schema_sheet.standard_name,
                                 column=column.standard_name,
@@ -104,7 +104,7 @@ class BaseExcelLoader:
                 else:
                     results.append(
                         ValidationResult(
-                            message=self._(
+                            message=self.translate(
                                 "base_excel_loader.match_excel_columns_to_schema.fuzzy_match_miltiple",
                                 sheet=schema_sheet.standard_name,
                                 column=column.standard_name,
@@ -164,7 +164,7 @@ class BaseExcelLoader:
             ):
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "base_excel_loader.match_excel_sheet_to_schema.matching_term",
                             excel_sheet=excel_sheet_name,
                             schema_sheet=sheet_config.standard_name,
@@ -184,7 +184,7 @@ class BaseExcelLoader:
                 sheet_name = list(fuzzy_matched_values_schema.keys())[0]
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "base_excel_loader.match_excel_sheet_to_schema.fuzzy_match",
                             excel_sheet=excel_sheet_name,
                             schema_sheet=sheet_name,
@@ -199,7 +199,7 @@ class BaseExcelLoader:
                 # fuzzy match to multiple schema sheets
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "base_excel_loader.match_excel_sheet_to_schema.fuzzy_match_multiple",
                             excel_sheet=excel_sheet_name,
                             count=len(fuzzy_matched_values_schema.keys()),
@@ -232,7 +232,7 @@ class BaseExcelLoader:
         duplicate_columns = duplicate_list_items(lower_list_items(columns))
         if duplicate_columns:
             result = ValidationResult(
-                message=self._(
+                message=self.translate(
                     "base_excel_loader.check_duplicate_columns",
                     excel_sheet=sheet_name,
                     count=len(duplicate_columns),
@@ -243,7 +243,7 @@ class BaseExcelLoader:
             )
             return result
 
-    def _(self, key: str, **kwargs: str | int | float):
+    def translate(self, key: str, **kwargs: str | int | float):
         return translate(key, **kwargs)
 
 

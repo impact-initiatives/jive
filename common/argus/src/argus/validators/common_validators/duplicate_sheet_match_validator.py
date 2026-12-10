@@ -59,7 +59,7 @@ class DuplicateSheetMatchCheck(BaseValidator):
                     matches_df = pl.DataFrame(matches)
                     results.append(
                         ValidationResult(
-                            message=self._(
+                            message=self.translate(
                                 "duplicate_sheet_match_validator.duplicate_sheets",
                                 count=matches_df.select(pl.col("sheet")).unique().height,
                             ),

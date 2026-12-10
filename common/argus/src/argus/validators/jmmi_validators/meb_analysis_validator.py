@@ -83,7 +83,7 @@ class JMMIMebAnalysisCheck(BaseValidator):
             if len(local_currency_column_found) < expected_suffixes_found:
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "jmmi_meb_analysis_validator.suffix_check",
                             count=len(local_currency_column_found),
                             no_expected=expected_suffixes_found,
@@ -97,7 +97,7 @@ class JMMIMebAnalysisCheck(BaseValidator):
             if len(usd_xrate_official_column_found) < expected_suffixes_found:
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "jmmi_meb_analysis_validator.suffix_check",
                             count=len(usd_xrate_official_column_found),
                             no_expected=expected_suffixes_found,
@@ -145,7 +145,7 @@ class JMMIMebAnalysisCheck(BaseValidator):
             if meb_numeric_column_missing_suffix:
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "jmmi_meb_analysis_validator.numeric_suffix_check",
                             count=len(meb_numeric_column_missing_suffix),
                             expected_suffixes=", ".join(
@@ -163,7 +163,7 @@ class JMMIMebAnalysisCheck(BaseValidator):
             if meb_non_numeric_column_with_suffix:
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "jmmi_meb_analysis_validator.numeric_suffix_check_non_numeric_columns",
                             count=len(meb_non_numeric_column_with_suffix),
                             sheet=self.meb_analysis_sheet,

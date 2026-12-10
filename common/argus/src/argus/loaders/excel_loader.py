@@ -81,7 +81,7 @@ class ExcelLoader(BaseExcelLoader):
                 data_df = data_df.drop([str(column["name"]) for column in unnamed_columns])
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "excel_loader._load_excel_sheet.unnamed_columns",
                             sheet=sheet_name,
                             count=len(unnamed_columns),
@@ -124,7 +124,7 @@ class ExcelLoader(BaseExcelLoader):
                 else:
                     results.append(
                         ValidationResult(
-                            message=self._(
+                            message=self.translate(
                                 "helpers.get_loaded_sheet", sheet=l_mapped_name, sheet_type="excel"
                             ),
                             severity=SeverityLevel.ERROR,
@@ -176,7 +176,7 @@ class ExcelLoader(BaseExcelLoader):
             if l_mapped_name and l_results and u_mapped_name and u_results:
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "excel_loader.load.multiple_matches", sheet=excel_sheet_name
                         ),
                         severity=SeverityLevel.INFO,

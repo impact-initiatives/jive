@@ -83,7 +83,7 @@ class MandatoryColumnsCheck(BaseValidator):
 
             column_df = pl.DataFrame(column_dict).to_dict(as_series=False)
             result = ValidationResult(
-                message=self._(message_key, count=len(results), item_type=item_type),
+                message=self.translate(message_key, count=len(results), item_type=item_type),
                 severity=severity,
                 details=column_df,
             )
@@ -115,7 +115,7 @@ class MandatoryColumnsCheck(BaseValidator):
 
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "mandatory_column_validator.missing_item",
                             count=len(result.details["missing_sheets"]),
                             item_type="sheets",

@@ -155,7 +155,7 @@ class CrossSheetRowSumCheck(BaseValidator):
                 )
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "cross_sheet_row_sum_check_validator.row_sum",
                             child_sheets=child_message,
                             master_sheet=self.master_sheet,

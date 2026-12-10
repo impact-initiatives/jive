@@ -158,9 +158,9 @@ class SurveyChoicesCheck(BaseValidator):
                         pl.lit(sheet).alias("sheet"),
                         pl.col("question"),
                         pl.col("value").cast(pl.String),
-                        pl.lit(self._(f"survey_choices_validator.issue.{question_suffix}")).alias(
-                            "issue"
-                        ),
+                        pl.lit(
+                            self.translate(f"survey_choices_validator.issue.{question_suffix}")
+                        ).alias("issue"),
                     ]
                 )
                 return difference_df
@@ -367,7 +367,7 @@ class SurveyChoicesCheck(BaseValidator):
                                 "sheet": sheet,
                                 "question": question,
                                 "value": survey_question_choices_dict[question],
-                                "issue": self._(
+                                "issue": self.translate(
                                     "survey_choices_validator.missing_choices.issue",
                                     sheet=self.choices_sheet,
                                 ),
@@ -431,7 +431,7 @@ class SurveyChoicesCheck(BaseValidator):
                                     "sheet": sheet,
                                     "question": question,
                                     "value": ", ".join(next(iter(question_binary.values()))),
-                                    "issue": self._(
+                                    "issue": self.translate(
                                         "survey_choices_validator.missing_binary_questions.issue",
                                     ),
                                 }
@@ -514,7 +514,7 @@ class SurveyChoicesCheck(BaseValidator):
                                 "sheet": sheet,
                                 "question": question,
                                 "value": survey_question_choices_dict[question],
-                                "issue": self._(
+                                "issue": self.translate(
                                     "survey_choices_validator.missing_choices.issue",
                                     sheet=self.choices_sheet,
                                 ),
@@ -577,7 +577,7 @@ class SurveyChoicesCheck(BaseValidator):
             if results_df.height > 0:
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "survey_choices_validator.invalid_values",
                             count=results_df.height,
                             choices_sheet=self.choices_sheet,
@@ -590,7 +590,7 @@ class SurveyChoicesCheck(BaseValidator):
             if missing_choices:
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "survey_choices_validator.missing_choices",
                             count=len(missing_choices),
                             survey_sheet=self.survey_sheet,
@@ -604,7 +604,7 @@ class SurveyChoicesCheck(BaseValidator):
             if missing_binary_quesitons:
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "survey_choices_validator.missing_binary_questions",
                             count=len(missing_binary_quesitons),
                         ),

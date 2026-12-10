@@ -151,7 +151,7 @@ class ConsentCheck(BaseValidator):
                 if clean_data_filter_df.height > 0:
                     results.append(
                         ValidationResult(
-                            message=self._(
+                            message=self.translate(
                                 "consent_check_validator.consent_check",
                                 count=clean_data_filter_df.height,
                                 sheet=data_loaded_sheets[self.clean_data_sheet].data_sheet_name,

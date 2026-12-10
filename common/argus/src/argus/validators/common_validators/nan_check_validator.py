@@ -171,7 +171,7 @@ class NaNDataCheck(BaseValidator):
             if output_difference_df.height > 0:
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "nan_check_validator.nan_values", count=output_difference_df.height
                         ),
                         severity=SeverityLevel.ERROR,

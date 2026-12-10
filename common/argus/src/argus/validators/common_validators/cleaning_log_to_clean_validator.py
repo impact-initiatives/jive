@@ -208,7 +208,7 @@ class CleaningLogToCleanCheck(BaseValidator):
             if modified_rows_df.height == 0:
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "cleaning_log_to_clean_validator.no_changes",
                             values=", ".join(
                                 f"'{item}'" for item in schema_change_type_values.values
@@ -251,7 +251,7 @@ class CleaningLogToCleanCheck(BaseValidator):
                 data_loaded_columns[self.cleaning_log_question_column].data_column_name,
             ).is_duplicated()
 
-            multiple_change_issue_message = self._(
+            multiple_change_issue_message = self.translate(
                 "cleaning_log_to_clean_validator.multiple_changes.issue",
                 question_column=self.cleaning_log_question_column,
                 id_column=cleaning_log_id_columns.data_column_name,
@@ -276,7 +276,7 @@ class CleaningLogToCleanCheck(BaseValidator):
             if multiple_change_df.height > 0:
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "cleaning_log_to_clean_validator.multiple_changes",
                             count=multiple_change_df.select(
                                 [
@@ -299,7 +299,7 @@ class CleaningLogToCleanCheck(BaseValidator):
                 )
 
             # scan cleaning log for old value = new value
-            same_value_issue_message = self._(
+            same_value_issue_message = self.translate(
                 "cleaning_log_to_clean_validator.same_value.issue",
                 new_value_column=data_loaded_columns[
                     self.cleaning_log_new_value_column
@@ -334,7 +334,7 @@ class CleaningLogToCleanCheck(BaseValidator):
             if same_value_df.height > 0:
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "cleaning_log_to_clean_validator.same_value",
                             count=same_value_df.height,
                             old_value_column=data_loaded_columns[
@@ -384,7 +384,7 @@ class CleaningLogToCleanCheck(BaseValidator):
             )
 
             # questions in cleaning log not iin clean data
-            missing_questions_issue_message = self._(
+            missing_questions_issue_message = self.translate(
                 "cleaning_log_to_clean_validator.missing_questions.issue",
                 column=data_loaded_columns[self.cleaning_log_question_column].data_column_name,
                 sheet=self.clean_data_sheet,
@@ -409,7 +409,7 @@ class CleaningLogToCleanCheck(BaseValidator):
                 )
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "cleaning_log_to_clean_validator.missing_questions",
                             cleaning_log_sheet=data_loaded_sheets[
                                 self.cleaning_log_sheet
@@ -586,7 +586,7 @@ class CleaningLogToCleanCheck(BaseValidator):
                 )
 
                 # select the columns because they are all present in the merged DF
-                differences_issue_message = self._(
+                differences_issue_message = self.translate(
                     "cleaning_log_to_clean_validator.differences.issue",
                     sheet=self.clean_data_sheet,
                 )
@@ -612,7 +612,7 @@ class CleaningLogToCleanCheck(BaseValidator):
                 if difference_df.height > 0:
                     results.append(
                         ValidationResult(
-                            message=self._(
+                            message=self.translate(
                                 "cleaning_log_to_clean_validator.differences",
                                 count=difference_df.height,
                                 cleaning_log_sheet=self.cleaning_log_sheet,

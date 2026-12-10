@@ -81,10 +81,12 @@ class CrossSheetIdCheck(BaseValidator):
 
             if self.is_in:
                 join_type = "anti"
-                issue_message = self._("cross_sheet_id_check_validator.id_check_isnotin.issue")
+                issue_message = self.translate(
+                    "cross_sheet_id_check_validator.id_check_isnotin.issue"
+                )
             else:
                 join_type = "semi"
-                issue_message = self._("cross_sheet_id_check_validator.id_check_isin.issue")
+                issue_message = self.translate("cross_sheet_id_check_validator.id_check_isin.issue")
 
             # join_type = "anti" if self.is_in else "semi"
 
@@ -193,7 +195,7 @@ class CrossSheetIdCheck(BaseValidator):
 
                     results.append(
                         ValidationResult(
-                            message=self._(
+                            message=self.translate(
                                 "cross_sheet_id_check_validator.id_check_isnotin"
                                 if self.is_in
                                 else "cross_sheet_id_check_validator.id_check_isin",

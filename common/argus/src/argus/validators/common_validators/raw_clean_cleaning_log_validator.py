@@ -257,7 +257,7 @@ class RawToCleanToLogCheck(BaseValidator):
                 if all_column_variables:
                     results.append(
                         ValidationResult(
-                            message=self._(
+                            message=self.translate(
                                 "cleaning_log.all_values",
                                 count=len(all_column_variables),
                                 sheet=self.cleaning_log_sheet,
@@ -433,7 +433,7 @@ class RawToCleanToLogCheck(BaseValidator):
                 # if the actual values are incorrect that should be picked up
                 # by CleaningLogToCleanCheck
                 if self.cleaning_log_sheet is not None:
-                    difference_issue_message = self._(
+                    difference_issue_message = self.translate(
                         "raw_clean_cleaning_log_validator.cleaning_log_diff.issue",
                         sheet=self.cleaning_log_sheet,
                     )
@@ -457,7 +457,7 @@ class RawToCleanToLogCheck(BaseValidator):
                     if difference_df.height > 0:
                         results.append(
                             ValidationResult(
-                                message=self._(
+                                message=self.translate(
                                     "raw_clean_cleaning_log_validator.cleaning_log_diff",
                                     count=difference_df.height,
                                     clean_sheet=self.clean_data_sheet,
@@ -471,7 +471,7 @@ class RawToCleanToLogCheck(BaseValidator):
                 else:
                     results.append(
                         ValidationResult(
-                            message=self._(
+                            message=self.translate(
                                 "raw_clean_cleaning_log_validator.diff_no_cleaning_log",
                                 count=difference_raw_to_clean_df.height,
                                 clean_sheet=self.clean_data_sheet,

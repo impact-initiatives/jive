@@ -189,7 +189,7 @@ class JMMIColumnNameCheck(BaseValidator):
                             "sheet": self.clean_data_sheet,
                             "column": column,
                             "value": f"prefix: {parts.country_code}, suffix: {parts.suffix}",
-                            "issue": self._(
+                            "issue": self.translate(
                                 "jmmi_column_name_validator.missing_prefix_or_suffix.issue"
                             ),
                         }
@@ -238,7 +238,7 @@ class JMMIColumnNameCheck(BaseValidator):
                                     "sheet": self.clean_data_sheet,
                                     "column": column,
                                     "value": parts.post_suffix,
-                                    "issue": self._(
+                                    "issue": self.translate(
                                         "jmmi_column_name_validator.items_not_in_dictionary.issue"
                                     ),
                                 }
@@ -259,7 +259,7 @@ class JMMIColumnNameCheck(BaseValidator):
                                 "sheet": self.clean_data_sheet,
                                 "column": column,
                                 "value": parts.remaining_text,
-                                "issue": self._(
+                                "issue": self.translate(
                                     "jmmi_column_name_validator.variables_not_in_dictionary.issue"
                                 ),
                             }
@@ -272,7 +272,7 @@ class JMMIColumnNameCheck(BaseValidator):
                                 "sheet": self.clean_data_sheet,
                                 "column": column,
                                 "value": parts.remaining_text,
-                                "issue": self._(
+                                "issue": self.translate(
                                     "jmmi_column_name_validator.items_not_in_dictionary.issue"
                                 ),
                             }
@@ -291,7 +291,7 @@ class JMMIColumnNameCheck(BaseValidator):
                                 "column": column,
                                 "value": f"standardised column: {parts.column_variable_prefix}"
                                 + f"{'_' + parts.column_variable}",
-                                "issue": self._(
+                                "issue": self.translate(
                                     "jmmi_column_name_validator.standardisable_columns.issue"
                                 ),
                             }
@@ -314,7 +314,7 @@ class JMMIColumnNameCheck(BaseValidator):
                         "sheet": self.clean_data_sheet,
                         "column": column,
                         "value": "",
-                        "issue": self._("jmmi_column_name_validator.invalid_columns.issue"),
+                        "issue": self.translate("jmmi_column_name_validator.invalid_columns.issue"),
                     }
                 )
             for column in invalid_columns_raw_data:
@@ -323,7 +323,7 @@ class JMMIColumnNameCheck(BaseValidator):
                         "sheet": self.raw_data_sheet,
                         "column": column,
                         "value": "",
-                        "issue": self._("jmmi_column_name_validator.invalid_columns.issue"),
+                        "issue": self.translate("jmmi_column_name_validator.invalid_columns.issue"),
                     }
                 )
 
@@ -331,7 +331,7 @@ class JMMIColumnNameCheck(BaseValidator):
                 items_not_in_dictionary_df = pl.DataFrame(items_not_in_dictionary)
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "jmmi_column_name_validator.items_not_in_dictionary",
                             count=items_not_in_dictionary_df.height,
                         ),
@@ -344,7 +344,7 @@ class JMMIColumnNameCheck(BaseValidator):
                 missing_prefix_or_suffix_df = pl.DataFrame(missing_prefix_or_suffix)
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "jmmi_column_name_validator.missing_prefix_or_suffix",
                             count=missing_prefix_or_suffix_df.height,
                         ),
@@ -358,7 +358,7 @@ class JMMIColumnNameCheck(BaseValidator):
 
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "jmmi_column_name_validator.variables_not_in_dictionary",
                             count=variables_not_in_dictionary_df.height,
                         ),
@@ -372,7 +372,7 @@ class JMMIColumnNameCheck(BaseValidator):
 
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "jmmi_column_name_validator.standardisable_columns",
                             count=standardisable_country_columns_df.height,
                         ),
@@ -386,7 +386,7 @@ class JMMIColumnNameCheck(BaseValidator):
 
                 results.append(
                     ValidationResult(
-                        message=self._(
+                        message=self.translate(
                             "jmmi_column_name_validator.invalid_columns",
                             count=invalid_columns_df.height,
                         ),

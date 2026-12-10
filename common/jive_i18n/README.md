@@ -62,13 +62,13 @@ Internationalisation (I18N) and localisation (L10N) services are provided throug
 To use an existing message a few steps need to be followed. 
 1. Import the helper method if not already done. Note, some base classes like `BaseValidator` already contain a helper function. 
 ```python
-from <project>.i18n import _
+from <project>.i18n import translate
 ```
 2. Set a key and the required parameters. For a `ValidationResult` this would look something like this:
 ```python
 ValidationResult(
     rule=rule,
-    message=_(
+    message=translate(
         "data_helpers.get_data_loaded_column",  # key
         column="some_column",  # parameters, if required
         sheet="some_sheet",
@@ -82,7 +82,7 @@ or if a base class already has a helper function:
 ```python
 ValidationResult(
     rule=self.name,
-    message=self._(
+    message=self.translate(
         "duplicate_sheet_match_validator.duplicate_sheets",  # key
         count=100,  # parameters, if required
     ),
