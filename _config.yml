@@ -5,11 +5,11 @@ baseurl: "/jive"
 languages: [en, fr]
 
 defaults:
-  - scope: { path: "common/argus/src/docs/en" }
+  - scope: { path: "common/argus/docs/en" }
     values: { lang: en, layout: doc }
-  - scope: { path: "common/argus/src/docs/fr" }
+  - scope: { path: "common/argus/docs/fr" }
     values: { lang: fr, layout: doc }
-  - scope: { path: "apps/hermes/src/docs/en" }
+  - scope: { path: "apps/hermes/docs/en" }
     values: { lang: en, layout: doc }
-  - scope: { path: "apps/hermes/src/docs/fr" }
+  - scope: { path: "apps/hermes/docs/fr" }
     values: { lang: fr, layout: doc }

@@ -1,6 +1,5 @@
 {% for l in site.languages %}
 {% if l == page.lang %}<strong>{{ l }}</strong>{% else %}
-{% assign target = page.relative_path | split: '/' | join: '/' %}
 {% assign seg = '/' | append: page.lang | append: '/' %}
 {% assign want = '/' | append: l | append: '/' %}
 {% assign target = page.relative_path | replace: seg, want %}
