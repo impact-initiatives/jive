@@ -1,0 +1,15 @@
+title: Project Documentation
+url: "https://impact-initiatives.github.io"
+baseurl: "/jive"        
+
+languages: [en, fr]
+
+defaults:
+  - scope: { path: "common/argus/src/docs/en" }
+    values: { lang: en, layout: doc }
+  - scope: { path: "common/argus/src/docs/fr" }
+    values: { lang: fr, layout: doc }
+  - scope: { path: "apps/hermes/src/docs/en" }
+    values: { lang: en, layout: doc }
+  - scope: { path: "apps/hermes/src/docs/fr" }
+    values: { lang: fr, layout: doc }

@@ -1,0 +1,11 @@
+{% for l in site.languages %}
+{% if l == page.lang %}<strong>{{ l }}</strong>{% else %}
+{% assign target = page.relative_path | split: '/' | join: '/' %}
+{% assign seg = '/' | append: page.lang | append: '/' %}
+{% assign want = '/' | append: l | append: '/' %}
+{% assign target = page.relative_path | replace: seg, want %}
+{% assign tp = site.pages | where: "relative_path", target | first %}
+{% if tp %}<a href="{{ tp.url | relative_url }}">{{ l }}</a>{% else %}<span title="translation missing">{{ l }}</span>{%
+endif %}
+{% endif %}
+{% endfor %}
