@@ -16,8 +16,8 @@ from hermes.i18n import current_locale, translate
 _ = st.title(translate("upload.title"))
 
 # get validation input details
-input_column_1, input_column_2 = st.columns(2)
-with input_column_1:
+programme_column, output_column = st.columns(2)
+with programme_column:
     programme_type = st.selectbox(
         translate("upload.programme_dropdown.title"),
         ("JMMI", "Other"),
@@ -25,7 +25,8 @@ with input_column_1:
         placeholder=translate("upload.programme_dropdown.placeholder"),
     )
 
-with input_column_2:
+
+with output_column:
     output_type = st.selectbox(
         translate("upload.output_dropdown.title"),
         ("Dataset", "Analysis"),
@@ -56,6 +57,7 @@ if (
         )
 
 # print the summary
+
 
 stored_results = load_session_results()
 
