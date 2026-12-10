@@ -34,7 +34,7 @@ jobs:
           cp -r shell/. site/
           for proj in argus hermes; do
             mkdir -p "site/$proj"
-            cp -r "repo/$proj/docs" "site/$proj/docs"
+            cp -r "repo/$proj/src/docs" "site/$proj/docs"
           done
           # prepend empty front matter where missing (staged copies only)
           find site -name '*.md' -type f | while read f; do
