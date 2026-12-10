@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>JMMIColumnNameCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h2 id="contrôles-des-noms-de-colonnes-jmmi">Contrôles des noms de colonnes JMMI</h2>
+
+<p>Les colonnes JMMI obéissent à des <a href="https://acted.sharepoint.com/:x:/r/sites/IMPACT-Public_Services_Markets_Infrastructure/Shared%20Documents/Cash%20and%20Markets/Toolbox/Internal%20resources/1.%20Toolkits%20and%20guidance/JMMI/6.%20Data%20standardization%20guidelines/JMMI%20Minimum%20Data%20Standards/02_DICTIONARY_2024_JMMI_minimum_data_standards.xlsx?d=w3b0c300fc9c244c2b6bd0ed556f23e29&amp;csf=1&amp;web=1&amp;e=UhA7Jv">standards de nommage</a>. Ces contrôles valident les noms de colonnes de la feuille <code class="language-plaintext highlighter-rouge">clean_data</code> par rapport à ces standards. Bon nombre de ces règles font référence à des éléments de dictionnaire maintenus dans le <a href="https://github.com/impact-initiatives/jive/tree/main/common/argus_schemas/jmmi/config">dépôt Argus Schemas</a>.</p>
+
+<p><strong>Implémentation</strong> : <code class="language-plaintext highlighter-rouge">jmmi/column_name_validator.py</code></p>
+
+<p><strong>Nom de la règle :</strong> <code class="language-plaintext highlighter-rouge">JMMIColumnNameCheck</code></p>
+
+<p><strong>Contrôle 1 (B001, B002)</strong></p>
+
+<p>Vérifie que :</p>
+
+<ul>
+  <li>les variables spécifiques au pays ont un préfixe approprié (<code class="language-plaintext highlighter-rouge">2B.d5_ISO_codes_prefix</code>)</li>
+  <li>les variables spécifiques au pays ont un suffixe approprié (<code class="language-plaintext highlighter-rouge">2B.g2_variable_suffix</code>)</li>
+</ul>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des colonnes non conformes sont trouvées.</p>
+
+<p><strong>Contrôle 2 (B003)</strong></p>
+
+<p>Vérifie si les variables spécifiques au pays ont des articles (<code class="language-plaintext highlighter-rouge">2B.d2_good_renaming</code>) et des noms de colonnes (<code class="language-plaintext highlighter-rouge">2B.d1_item_standard_column_name</code>) qui ont été standardisés.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des colonnes non conformes sont trouvées.</p>
+
+<p><strong>Contrôle 3 (B004)</strong></p>
+
+<p>Vérifie que les articles figurent dans le dictionnaire des articles (<code class="language-plaintext highlighter-rouge">2B.d2_good_renaming</code>).</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des articles sont introuvables dans le dictionnaire.</p>
+
+<p><strong>Contrôle 4</strong></p>
+
+<p>Vérifie si les variables d’articles non spécifiques au pays ont des noms de colonnes absents du dictionnaire des noms de colonnes (<code class="language-plaintext highlighter-rouge">2B.d1_item_standard_column_name</code>).</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des enregistrements sont introuvables dans le dictionnaire.</p>
+
+<p><strong>Contrôle 5 (E001)</strong></p>
+
+<p>Vérifie que certaines colonnes ont bien été supprimées.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des colonnes non conformes sont trouvées.</p>
+</main>
+</body>
+
+</html>

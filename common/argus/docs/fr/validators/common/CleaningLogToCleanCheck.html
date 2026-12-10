@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>CleaningLogToCleanCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h2 id="contrôle-du-journal-de-nettoyage-par-rapport-aux-données-nettoyées">Contrôle du journal de nettoyage par rapport aux données nettoyées</h2>
+
+<p>Toutes les modifications listées dans un <code class="language-plaintext highlighter-rouge">cleaning_log</code> doivent être reflétées dans la feuille <code class="language-plaintext highlighter-rouge">clean_data</code>.</p>
+
+<p>Remarque :</p>
+
+<ul>
+  <li>La précision des contrôles de valeurs <code class="language-plaintext highlighter-rouge">decimal</code> et <code class="language-plaintext highlighter-rouge">datetime</code> est réduite pour permettre des comparaisons plus flexibles.</li>
+  <li>Tout enregistrement du <code class="language-plaintext highlighter-rouge">cleaning_log</code> ayant une valeur <code class="language-plaintext highlighter-rouge">uuid</code> de <code class="language-plaintext highlighter-rouge">'all'</code> est exclu de ce contrôle.</li>
+</ul>
+
+<p><strong>Implémentation</strong> : <code class="language-plaintext highlighter-rouge">common_validators/cleaning_log_to_clean_validator.py</code></p>
+
+<p><strong>Nom de la règle :</strong> <code class="language-plaintext highlighter-rouge">CleaningLogToCleanCheck</code></p>
+
+<p><strong>Contrôle 1</strong></p>
+
+<p>Vérifie si des réponses à l’enquête listées dans <code class="language-plaintext highlighter-rouge">cleaning_log</code> comportent plusieurs mises à jour pour la même question.</p>
+
+<p>Renvoie un <code class="language-plaintext highlighter-rouge">warning</code> pour les enregistrements comportant plusieurs mises à jour. Ces enregistrements sont exclus des contrôles suivants.</p>
+
+<p><strong>Contrôle 2</strong></p>
+
+<p>Vérifie si des modifications listées dans <code class="language-plaintext highlighter-rouge">cleaning_log</code> ont la même valeur dans les colonnes <code class="language-plaintext highlighter-rouge">old_value</code> et <code class="language-plaintext highlighter-rouge">new_value</code>.</p>
+
+<p>Renvoie un <code class="language-plaintext highlighter-rouge">warning</code> pour tout enregistrement dont l’ancienne et la nouvelle valeur sont identiques.</p>
+
+<p><strong>Contrôle 3</strong></p>
+
+<p>Vérifie si des questions listées dans <code class="language-plaintext highlighter-rouge">cleaning_log</code> sont absentes de la feuille <code class="language-plaintext highlighter-rouge">clean_data</code>.</p>
+
+<p>Renvoie un <code class="language-plaintext highlighter-rouge">warning</code> pour toute question absente de <code class="language-plaintext highlighter-rouge">clean_data</code> et exclut ces questions des contrôles suivants.</p>
+
+<p><strong>Contrôle 4</strong></p>
+
+<p>Vérifie si des modifications listées dans le <code class="language-plaintext highlighter-rouge">cleaning_log</code> ne sont pas reflétées dans la feuille <code class="language-plaintext highlighter-rouge">clean_data</code>.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> pour toute modification du <code class="language-plaintext highlighter-rouge">cleaning_log</code> non reflétée dans <code class="language-plaintext highlighter-rouge">clean_data</code>.</p>
+
+<p><strong>Contrôle 5</strong></p>
+
+<p>Vérifie si aucune valeur n’a été enregistrée comme modification dans le <code class="language-plaintext highlighter-rouge">cleaning_log</code>. Cela repose sur les valeurs de la colonne <code class="language-plaintext highlighter-rouge">change_type</code>. Si aucune modification n’est trouvée, il est probable que des valeurs incorrectes soient utilisées dans cette colonne.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si aucune modification n’est trouvée dans le <code class="language-plaintext highlighter-rouge">cleaning_log</code>.</p>
+</main>
+</body>
+
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>dynamic-schema-generation.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h1 id="argus-dynamic-schema-generation">Argus: Dynamic Schema Generation</h1>
+<p>This provides an overview of how a schema is dynamically generated for datasets that do not have a standardised schema.</p>
+
+<h2 id="overview">Overview</h2>
+
+<p>Many datasets are currently not standardised. This makes building a schema that integrates with Argus challenging. In order to do this certain assumptions need to be made on how the dataset is structured and what it contains. This has led to a set of requirements that datasets should follow to allow them to be processed by the validator. By using these requirements and analysing a dataset it is possible to dynamically build a schema.</p>
+
+<p>This process also supports datasets with loops.</p>
+
+<h2 id="base-requirements">Base Requirements</h2>
+
+<p>Even though the schema is largely created dynamically there are still some sheets that are always assumed to be present. These currently include</p>
+
+<ul>
+  <li>Survey</li>
+  <li>Survey choices</li>
+  <li>Read me</li>
+  <li>Variable tracker</li>
+  <li>Sampling info (listed as optional)</li>
+  <li>Enumerator performance (listed as optional)</li>
+</ul>
+
+<h2 id="the-process">The Process</h2>
+
+<p>The dynamic schema generation process follows a series of steps as specified in <code class="language-plaintext highlighter-rouge">models/dynamic_schema.py</code>.</p>
+
+<h3 id="identification-and-matching-of-excel-sheets-and-columns">Identification and Matching of Excel Sheets and Columns</h3>
+
+<p>This step analyses the excel data based on the requirements and is performed in <code class="language-plaintext highlighter-rouge">match_data</code>. It focuses on identifying <code class="language-plaintext highlighter-rouge">clean_data</code> sheets, <code class="language-plaintext highlighter-rouge">raw_data</code> sheets, <code class="language-plaintext highlighter-rouge">deletion_log</code> sheets and <code class="language-plaintext highlighter-rouge">cleaning_log</code> sheets and finding relationships between them. The results of this process are stored in <code class="language-plaintext highlighter-rouge">DynamicSheetMatching</code> to help track the properties and relationships of each sheet.</p>
+
+<p>For any sheets that cant undergo or fail one of the matching processes, a validation error is generated.</p>
+
+<h4 id="step-1-sheet-classification">Step 1: Sheet Classification</h4>
+
+<p>This step attempts to identify the type of sheet based on simple name matching. It uses the following rules:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Rule</th>
+      <th>Sheet Classification</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Sheet name contains <code class="language-plaintext highlighter-rouge">cleaning_log</code></td>
+      <td><code class="language-plaintext highlighter-rouge">cleaning_log</code> sheet</td>
+    </tr>
+    <tr>
+      <td>Sheet name contains <code class="language-plaintext highlighter-rouge">clean_data</code></td>
+      <td><code class="language-plaintext highlighter-rouge">clean_data</code>sheet</td>
+    </tr>
+    <tr>
+      <td>Sheet name contains <code class="language-plaintext highlighter-rouge">raw_data</code></td>
+      <td><code class="language-plaintext highlighter-rouge">raw_data</code>sheet</td>
+    </tr>
+    <tr>
+      <td>sheet name contains <code class="language-plaintext highlighter-rouge">deletion_log</code></td>
+      <td><code class="language-plaintext highlighter-rouge">deletion_log</code> sheet</td>
+    </tr>
+    <tr>
+      <td>None of the above</td>
+      <td><code class="language-plaintext highlighter-rouge">Unknown</code> sheet</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>This is important for datasets with loops. Each <code class="language-plaintext highlighter-rouge">child</code> sheet should contain one of the above as a suffix in order for it to be correctly classified.</p>
+
+<h4 id="step-2-finding-unique-id-columns">Step 2: Finding Unique ID Columns</h4>
+
+<p><code class="language-plaintext highlighter-rouge">clean_data</code> and <code class="language-plaintext highlighter-rouge">raw_data</code> sheets are expected to have a unique ID column. <code class="language-plaintext highlighter-rouge">_find_unique_column</code> attempts to find ID columns for each of these sheets. Because of the unstructured nature of many of the datasets there is some additional flexibility and slightly looser rules applied in this step.</p>
+
+<p>This step automatically excludes some Kobo columns that are often unique (<code class="language-plaintext highlighter-rouge">_id</code>, <code class="language-plaintext highlighter-rouge">_index</code> etc) as well as any temporal columns.</p>
+
+<pre><code class="language-mermaid">graph TD
+  A[For each column check if it contains unique values. 
+  Also check if it contains a majority - 95% - of unique values ] 
+  --&gt; B{Unique/Mostly Unique column found} 
+  B --&gt; |Yes: Only 1| X
+  B --&gt; |Yes: more than 1| C
+  C[Additional Matching]
+  C --&gt; D[Check the following in order:
+  1 - Column name is common ID column name
+  2 - Column name contains common ID column name
+  3 - Filter out Kobo columns that can be unique
+  4 - Check if certain search terms are in the column name] 
+  --&gt; E{Only one result returned from a step}
+  E --&gt; |Yes| X
+  E --&gt; |No| X2
+  X[Return ID column]
+  X2[No ID column found]
+</code></pre>
+
+<h4 id="step-3-link-cleaning_log-sheets-to-clean_data-sheets">Step 3: Link <code class="language-plaintext highlighter-rouge">cleaning_log</code> Sheets To <code class="language-plaintext highlighter-rouge">clean_data</code> Sheets</h4>
+
+<p>This steps attempts to link each <code class="language-plaintext highlighter-rouge">cleaning_log</code> sheet to at lease one <code class="language-plaintext highlighter-rouge">clean_data</code> sheet. For each possible combination of <code class="language-plaintext highlighter-rouge">cleaning_log</code> and <code class="language-plaintext highlighter-rouge">clean_data</code> sheets:</p>
+
+<ol>
+  <li>Find possible linking columns based on column name matches in <code class="language-plaintext highlighter-rouge">_find_linking_column</code>.</li>
+  <li>For each possible linking column, calculate a similarity score between the two sheet names and the overlap of the values in the matched columns in <code class="language-plaintext highlighter-rouge">_get_similarity_score</code>. If the log is empty then only the name similarity is used.</li>
+  <li>If the column with the highest similarity score has a score greater than a minimum matching score then these sheets are linked</li>
+</ol>
+
+<p>Because of loops, its possible that a <code class="language-plaintext highlighter-rouge">cleaning_log</code> will be matched to multiple <code class="language-plaintext highlighter-rouge">clean_data</code> sheets.</p>
+
+<p>Note: If an ID column was not found for a <code class="language-plaintext highlighter-rouge">clean_data</code>sheet then this sheet can not be matched.</p>
+
+<h4 id="step-4-link-deletion_log-sheets-to-raw_data-sheets">Step 4: Link <code class="language-plaintext highlighter-rouge">deletion_log</code> Sheets To <code class="language-plaintext highlighter-rouge">raw_data</code> Sheets</h4>
+
+<p>This step is identical to Step 3 above but for <code class="language-plaintext highlighter-rouge">deletion_log</code> sheets and <code class="language-plaintext highlighter-rouge">raw_data</code>sheets.</p>
+
+<h4 id="step-5-link-parent-and-child-sheets">Step 5: Link <code class="language-plaintext highlighter-rouge">parent</code> And <code class="language-plaintext highlighter-rouge">child</code> Sheets</h4>
+
+<p>When loops are present there should be multiple <code class="language-plaintext highlighter-rouge">clean_data</code> and <code class="language-plaintext highlighter-rouge">raw_data</code> sheets. In this situation there should be a <code class="language-plaintext highlighter-rouge">parent</code> sheet that has a number of <code class="language-plaintext highlighter-rouge">child</code> sheets. Linking of these sheets is performed in <code class="language-plaintext highlighter-rouge">_match_child_parent</code>.</p>
+
+<p>For each possible combination of either <code class="language-plaintext highlighter-rouge">clean_data</code> or <code class="language-plaintext highlighter-rouge">raw_data</code> sheets:</p>
+
+<ol>
+  <li>Find possible linking columns based on column name matches in <code class="language-plaintext highlighter-rouge">_find_linking_column</code>.</li>
+  <li>For each possible linking column, calculate a similarity score between the two column names and the overlap of the values in the matched columns in <code class="language-plaintext highlighter-rouge">_get_similarity_score</code>.</li>
+  <li>If the column with the highest overlap score has a score greater than a minimum required score then these sheets are linked</li>
+</ol>
+
+<p>If the matching process was successful there should be one <code class="language-plaintext highlighter-rouge">clean_data</code>and <code class="language-plaintext highlighter-rouge">raw_data</code> sheet that was not matched to a <code class="language-plaintext highlighter-rouge">parent</code>. This sheet is considered the <code class="language-plaintext highlighter-rouge">parent</code> sheet.</p>
+
+<h4 id="step-6-link-clean_data-and-raw_data-sheets">Step 6: Link <code class="language-plaintext highlighter-rouge">clean_data</code> And <code class="language-plaintext highlighter-rouge">raw_data</code> Sheets</h4>
+
+<p>Each <code class="language-plaintext highlighter-rouge">clean_data</code> sheet should link to a <code class="language-plaintext highlighter-rouge">raw_data</code> sheet if the dataset contains <code class="language-plaintext highlighter-rouge">raw_data</code> sheets. For each possible combination of <code class="language-plaintext highlighter-rouge">raw_data</code> and <code class="language-plaintext highlighter-rouge">clean_data</code> sheets:</p>
+
+<ol>
+  <li>Calculate a similarity score between the two sheet names and the overlap of the values in their identified ID columns in <code class="language-plaintext highlighter-rouge">_get_similarity_score</code>.</li>
+  <li>If the sheets with the highest overlap score has a score greater than a minimum required score then these sheets are linked</li>
+</ol>
+
+<p>Note: If an ID column was not found for a <code class="language-plaintext highlighter-rouge">clean_data</code> or <code class="language-plaintext highlighter-rouge">raw_data</code>sheet then this sheet can not be matched.</p>
+
+<h3 id="build-a-schema">Build a Schema</h3>
+
+<p>Once the matching process is completed the remainder of the schema is generated. This is performed in <code class="language-plaintext highlighter-rouge">build_schema</code>. This process makes use of the relevant schema classes to build the required schema sheets and columns based on the classification of the sheets, ID columns and relationships identified in the previous step. These relationships are stored in the schema sheet object under the <code class="language-plaintext highlighter-rouge">parent_sheet</code>, <code class="language-plaintext highlighter-rouge">linked_sheet</code> and <code class="language-plaintext highlighter-rouge">linked_log</code> properties.</p>
+
+<h3 id="build-the-validators">Build The Validators</h3>
+
+<p>A list of validation rules is generated in <code class="language-plaintext highlighter-rouge">build_validators</code> based on the results of the matching process and the determined relationships. If validation rules can not be generated then a related error will be flagged below.</p>
+
+<h3 id="validate-schema-links">Validate Schema Links</h3>
+
+<p>The sheets matched above should, where relevant, have links to each other. If links are missing then a validation error is generated.</p>
+</main>
+</body>
+
+</html>

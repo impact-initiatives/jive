@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>RawToCleanToLogCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h2 id="contrôle-des-données-brutes-des-données-nettoyées-et-du-journal-de-nettoyage">Contrôle des données brutes, des données nettoyées et du journal de nettoyage</h2>
+
+<p>Toute modification effectuée entre les feuilles <code class="language-plaintext highlighter-rouge">raw_data</code> et <code class="language-plaintext highlighter-rouge">clean_data</code> doit être reflétée dans la feuille <code class="language-plaintext highlighter-rouge">cleaning_log</code>.</p>
+
+<p>Remarques :</p>
+
+<ul>
+  <li>La précision des contrôles de valeurs <code class="language-plaintext highlighter-rouge">decimal</code> et <code class="language-plaintext highlighter-rouge">datetime</code> est réduite pour permettre des comparaisons plus flexibles.</li>
+  <li>Les questions/variables comparées dans ce contrôle n’incluent pas celles du <code class="language-plaintext highlighter-rouge">cleaning_log</code> ayant une valeur <code class="language-plaintext highlighter-rouge">uuid</code> de <code class="language-plaintext highlighter-rouge">'all'</code>.</li>
+</ul>
+
+<p><strong>Implémentation</strong> : <code class="language-plaintext highlighter-rouge">common_validators/raw_clean_cleaning_log_validator.py</code></p>
+
+<p><strong>Nom de la règle :</strong> <code class="language-plaintext highlighter-rouge">RawToCleanToLogCheck</code></p>
+
+<p><strong>Contrôle 1</strong></p>
+
+<p>Vérifie les différences entre les feuilles de données brutes et nettoyées, puis contrôle que toutes les différences sont reflétées dans le journal de nettoyage.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des différences ne sont pas reflétées dans le journal de nettoyage.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> s’il y a des différences et qu’aucun journal de nettoyage n’existe.</p>
+</main>
+</body>
+
+</html>

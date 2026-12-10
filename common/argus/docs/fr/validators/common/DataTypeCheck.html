@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>DataTypeCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h2 id="contrôle-du-type-de-données">Contrôle du type de données</h2>
+
+<p>Les enquêtes Kobo peuvent spécifier un type de données pour les réponses (numérique, date, etc.). Les données du jeu de données doivent être du même type.</p>
+
+<p>Remarque : ce contrôle traite actuellement les dates numériques Excel (ex. : 46187.0) comme invalides.</p>
+
+<p><strong>Implémentation</strong> : <code class="language-plaintext highlighter-rouge">common_validators/column_data_type_validator.py</code></p>
+
+<p><strong>Nom de la règle :</strong> <code class="language-plaintext highlighter-rouge">DataTypeCheck</code></p>
+
+<p><strong>Contrôle 1</strong></p>
+
+<p>Vérifie si les valeurs des questions de type numérique (<code class="language-plaintext highlighter-rouge">int</code>, <code class="language-plaintext highlighter-rouge">decimal</code>) sont toutes numériques.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des valeurs non numériques sont trouvées.</p>
+
+<p><strong>Contrôle 2</strong></p>
+
+<p>Vérifie si les valeurs des questions de type temporel (<code class="language-plaintext highlighter-rouge">date</code>) sont toutes temporelles.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des valeurs non temporelles sont trouvées.</p>
+</main>
+</body>
+
+</html>

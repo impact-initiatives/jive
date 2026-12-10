@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>SkipLogicCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h2 id="contrôle-de-la-logique-de-saut">Contrôle de la logique de saut</h2>
+
+<p>Certaines questions d’enquête contiennent une logique de saut qui détermine quand une question est affichée ou masquée.</p>
+
+<p>Remarque : les références de colonnes entre feuilles ne sont prises en charge que lorsqu’une feuille enfant référence une colonne d’une feuille parente.</p>
+
+<p><strong>Implémentation</strong> : <code class="language-plaintext highlighter-rouge">common_validators/skip_logic_validator.py</code></p>
+
+<p><strong>Nom de la règle :</strong> <code class="language-plaintext highlighter-rouge">SkipLogicCheck</code></p>
+
+<p><strong>Contrôle 1</strong></p>
+
+<p>Vérifie si des questions d’enquête qui ont été masquées contiennent une réponse.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des valeurs sont trouvées.</p>
+
+<p><strong>Contrôle 2</strong></p>
+
+<p>Vérifie si des questions d’enquête affichées grâce à la logique de saut ne contiennent pas de réponse alors que la question est marquée comme obligatoire.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des valeurs vides sont trouvées.</p>
+
+<p><strong>Contrôle 3</strong></p>
+
+<p>Vérifie si des expressions de logique de saut ne peuvent pas être validées. Cela survient le plus souvent si :</p>
+
+<ul>
+  <li>une colonne référencée se trouve dans une autre feuille</li>
+  <li>le nom d’une colonne de l’enquête a été modifié mais les références à cette colonne dans la logique de saut n’ont pas été mises à jour</li>
+  <li>une fonction n’est pas prise en charge</li>
+  <li>il y a des problèmes lors de la conversion de la logique de saut Kobo en code Python</li>
+</ul>
+
+<p>Renvoie un <code class="language-plaintext highlighter-rouge">warning</code> si des expressions n’ont pas pu être converties.</p>
+</main>
+</body>
+
+</html>

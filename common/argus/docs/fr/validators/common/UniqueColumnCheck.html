@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>UniqueColumnCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h2 id="contrôle-des-colonnes-uniques">Contrôle des colonnes uniques</h2>
+
+<p>Certaines colonnes listées dans un schéma de jeu de données peuvent être marquées comme uniques, c’est-à-dire que la colonne ne doit contenir que des valeurs uniques. Cela est géré via la propriété de colonne <code class="language-plaintext highlighter-rouge">is_unique</code>.</p>
+
+<p>Remarque : les feuilles classées comme <code class="language-plaintext highlighter-rouge">raw_data_sheets</code> sont exemptées de cette règle.</p>
+
+<p><strong>Implémentation</strong> : <code class="language-plaintext highlighter-rouge">common_validators/unique_column_validator.py</code></p>
+
+<p><strong>Nom de la règle :</strong> <code class="language-plaintext highlighter-rouge">UniqueColumnCheck</code></p>
+
+<p><strong>Contrôle 1</strong></p>
+
+<p>Vérifie si des colonnes uniques attendues contiennent des valeurs non uniques dans les feuilles concernées.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des colonnes contiennent des valeurs non uniques.</p>
+</main>
+</body>
+
+</html>

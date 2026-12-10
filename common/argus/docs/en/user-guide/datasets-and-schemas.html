@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>datasets-and-schemas.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h1 id="datasets-and-schemas">Datasets and Schemas</h1>
+<p>This guide provides an overview on how to create and manage datasets and schemas used as part of the Argus data validation process.</p>
+
+<h2 id="what-is-in-a-dataset-schema">What is in a dataset schema?</h2>
+
+<p>Every dataset will have a structure, or schema, which defines what sheets and columns it contains as well as some metadata required for the matching and validation processes. This structure is defined by inheriting from <code class="language-plaintext highlighter-rouge">BaseDatasetSchema</code> and includes the following:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Variable</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">programme_type</code></td>
+      <td>Type of the programme. eg: jmmi, msna. This is referenced in other parts of the code to get the correct schema.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">output_type</code></td>
+      <td>Type of output being validated. eg: dataset, analysis. This is referenced in other parts of the code to get the correct schema.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">schema_loaded_sheets</code></td>
+      <td>A list of dataset excel sheets that will be loaded</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">schema_unloaded_sheets</code></td>
+      <td>A list of dataset excel sheets that will be expected but not loaded</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Each of the sheets in <code class="language-plaintext highlighter-rouge">schema_loaded_sheets</code> and <code class="language-plaintext highlighter-rouge">schema_unloaded_sheets</code> allows some sheet specific properties to be specified. This is defined in <code class="language-plaintext highlighter-rouge">SchemaSheetMap</code> and includes the following:
+| Variable | Description |
+| — | — |
+| <code class="language-plaintext highlighter-rouge">standard_name</code> | A standardised name for the sheet. This is often referenced as part of data validation rules and the schema and excel sheet matching process. |
+| <code class="language-plaintext highlighter-rouge">alternate_names</code> | A list of accepted alternate names. These are used for matching the schema sheet and excel sheet |
+| <code class="language-plaintext highlighter-rouge">columns</code> | A list of columns expected in the sheet |
+| <code class="language-plaintext highlighter-rouge">parent_sheet</code> | The name of the parent sheet. This could be:<br />• <code class="language-plaintext highlighter-rouge">raw_data</code> sheet linked to a <code class="language-plaintext highlighter-rouge">deletion_log</code> sheet<br />• <code class="language-plaintext highlighter-rouge">clean_data</code> sheet linked to a <code class="language-plaintext highlighter-rouge">cleaning_log</code> sheet<br />• repeat group sheet linked to a parent sheet<br />These are used to dynamically create validation rules. |
+| <code class="language-plaintext highlighter-rouge">parent_linking_column</code> | The column that links the sheet to the <code class="language-plaintext highlighter-rouge">parent_sheet</code> (foreign key).  |
+| <code class="language-plaintext highlighter-rouge">linked_sheet</code> | Linked sheet for <code class="language-plaintext highlighter-rouge">clean_data</code> and <code class="language-plaintext highlighter-rouge">raw_data</code> sheets. For example, a <code class="language-plaintext highlighter-rouge">clean_data</code> sheet might have a linked <code class="language-plaintext highlighter-rouge">raw_data</code> sheet and vice versa.<br />These are used to dynamically create validation rules. |
+| <code class="language-plaintext highlighter-rouge">linked_log</code> | Log sheet linked to a <code class="language-plaintext highlighter-rouge">clean_data</code> or <code class="language-plaintext highlighter-rouge">raw_data</code> sheet. This would be:<br />• a <code class="language-plaintext highlighter-rouge">cleaning_log</code> sheet for a <code class="language-plaintext highlighter-rouge">clean_data</code> sheet<br />• a <code class="language-plaintext highlighter-rouge">deletion_log</code> sheet for a <code class="language-plaintext highlighter-rouge">raw_data</code> sheet<br />These are used to dynamically create validation rules. |
+| <code class="language-plaintext highlighter-rouge">required</code> | If the sheet is mandatory. Defaults to <code class="language-plaintext highlighter-rouge">True</code> |
+| <code class="language-plaintext highlighter-rouge">allow_fuzzy_matching</code> | Option to allow fuzzy matching when matching the sheet to an excel sheet. Defaults to <code class="language-plaintext highlighter-rouge">True</code>. |
+| <code class="language-plaintext highlighter-rouge">matching_term</code> | A search term to match against excel sheets for when a schema sheet could have multiple excel sheets.<br /><br />For example, the data analysis checklist requires a sheet for <code class="language-plaintext highlighter-rouge">analysis_table</code>. There could be multiple analysis tables so a <code class="language-plaintext highlighter-rouge">matching_term</code> can be set for the word <code class="language-plaintext highlighter-rouge">analysis</code> which would find sheets with the work <code class="language-plaintext highlighter-rouge">analysis</code> in it.<br /><br />If setting this <code class="language-plaintext highlighter-rouge">allow_fuzzy_matching</code> is ignored. |
+| <code class="language-plaintext highlighter-rouge">matching_term_ignore</code> | A list of terms.<br /><br />When matching based on <code class="language-plaintext highlighter-rouge">matching_term</code>, if an excel sheet contains one of these terms when <code class="language-plaintext highlighter-rouge">matching_term</code> is found do not accept the match.<br /><br />For example, if there is a sheet called <code class="language-plaintext highlighter-rouge">checklist_data_analysis</code> then this sheet should be ignored when matching against a <code class="language-plaintext highlighter-rouge">matching_term</code> of <code class="language-plaintext highlighter-rouge">analysis</code> so the term <code class="language-plaintext highlighter-rouge">checklist</code> can be added to <code class="language-plaintext highlighter-rouge">matching_term_ignore</code>. |
+| <code class="language-plaintext highlighter-rouge">classification</code> | What type of sheet it is. Eg: raw_data_sheet. Must be an option from <code class="language-plaintext highlighter-rouge">SheetClassification</code>.<br /><br />Currently used to filter out some sheets from validation rules like raw_data sheets from the unique column check.<br /><br />Also used to dynamically build some validation rules when there is a defined schema. |</p>
+
+<p>Note: some of these properties are ignored for <code class="language-plaintext highlighter-rouge">schema_unloaded_sheets</code> including <code class="language-plaintext highlighter-rouge">columns</code>.</p>
+
+<p>Each of the columns in <code class="language-plaintext highlighter-rouge">columns</code> allows some properties to be specified. This is defined in <code class="language-plaintext highlighter-rouge">SchemaColumnMap</code>and includes the following:
+| Variable | Description |
+| — | — |
+| <code class="language-plaintext highlighter-rouge">standard_name</code> | A standardised name for the column. This is often referenced as part of data validation rules and the schema and excel sheet matching process. |
+| <code class="language-plaintext highlighter-rouge">alternate_names</code> | A list of accepted alternate names. These are used for matching the schema sheet columns and excel sheet columns |
+| <code class="language-plaintext highlighter-rouge">is_unique</code> | If the column should contain unique values. Defaults to <code class="language-plaintext highlighter-rouge">False</code>. |
+| <code class="language-plaintext highlighter-rouge">process_values</code> | Stores values that are used for specific validation rules are stored.  |
+| <code class="language-plaintext highlighter-rouge">allow_fuzzy_matching</code> | Option to allow fuzzy matching when matching the column to an excel column. Defaults to <code class="language-plaintext highlighter-rouge">True</code>. |
+| <code class="language-plaintext highlighter-rouge">required</code> | If the column is required. Defaults to <code class="language-plaintext highlighter-rouge">True</code>. |
+| <code class="language-plaintext highlighter-rouge">allow_empty_values</code> | If the column allows values to be empty. Defaults to <code class="language-plaintext highlighter-rouge">True</code>. |</p>
+
+<p><code class="language-plaintext highlighter-rouge">process_values</code> allow the storage of specific properties used for validation rules. For example, it can store which values represent a survey participant giving consent in the <code class="language-plaintext highlighter-rouge">consent</code> column (eg, ‘yes’ or ‘oui’) or which values in the cleaning_log <code class="language-plaintext highlighter-rouge">change_type</code> column reflect that a change was made. This is defined in <code class="language-plaintext highlighter-rouge">ProcessValueMap</code> and allows the following properties to be specified:
+| Variable | Description |
+| — | — |
+| <code class="language-plaintext highlighter-rouge">process_name</code> | Name of the process the values are used for. This is referenced in the relevant validation rules |
+| <code class="language-plaintext highlighter-rouge">values</code> | The values needed/expected for the relevant process. |</p>
+<h3 id="updating-schema-parameters">Updating Schema Parameters</h3>
+
+<p>If updating any of the schema parameters (name, default value etc) its likely that the schema files that reference these parameters in the <a href="../../../../../argus_schemas/">argus schemas repository</a> will need to be updated too.</p>
+
+<h3 id="example-dataset-schema-components">Example Dataset Schema Components</h3>
+
+<p>A sheet that only has one expected column</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">SchemaSheetMap</span><span class="p">(</span>
+    <span class="n">standard_name</span><span class="o">=</span><span class="sh">"</span><span class="s">deletion_log</span><span class="sh">"</span><span class="p">,</span>
+    <span class="n">parent_sheet</span><span class="o">=</span><span class="sh">"</span><span class="s">raw_data</span><span class="sh">"</span><span class="p">,</span>
+    <span class="n">alternate_names</span><span class="o">=</span><span class="p">[],</span>
+    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="nc">SchemaColumnMap</span><span class="p">(</span><span class="n">standard_name</span><span class="o">=</span><span class="sh">"</span><span class="s">uuid</span><span class="sh">"</span><span class="p">,</span> <span class="n">alternate_names</span><span class="o">=</span><span class="p">[</span><span class="sh">"</span><span class="s">_uuid</span><span class="sh">"</span><span class="p">],</span> <span class="n">is_unique</span><span class="o">=</span><span class="bp">True</span><span class="p">)],</span>
+<span class="p">)</span>
+</code></pre></div></div>
+
+<p>A sheet that expects multiple columns  witch include process values</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">SchemaSheetMap</span><span class="p">(</span>
+    <span class="n">standard_name</span><span class="o">=</span><span class="sh">"</span><span class="s">survey</span><span class="sh">"</span><span class="p">,</span>
+    <span class="n">alternate_names</span><span class="o">=</span><span class="p">[</span><span class="sh">"</span><span class="s">kobo_survey</span><span class="sh">"</span><span class="p">],</span>
+    <span class="n">columns</span><span class="o">=</span><span class="p">[</span>
+        <span class="nc">SchemaColumnMap</span><span class="p">(</span>
+            <span class="n">standard_name</span><span class="o">=</span><span class="sh">"</span><span class="s">type</span><span class="sh">"</span><span class="p">,</span>
+            <span class="n">process_values</span><span class="o">=</span><span class="p">[</span>
+                <span class="nc">ProcessValueMap</span><span class="p">(</span>
+                    <span class="n">process_name</span><span class="o">=</span><span class="sh">"</span><span class="s">data_type_numeric_check</span><span class="sh">"</span><span class="p">,</span>
+                    <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="sh">"</span><span class="s">integer</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">decimal</span><span class="sh">"</span><span class="p">],</span>
+                <span class="p">),</span>
+                <span class="nc">ProcessValueMap</span><span class="p">(</span><span class="n">process_name</span><span class="o">=</span><span class="sh">"</span><span class="s">data_type_temporal_check</span><span class="sh">"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="sh">"</span><span class="s">date</span><span class="sh">"</span><span class="p">]),</span>
+            <span class="p">],</span>
+        <span class="p">),</span>
+        <span class="nc">SchemaColumnMap</span><span class="p">(</span><span class="n">standard_name</span><span class="o">=</span><span class="sh">"</span><span class="s">name</span><span class="sh">"</span><span class="p">),</span>
+        <span class="nc">SchemaColumnMap</span><span class="p">(</span><span class="n">standard_name</span><span class="o">=</span><span class="sh">"</span><span class="s">calculation</span><span class="sh">"</span><span class="p">),</span>
+    <span class="p">],</span>
+<span class="p">)</span>
+</code></pre></div></div>
+
+<h2 id="building-a-schema">Building a Schema</h2>
+
+<p>Schemas and (most of) their required validation rules are maintained as <code class="language-plaintext highlighter-rouge">yaml</code> files in a separate repository. This allows schemas to be created, maintained and deployed independently of Argus. Changing a schema does not require Jive or Argus to be re-deployed as long as the underlying functionality and naming conventions are used.</p>
+
+<p>Check the <code class="language-plaintext highlighter-rouge">readme</code> for file naming and directory structure requirements.</p>
+
+<h3 id="component-structures">Component Structures</h3>
+
+<p>Components in <code class="language-plaintext highlighter-rouge">yaml</code> files have to be mapped back to their relevant classes (introduced above). As such the naming has to match. For example, the same survey component shown above will look something like this</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">survey</span><span class="pi">:</span>
+    <span class="na">standard_name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">survey"</span>
+    <span class="na">alternate_names</span><span class="pi">:</span> <span class="pi">[</span><span class="s2">"</span><span class="s">kobo_survey"</span><span class="pi">]</span>
+    <span class="na">columns</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">standard_name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">type"</span>
+        <span class="na">process_values</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="na">process_name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">data_type_numeric_check"</span>
+            <span class="na">values</span><span class="pi">:</span> <span class="pi">[</span><span class="s2">"</span><span class="s">integer"</span><span class="pi">,</span> <span class="s2">"</span><span class="s">decimal"</span><span class="pi">]</span>
+          <span class="pi">-</span> <span class="na">process_name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">data_type_temporal_check"</span>
+            <span class="na">values</span><span class="pi">:</span> <span class="pi">[</span><span class="s2">"</span><span class="s">date"</span><span class="pi">]</span>
+      <span class="pi">-</span> <span class="na">standard_name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">name"</span>
+      <span class="pi">-</span> <span class="na">standard_name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">calculation"</span>
+</code></pre></div></div>
+
+<h3 id="shared-components">Shared Components</h3>
+
+<p>Many schemas have similar or identical components. To reduce duplicated code and to simplify the process of creating schemas many common components are stored in a <code class="language-plaintext highlighter-rouge">schema_defaults.yaml</code> file. For components shared between programmes, these should be stored in  <code class="language-plaintext highlighter-rouge">common/schema_defaults.yaml</code>. For programme specific shared components, these should be stored in <code class="language-plaintext highlighter-rouge">{programme}/config/schema_defaults.yaml</code>.</p>
+
+<p>To use shared components you can specify some of the following in the schema file.</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">$use</code>: reference an existing component (column, list of columns, sheet)</li>
+  <li><code class="language-plaintext highlighter-rouge">overload</code>: replace a parameter of an existing component</li>
+  <li><code class="language-plaintext highlighter-rouge">$append_columns</code>:  update a parameter of an existing sheet component</li>
+</ul>
+
+<p>For example:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># reference an existing component using $use</span>
+<span class="na">raw_data</span><span class="pi">:</span>
+    <span class="na">standard_name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">raw_data"</span>
+    <span class="na">allow_fuzzy_matching</span><span class="pi">:</span> <span class="kc">false</span>
+    <span class="na">columns</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">$use</span><span class="pi">:</span> <span class="s">uuid_column</span>
+
+  <span class="na">uuid_column</span><span class="pi">:</span>
+    <span class="na">standard_name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">uuid"</span>
+    <span class="na">alternate_names</span><span class="pi">:</span> <span class="pi">[</span><span class="s2">"</span><span class="s">_uuid"</span><span class="pi">]</span>
+    <span class="na">is_unique</span><span class="pi">:</span> <span class="kc">true</span>
+    <span class="na">allow_fuzzy_matching</span><span class="pi">:</span> <span class="kc">false</span>
+    
+<span class="c1"># replace a paramater of an exting component</span>
+
+<span class="pi">-</span> <span class="na">$use</span><span class="pi">:</span> <span class="s">raw_data</span>
+<span class="na">	override</span><span class="pi">:</span>
+<span class="err">		</span><span class="na">allow_fuzzy_matching</span><span class="pi">:</span> <span class="kc">true</span>
+<span class="na">		linked_sheet</span><span class="pi">:</span> <span class="s2">"</span><span class="s">clean_data"</span>
+<span class="err">		</span>
+<span class="c1"># update a paramater of an existing component</span>
+<span class="pi">-</span> <span class="na">$use</span><span class="pi">:</span> <span class="s">raw_data</span>
+    <span class="s">$append_columns</span><span class="err">:</span>
+      <span class="pi">-</span> <span class="na">$use</span><span class="pi">:</span> <span class="s">some_existing_column</span> <span class="c1"># default column</span>
+      <span class="pi">-</span> <span class="na">standard_name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Some_new_column"</span> <span class="c1"># new column</span>
+        <span class="na">alternate_names</span><span class="pi">:</span> <span class="pi">[</span><span class="s2">"</span><span class="s">new_column"</span><span class="pi">]</span>
+</code></pre></div></div>
+
+<h3 id="creating-a-new-schema">Creating a new schema</h3>
+
+<p>Schema files are mapped back to classes in Argus and so need to contain the same properties mentioned above. These include:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># if importing the shared components</span>
+<span class="na">_imports</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="s2">"</span><span class="s">../../../common/schema_defaults.yaml"</span>
+  <span class="pi">-</span> <span class="s2">"</span><span class="s">../../config/schema_defaults.yaml"</span> 
+<span class="c1">#set the dataset here. This should be a combination of</span>
+<span class="c1"># the programme type and output type. eg jmmi dataset, msna analysis</span>
+<span class="na">programme_type</span><span class="pi">:</span> <span class="s2">"</span><span class="s">"</span>
+<span class="na">output_type</span><span class="pi">:</span> <span class="s2">"</span><span class="s">"</span>
+
+<span class="na">schema_loaded_sheets</span><span class="pi">:</span>
+<span class="c1"># list loaded sheets </span>
+<span class="na">schema_unloaded_sheets</span><span class="pi">:</span>
+<span class="c1"># list unloaded sheets</span>
+</code></pre></div></div>
+
+<p>Add the required sheets and columns</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">_imports</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="s2">"</span><span class="s">../../../common/schema_defaults.yaml"</span>
+  <span class="pi">-</span> <span class="s2">"</span><span class="s">../../config/schema_defaults.yaml"</span> 
+
+<span class="na">programme_type</span><span class="pi">:</span> <span class="s2">"</span><span class="s">jmmi"</span>
+<span class="na">output_type</span><span class="pi">:</span> <span class="s2">"</span><span class="s">dataset"</span>
+
+<span class="na">schema_loaded_sheets</span><span class="pi">:</span>
+<span class="c1"># reuse sheets from defaults.</span>
+  <span class="pi">-</span> <span class="na">$use</span><span class="pi">:</span> <span class="s">raw_data</span>  
+  <span class="pi">-</span> <span class="na">$use</span><span class="pi">:</span> <span class="s">clean_data</span>
+<span class="c1"># or create new ones</span>
+<span class="err">	</span><span class="pi">-</span> <span class="na">standard_name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">choices"</span>
+<span class="err">	</span>  <span class="na">allow_fuzzy_matching</span><span class="pi">:</span> <span class="kc">false</span>
+<span class="na">	  columns</span><span class="pi">:</span>
+<span class="err">	</span>    <span class="pi">-</span> <span class="na">standard_name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">list_name"</span>
+<span class="err">	</span>    <span class="pi">-</span> <span class="na">standard_name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">name"</span>
+<span class="c1"># or modify one of the defaults</span>
+<span class="err">  </span><span class="pi">-</span> <span class="na">$use</span><span class="pi">:</span> <span class="s">deletion_log</span>
+<span class="na">	      $append_columns</span><span class="pi">:</span>
+<span class="err">	</span>          <span class="pi">-</span> <span class="na">$use</span><span class="pi">:</span> <span class="s">_id_column</span>
+</code></pre></div></div>
+
+<h3 id="schema-validation">Schema Validation</h3>
+
+<p>Schemas are only partially validated. If a file specifies a parameter that does not exist on the class object an error will be generated. However if the ordering of <code class="language-plaintext highlighter-rouge">$append_columns</code> or <code class="language-plaintext highlighter-rouge">override</code> is incorrect the values may just be ignored.</p>
+
+<h2 id="specifying-validation-rules">Specifying Validation Rules</h2>
+
+<p>There are two places a validation rule can be specified for a schema. Some validation rules are built into the <code class="language-plaintext highlighter-rouge">argus</code> framework and created dynamically while others are manually specified in a dataset <code class="language-plaintext highlighter-rouge">yaml</code> file. The choice will depend on:</p>
+
+<ul>
+  <li>Is it programme specific (eg, jmmi only)? Then use option 1.</li>
+  <li>Is it generic and dependent on specific sheets or combinations of sheets and would it apply to all related datasets that have these sheets? Option 2 would allow this to be built dynamically for all relevant datasets - many common validation rules are currently created this way. Option 1 would require it be manually specified for each dataset.</li>
+  <li>Is it generic and not dependent on specific sheets? Currently these are part of option 1 but they could also be part of option 2.</li>
+</ul>
+
+<p>If building/managing a validator <code class="language-plaintext highlighter-rouge">yaml</code> file, check first what validation rules are handled dynamically so as to not duplicate what rules are run on a dataset.</p>
+
+<h3 id="option-1-adding-to-a-yaml-file">Option 1: adding to a <code class="language-plaintext highlighter-rouge">yaml</code> file</h3>
+
+<p>Rules that are programme specific or not related to specific schema sheets should be added to the relevant <code class="language-plaintext highlighter-rouge">yaml</code> files.</p>
+
+<p>They are listed in the following format</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">validators</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">type</span><span class="pi">:</span> <span class="s2">"</span><span class="s">MissingSheetsCheck"</span>
+    
+  <span class="pi">-</span> <span class="na">type</span><span class="pi">:</span> <span class="s2">"</span><span class="s">UnexpectedSheetsCheck"</span>
+</code></pre></div></div>
+
+<p>The value of <code class="language-plaintext highlighter-rouge">type</code> must match the name of the <code class="language-plaintext highlighter-rouge">class</code> in <code class="language-plaintext highlighter-rouge">argus</code>.  If a match is not found then an error is returned.</p>
+
+<p>Parameters for validators can also be set and must match those in the class.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code> <span class="pi">-</span> <span class="na">type</span><span class="pi">:</span> <span class="s2">"</span><span class="s">CrossSheetIdCheck"</span>
+    <span class="na">kwargs</span><span class="pi">:</span>
+      <span class="na">master_sheet</span><span class="pi">:</span> <span class="s2">"</span><span class="s">clean_data"</span>
+      <span class="na">child_sheets</span><span class="pi">:</span> 
+        <span class="pi">-</span> <span class="s2">"</span><span class="s">cleaning_log"</span>
+</code></pre></div></div>
+
+<p>Many validators require the <code class="language-plaintext highlighter-rouge">schema</code> parameter. This does not need to be specified in the <code class="language-plaintext highlighter-rouge">yaml</code> file - it is handled internally by <code class="language-plaintext highlighter-rouge">argus</code>.</p>
+
+<p>A list of accepted validators is maintained in <code class="language-plaintext highlighter-rouge">models/resolver.py</code> in <code class="language-plaintext highlighter-rouge">VALIDATOR_REGISTRY</code>. Any new validation rules need to be added to this list.</p>
+
+<h3 id="option-2-adding-to-dynamic-validator-creation-process">Option 2: adding to dynamic validator creation process</h3>
+
+<p>Many of the common validation rules that depend on particular sheets (<code class="language-plaintext highlighter-rouge">clean_data</code>, <code class="language-plaintext highlighter-rouge">raw_data</code>, <code class="language-plaintext highlighter-rouge">deletion_log</code> or <code class="language-plaintext highlighter-rouge">cleaning_log</code>) are built dynamically based on the schema. This is handled in <code class="language-plaintext highlighter-rouge">models/base_dataset</code> in <code class="language-plaintext highlighter-rouge">build_validators</code>. If a new validation rule is generic (not programme specific) and has parameters for the sheets mentioned above then the validation rule should be added here.</p>
+
+<h2 id="using-a-new-schema">Using a new schema</h2>
+
+<p>Once the two files have been created a few simple steps need to be followed in order to use it</p>
+
+<ol>
+  <li>Commit the changes to the argus schemas repository</li>
+  <li>Create a new release for the argus schemas repository</li>
+  <li>When calling <code class="language-plaintext highlighter-rouge">run_all</code> in argus, pass in the relevant <code class="language-plaintext highlighter-rouge">programme_type</code> and <code class="language-plaintext highlighter-rouge">output_type</code>  parameters.</li>
+</ol>
+</main>
+</body>
+
+</html>

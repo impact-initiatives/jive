@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>about.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h1 id="jive-argus-et-hermes">Jive, Argus et Hermes</h1>
+
+<p>Jive est un ensemble de composants visant à automatiser certaines étapes du processus de révision et de validation des jeux de données RQA. Deux de ces composants sont Argus et Hermes.</p>
+
+<h2 id="quest-ce-que-hermes-">Qu’est-ce que Hermes ?</h2>
+<p>Hermes est une application web frontend pour le framework de validation Argus. Elle permet aux utilisateurs d’exécuter facilement, de manière ponctuelle, les contrôles propres aux programmes et aux jeux de données intégrés dans Argus, avant de soumettre un jeu de données à un quelconque processus de révision formel.</p>
+
+<h2 id="quest-ce-quargus-">Qu’est-ce qu’Argus ?</h2>
+<p>Argus est conçu pour permettre la révision et la validation de différents jeux de données basés sur Excel. Cela s’effectue par la construction d’un schéma de jeu de données et par la spécification d’une liste de règles de validation devant être exécutées sur les données.</p>
+
+<p>Il fournit un pipeline de validation des données standardisé et rapide.
+Les jeux de données sont automatiquement évalués par rapport aux normes minimales organisationnelles strictes (schémas) dès leur téléversement, fournissant à l’utilisateur un retour immédiat sans aucune intervention manuelle.</p>
+
+<h3 id="comment-argus-sait-quoi-contrôler--schéma-et-règles-de-validation">Comment Argus sait quoi contrôler : schéma et règles de validation</h3>
+
+<p>Voici les deux briques qui définissent ce qu’Argus contrôle et comment il le contrôle.</p>
+
+<h4 id="le-schéma-de-jeu-de-données--le-plan-directeur">Le schéma de jeu de données — le plan directeur</h4>
+
+<p>Le schéma est une description formelle de ce à quoi doit ressembler un jeu de données valide.
+Il répond à la question : <strong>qu’est-ce que je m’attends à trouver ?</strong></p>
+
+<p>Il définit :</p>
+
+<ul>
+  <li>Quelles <strong>feuilles</strong> doivent être présentes, lesquelles sont facultatives et lesquelles peuvent exister sans nécessiter d’analyse</li>
+  <li>Quelles <strong>colonnes</strong> sont requises dans chaque feuille</li>
+  <li>Les <strong>noms alternatifs</strong> acceptés pour les feuilles et les colonnes
+(pour gérer les variations de nommage selon les pays ou les équipes)</li>
+  <li>Si une colonne doit contenir des <strong>valeurs uniques</strong></li>
+  <li>Les valeurs spéciales utilisées par certains contrôles — par exemple,
+quelles valeurs de la colonne de consentement comptent comme « consentement donné »</li>
+</ul>
+
+<h4 id="les-règles-de-validation--les-contrôles">Les règles de validation — les contrôles</h4>
+
+<p>Chaque règle de validation est un contrôle indépendant qui répond à une question précise sur les données. Par exemple :</p>
+
+<ul>
+  <li>Toutes les feuilles requises sont-elles présentes ?</li>
+  <li>Tous les enregistrements des données nettoyées ont-ils une entrée correspondante dans les données brutes ?</li>
+  <li>Toutes les modifications du journal de nettoyage sont-elles reflétées dans les données nettoyées ?</li>
+  <li>Les données contiennent-elles des informations personnelles potentielles (PII) ?</li>
+</ul>
+
+<p>Les règles sont <strong>modulaires</strong> — chacune fait exactement une chose, et un jeu de données peut utiliser n’importe quelle combinaison d’entre elles.</p>
+
+<h3 id="comment-ils-fonctionnent-ensemble">Comment ils fonctionnent ensemble</h3>
+
+<p>Le schéma est la <strong>référence partagée</strong> sur laquelle la plupart des règles s’appuient. Une règle demande au schéma : <em>où dois-je chercher, et qu’est-ce que je dois y trouver ?</em> Elle compare ensuite les données réelles à cette attente.</p>
+
+<p>Cette séparation est volontaire. Elle signifie que :</p>
+
+<ul>
+  <li>Ajouter un nouveau jeu de données nécessite uniquement l’écriture d’un nouveau schéma — les règles existantes peuvent être réutilisées telles quelles</li>
+  <li>Ajouter un nouveau contrôle nécessite uniquement l’écriture d’une nouvelle règle — elle peut immédiatement être appliquée à n’importe quel type de jeu de données</li>
+  <li>Les règles et les schémas peuvent évoluer indépendamment</li>
+</ul>
+
+<h2 id="argus-et-hermes-sont-open-source">Argus et Hermes sont open source</h2>
+
+<p>Argus et Hermes sont open source et disponibles sur GitHub. Consultez le
+<a href="https://github.com/impact-initiatives/jive/tree/main/common/argus">code d’Argus ici</a>
+et le <a href="https://github.com/impact-initiatives/jive/tree/main/apps/hermes">code d’Hermes ici</a>.</p>
+
+<p>Les détails des schémas actuellement pris en charge sont
+<a href="https://github.com/impact-initiatives/jive/tree/main/common/argus_schemas">disponibles ici</a>.</p>
+
+<p>Les détails des règles de validation actuellement prises en charge sont
+<a href="https://github.com/impact-initiatives/jive/tree/main/common/argus/src/docs/en/validators">disponibles ici</a>.</p>
+
+<p>Plus de détails techniques sur le fonctionnement d’Argus sont disponibles dans la <a href="https://github.com/impact-initiatives/jive/tree/main/common/argus/src/docs/en/user-guide">documentation utilisateur</a>.</p>
+</main>
+</body>
+
+</html>

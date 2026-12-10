@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>JMMIMebAnalysisCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h2 id="contrôles-de-lanalyse-meb-jmmi">Contrôles de l’analyse MEB JMMI</h2>
+
+<p>Les colonnes de l’analyse MEB JMMI obéissent à des <a href="https://acted.sharepoint.com/:x:/r/sites/IMPACT-Public_Services_Markets_Infrastructure/Shared%20Documents/Cash%20and%20Markets/Toolbox/Internal%20resources/1.%20Toolkits%20and%20guidance/JMMI/6.%20Data%20standardization%20guidelines/JMMI%20Minimum%20Data%20Standards/02_DICTIONARY_2024_JMMI_minimum_data_standards.xlsx?d=w3b0c300fc9c244c2b6bd0ed556f23e29&amp;csf=1&amp;web=1&amp;e=UhA7Jv">standards de nommage</a>. Ces contrôles valident les noms de colonnes de la feuille <code class="language-plaintext highlighter-rouge">meb_analysis</code> par rapport à ces standards.</p>
+
+<p><strong>Implémentation</strong> : <code class="language-plaintext highlighter-rouge">jmmi/meb_analysis_validator.py</code></p>
+
+<p><strong>Nom de la règle :</strong> <code class="language-plaintext highlighter-rouge">JMMIMebAnalysisCheck</code></p>
+
+<p><strong>Contrôle 1 (C001)</strong></p>
+
+<p>Vérifie qu’il y a au moins deux colonnes se terminant par <code class="language-plaintext highlighter-rouge">"_local_currency"</code> et au moins deux colonnes se terminant par <code class="language-plaintext highlighter-rouge">"usd_xrate_official"</code>.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si le nombre de colonnes est insuffisant.</p>
+
+<p><strong>Contrôle 2 (C005)</strong></p>
+
+<p>Vérifie que les variables numériques ne se terminent que par l’un des suffixes <code class="language-plaintext highlighter-rouge">"_currency"</code>, <code class="language-plaintext highlighter-rouge">"official"</code>, <code class="language-plaintext highlighter-rouge">"parallel"</code>, <code class="language-plaintext highlighter-rouge">"year"</code>.
+Vérifie également s’il existe des variables non numériques portant ces suffixes.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des colonnes non conformes sont trouvées.</p>
+</main>
+</body>
+
+</html>

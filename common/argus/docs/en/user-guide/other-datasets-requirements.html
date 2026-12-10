@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>other-datasets-requirements.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h1 id="requirements-for-other-datasets">Requirements for “Other” Datasets</h1>
+<p>When <code class="language-plaintext highlighter-rouge">Argus</code> does not have a schema for a particular programme, it attempts to build one dynamically. For this to work the dataset must stil follow a set of requirements around sheet and column names and what sheets and columns are required.</p>
+
+<p>This is an extension of the minimum standards checklist. It lists additional requirements for datasets to help ensure that they can properly undergo all required validation steps in <code class="language-plaintext highlighter-rouge">Argus</code>.</p>
+
+<p><strong>NOTE</strong>:</p>
+<ul>
+  <li>Check the <a href="../../../../../argus_schemas/other/">schema files</a> to get the exact current requirements for the base sheets.</li>
+  <li>The code that implements this is <a href="../../../argus/models/dynamic_schema.py">available here</a> with an explanation of the process <a href="dynamic-schema-generation.md">available here</a>.</li>
+</ul>
+
+<h2 id="quant-data-cleaning">Quant Data Cleaning</h2>
+
+<p>Other datasets will require a base list of sheets to be present. The dataset is analysed to classify the other sheets. This includes checking if loops are present.</p>
+
+<h3 id="regarding-loops">Regarding Loops</h3>
+
+<h4 id="parent-sheets">Parent Sheets</h4>
+
+<p>If there are loops it is expected that there will be both a parent ‘raw’ data sheet and a parent ‘clean’ data sheet. Child sheets are expected to have a column that links to the parent sheet.</p>
+
+<h4 id="cleaning-logs">Cleaning Logs</h4>
+
+<p>The number of cleaning logs is flexible.</p>
+
+<p><strong>One cleaning log:</strong> If there is one cleaning log for the entire dataset it should contain ID columns for the parent clean data sheet and each of the child sheets (if present). This allows the validation process to determine which sheet the cleaning log record relates to. The ID column names should match the ID column names in the parent and child sheets.</p>
+
+<p><strong>Multiple cleaning logs:</strong> If there are individual cleaning logs for parents and children then only one ID column which links to the relevant clean data sheet is required.</p>
+
+<h4 id="deletion-logs">Deletion Logs</h4>
+
+<p>Same as for cleaning logs.</p>
+
+<h3 id="base-sheets">Base Sheets</h3>
+
+<p>Sheet and column names listed below should be exact matches.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th><strong>Sheet Name</strong></th>
+      <th><strong>Expected Columns</strong></th>
+      <th><strong>Notes</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>survey</td>
+      <td>All survey columns exported from Kobo should be included</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>choices</td>
+      <td>All survey columns exported from Kobo should be included</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>read_me</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>checklist_data_cleaning</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>variable_tracker</td>
+      <td>Columns in minimum standards checklist</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>sampling_info</td>
+      <td>Columns in minimum standards checklist</td>
+      <td>Mandatory when weights are added, otherwise optional</td>
+    </tr>
+    <tr>
+      <td>enumerator_performance_log</td>
+      <td> </td>
+      <td>Optional</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="other-sheets">Other Sheets</h3>
+
+<p>For other sheets, there is some flexibility in their naming but each name must contain certain identifying information. The requirements differ slightly if there are parent-child relationships from loops.</p>
+
+<h4 id="parent-sheets-or-no-loops">Parent Sheets or No Loops</h4>
+
+<p>When there are parent sheets due to loops or if there are no loops the following sheets and naming conventions are required.</p>
+
+<p>The specific names for the sheets is flexible as long as the specified naming requirements are met.</p>
+
+<p>| <strong>Sheet Type</strong> | <strong>Naming Requirements</strong> | <strong>Expected Columns</strong> | <strong>Notes</strong> |
+| — | — | — | — |
+| raw_data | Name must include ‘raw_data’ |   • A unique ID column. Eg: uuid<br />• consent<br />• _id | _id is a kobo generated column |
+| clean_data | Name must include ‘clean_data’ |   • A unique ID column. Eg: uuid<br />• _id | Stratum only required for weighted analysis though this is not currently being checked.<br /><br />_id is a kobo generated column |
+| cleaning_log<br />(if one sheet per dataset) | Name must include ‘cleaning_log’ |   • ID column/s for the Parent sheet and each of the child sheets (if there are loops).<br />• old_value<br />• new_value<br />• change_type<br />• variable | ID column names should match those of the parent and child sheets. |
+| deletion_log<br />(if one sheet per dataset) | Name must include ‘deletion_log’ |   •  A unique ID column. Eg: uuid |  |</p>
+<h4 id="child-sheets-from-loops">Child Sheets From Loops</h4>
+
+<p>The specific names for the sheets is flexible as long as the specified naming requirements are met.</p>
+
+<p>ID column names for child sheets is flexible but the name should be consistent between linked sheets.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th><strong>Sheet Type</strong></th>
+      <th><strong>Naming Requirements</strong></th>
+      <th><strong>Expected Columns</strong></th>
+      <th><strong>Notes</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>raw_data</td>
+      <td>Name must include ‘raw_data’</td>
+      <td>• ID column of the parent sheet<br />• A unique id column</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>clean_data</td>
+      <td>Name must include ‘clean_data’</td>
+      <td>• ID column of the parent sheet<br />  • A unique id column</td>
+      <td>_id is a kobo generated column</td>
+    </tr>
+    <tr>
+      <td>cleaning_log <br />(if one sheet for each parent and child sheet)</td>
+      <td>Name must include ‘cleaning_log’</td>
+      <td>• ID Column of the linked sheet<br />  • old_value <br />  • new_value <br />  • change_type <br />  • variable</td>
+      <td>ID column name should match that of the linked parent or child sheets.</td>
+    </tr>
+    <tr>
+      <td>deletion_log <br />(if one sheet for each parent and child sheet)</td>
+      <td>Name must include ‘deletion_log’</td>
+      <td>- ID Column of the linked sheet <br />  • reason_deletion</td>
+      <td>ID column name should match that of the linked parent or child sheets.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="quant-data-analysis">Quant Data Analysis</h2>
+
+<h3 id="base-sheets-1">Base Sheets</h3>
+
+<p>Sheet and column names listed below should be exact matches.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th><strong>Sheet Name</strong></th>
+      <th><strong>Expected Columns</strong></th>
+      <th><strong>Notes</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>survey</td>
+      <td>All survey columns exported from Kobo should be included</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>choices</td>
+      <td>All survey columns exported from Kobo should be included</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>read_me</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>checklist_data_analysis</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>composite_indicators</td>
+      <td>Columns in minimum standards checklist</td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="other-sheets-1">Other Sheets</h3>
+<p>| <strong>Sheet Type</strong> | <strong>Naming Requirements</strong> | <strong>Expected Columns</strong> | <strong>Notes</strong> |
+| — | — | — | — |
+| analysis_table | Name must include ‘analysis’ |    |  |</p>
+
+</main>
+</body>
+
+</html>

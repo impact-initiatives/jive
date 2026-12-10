@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>orchestrator.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h1 id="orchestrator">Orchestrator</h1>
+<p>This provides an overview of how the Orchestrator processes an excel file and performs the required validation rules as part of a validation pipeline.</p>
+
+<h2 id="what-is-the-orchestrator">What is the Orchestrator</h2>
+
+<p>The orchestrator is the entry point for processing an excel file. It is responsible for overseeing  loading the correct dataset schema, loading the excel file, performing all the validation rules and returning the results as <code class="language-plaintext highlighter-rouge">ValidatorResponse</code>. It is included in <code class="language-plaintext highlighter-rouge">ValidationPipeline</code> and should be executed through the <code class="language-plaintext highlighter-rouge">run_all</code> method.</p>
+
+<h2 id="running-the-pipeline">Running the pipeline</h2>
+
+<p>Running the pipeline is fairly straightforward. It could look something like this:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">orchestrator.validation_pipeline</span> <span class="kn">import</span> <span class="n">ValidationPipeline</span>
+
+<span class="n">pipeline</span> <span class="o">=</span> <span class="nc">ValidationPipeline</span><span class="p">()</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">.</span><span class="nf">run_all</span><span class="p">(</span>
+    <span class="n">filepath</span><span class="o">=</span><span class="sh">"</span><span class="s">path/to/excel/file.xlsx</span><span class="sh">"</span><span class="p">,</span>  <span class="c1"># or bytes stream
+</span>    <span class="n">programme_type</span><span class="o">=</span><span class="sh">"</span><span class="s">whatever_programme_type</span><span class="sh">"</span><span class="p">,</span>  <span class="c1"># jmmi etc
+</span>    <span class="n">output_type</span><span class="o">=</span><span class="sh">"</span><span class="s">whatever_output_type</span><span class="sh">"</span><span class="p">,</span>  <span class="c1"># dataset, analysis
+</span>    <span class="n">locale</span><span class="o">=</span><span class="sh">"</span><span class="s">en</span><span class="sh">"</span><span class="p">,</span>  <span class="c1"># language for the validation messages, if supported
+</span><span class="p">)</span>
+<span class="c1"># do something with results
+</span></code></pre></div></div>
+
+<p>The pipeline <code class="language-plaintext highlighter-rouge">run_all</code> method has the following parameters</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Description</th>
+      <th> </th>
+      <th> </th>
+      <th> </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">filepath</code></td>
+      <td>The Excel file. Can be one of the following: <code class="language-plaintext highlighter-rouge">Path</code></td>
+      <td><code class="language-plaintext highlighter-rouge">str</code></td>
+      <td><code class="language-plaintext highlighter-rouge">BinaryIO</code></td>
+      <td><code class="language-plaintext highlighter-rouge">bytes</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">programme_type</code></td>
+      <td>The type of programme for the excel file. Eg: jmmi, other</td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">output_type</code></td>
+      <td>The type of output for the excel file. E.g: dataset, analysis</td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">locale</code></td>
+      <td>The language requested for the validation messages. This only supports messages related to the specific validation rules. Admin related messages are currently not affected. If no message for the requested language is available it falls back to English.</td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The method returns <code class="language-plaintext highlighter-rouge">PipelineResponse</code> and includes:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="err">bool,</span><span class="w">
+   </span><span class="nl">"summary"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+         </span><span class="err">//</span><span class="w"> </span><span class="err">counts</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">severities</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">validation</span><span class="w"> </span><span class="err">results</span><span class="w">
+      </span><span class="nl">"error"</span><span class="p">:</span><span class="w"> </span><span class="err">int</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"warning"</span><span class="p">:</span><span class="w"> </span><span class="err">int</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"info"</span><span class="p">:</span><span class="w"> </span><span class="err">int</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"passed"</span><span class="p">:</span><span class="w"> </span><span class="err">int</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"admin_error"</span><span class="p">:</span><span class="w"> </span><span class="err">int</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"admin_info"</span><span class="p">:</span><span class="w"> </span><span class="err">int</span><span class="p">,</span><span class="w">
+   </span><span class="p">}</span><span class="err">,</span><span class="w">
+   </span><span class="err">//</span><span class="w"> </span><span class="err">details</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">all</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">validator</span><span class="w"> </span><span class="err">responses</span><span class="w"> </span><span class="err">(ValidatorResponse)</span><span class="w">
+   </span><span class="nl">"error"</span><span class="p">:</span><span class="w">       </span><span class="p">[</span><span class="err">...</span><span class="p">]</span><span class="err">,</span><span class="w">  
+   </span><span class="nl">"warning"</span><span class="p">:</span><span class="w">     </span><span class="p">[</span><span class="err">...</span><span class="p">]</span><span class="err">,</span><span class="w">  
+   </span><span class="nl">"info"</span><span class="p">:</span><span class="w">        </span><span class="p">[</span><span class="err">...</span><span class="p">]</span><span class="err">,</span><span class="w">
+   </span><span class="nl">"passed"</span><span class="p">:</span><span class="w">      </span><span class="p">[</span><span class="err">...</span><span class="p">]</span><span class="err">,</span><span class="w">  
+   </span><span class="nl">"admin_error"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">]</span><span class="err">,</span><span class="w">  
+   </span><span class="nl">"admin_info"</span><span class="p">:</span><span class="w">  </span><span class="p">[</span><span class="err">...</span><span class="p">]</span><span class="err">,</span><span class="w">  
+   </span><span class="nl">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"programme_type"</span><span class="p">:</span><span class="w"> </span><span class="err">str</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"output_type"</span><span class="p">:</span><span class="w"> </span><span class="err">str</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"validation_date"</span><span class="p">:</span><span class="w"> </span><span class="err">datetime</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"file_name"</span><span class="p">:</span><span class="w"> </span><span class="err">str</span><span class="w">
+   </span><span class="p">}</span><span class="err">,</span><span class="w">
+</span></code></pre></div></div>
+
+<p>See <a href="building-validation-rules.md">validators</a> for details on <code class="language-plaintext highlighter-rouge">ValidatorResponse</code></p>
+
+<h2 id="what-the-pipeline-actually-does">What the pipeline actually does</h2>
+
+<p>The pipeline follows a series of steps.</p>
+
+<ol>
+  <li>The dataset schema is loaded based on the <code class="language-plaintext highlighter-rouge">programme_type</code> and <code class="language-plaintext highlighter-rouge">output_type</code>. If a provided <code class="language-plaintext highlighter-rouge">programme_type</code> and <code class="language-plaintext highlighter-rouge">output_type</code> is not supported it falls back to the dynamic schema.</li>
+  <li>The schema is validated. This checks that the schema does not contain duplicate sheets or columns. If there are any errors the process ends and returns the errors. See <a href="loading-and-matching-excel-files.md">loading Excel files</a> for details on how dataset schemas are created.</li>
+  <li>The excel file is loaded. See this for more details on this process. If there are any errors the process ends and returns the errors.</li>
+  <li>If using a dynamically created schema, the process to create this is run.</li>
+  <li>Each of the validation rules for the dataset is run. All validation responses are accumulated.</li>
+  <li>The validation messages and some summary statistics are converted to <code class="language-plaintext highlighter-rouge">json</code> in <code class="language-plaintext highlighter-rouge">_compile_results</code> and returned.</li>
+</ol>
+
+<pre><code class="language-mermaid">%% Flowchart
+graph TD
+
+A[run_all] 
+--&gt; B[Load Dataset Schema] 
+--&gt; C[Validate Dataset Schema]
+--&gt; D[Load Excel File]
+--&gt; E{Supported Dataset?} 
+E --&gt; |Yes| F[Run Validators]
+E --&gt; |No| G[Dynamically Build Schema] 
+G --&gt; F
+F --&gt; H[Return Results]
+B --&gt; |Errors| H
+C --&gt; |Errors| H
+D --&gt; |Errors| H
+
+</code></pre>
+
+<h2 id="making-changes">Making changes</h2>
+
+<p>If the parameters of <code class="language-plaintext highlighter-rouge">ValidationResult</code> or <code class="language-plaintext highlighter-rouge">ValidatorResponse</code>change then any applications that use the <code class="language-plaintext highlighter-rouge">Argus</code> validation process will also need to be updated.</p>
+</main>
+</body>
+
+</html>

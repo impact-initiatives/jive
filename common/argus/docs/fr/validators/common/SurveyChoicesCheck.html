@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>SurveyChoicesCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h2 id="contrôle-des-options-denquête">Contrôle des options d’enquête</h2>
+
+<p>De nombreuses valeurs des jeux de données proviennent de listes de l’enquête Kobo. Elles sont reflétées dans la feuille <code class="language-plaintext highlighter-rouge">survey</code> par des questions <code class="language-plaintext highlighter-rouge">select_one</code> ou <code class="language-plaintext highlighter-rouge">select_multiple</code> et disposent d’options correspondantes dans la feuille <code class="language-plaintext highlighter-rouge">choices</code>.</p>
+
+<p>Les réponses aux questions <code class="language-plaintext highlighter-rouge">select_multiple</code> sont également exportées sous forme de colonnes binaires reflétant les différentes options. Par exemple, si la colonne <code class="language-plaintext highlighter-rouge">fruit</code> a les options <code class="language-plaintext highlighter-rouge">apple, mango</code> dans la feuille <code class="language-plaintext highlighter-rouge">choices</code>, l’export de données comportera les colonnes <code class="language-plaintext highlighter-rouge">fruit, fruit.apple, fruit.mango</code>, avec <code class="language-plaintext highlighter-rouge">fruit.apple</code> et <code class="language-plaintext highlighter-rouge">fruit.mango</code> contenant des valeurs de <code class="language-plaintext highlighter-rouge">0</code>, <code class="language-plaintext highlighter-rouge">1</code>, ou rien, selon la réponse à l’enquête.</p>
+
+<p><strong>Implémentation</strong> : <code class="language-plaintext highlighter-rouge">common_validators/survey_choices_validator.py</code></p>
+
+<p><strong>Nom de la règle :</strong> <code class="language-plaintext highlighter-rouge">SurveyChoicesCheck</code></p>
+
+<p><strong>Contrôle 1</strong></p>
+
+<p>Vérifie que les valeurs de <code class="language-plaintext highlighter-rouge">clean_data</code> disposent d’une valeur correspondante dans la feuille <code class="language-plaintext highlighter-rouge">choices</code> lorsqu’elles proviennent de questions Kobo <code class="language-plaintext highlighter-rouge">select_one</code> ou <code class="language-plaintext highlighter-rouge">select_multiple</code>.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des valeurs sont introuvables dans la feuille <code class="language-plaintext highlighter-rouge">choices</code>.</p>
+
+<p><strong>Contrôle 2</strong></p>
+
+<p>Vérifie que toute question listée dans la feuille <code class="language-plaintext highlighter-rouge">survey</code> comme <code class="language-plaintext highlighter-rouge">select_one</code> ou <code class="language-plaintext highlighter-rouge">select_multiple</code> dispose d’options listées dans la feuille <code class="language-plaintext highlighter-rouge">choices</code>.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si une question n’a aucune option dans la feuille <code class="language-plaintext highlighter-rouge">choices</code>.</p>
+
+<p><strong>Contrôle 3</strong></p>
+
+<p>Vérifie que les colonnes binaires d’une question <code class="language-plaintext highlighter-rouge">select_multiple</code> contiennent des valeurs valides : <code class="language-plaintext highlighter-rouge">0</code>, <code class="language-plaintext highlighter-rouge">1</code>, ou vide (s’il n’y a pas de réponse dans la colonne parente).</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si une colonne binaire contient une valeur invalide.</p>
+
+<p><strong>Contrôle 4</strong></p>
+
+<p>Vérifie que les valeurs des colonnes binaires d’une question <code class="language-plaintext highlighter-rouge">select_multiple</code> reflètent la valeur de la colonne parente. Par exemple, si la colonne <code class="language-plaintext highlighter-rouge">fruit</code> contient <code class="language-plaintext highlighter-rouge">apple</code>, alors la valeur de la colonne <code class="language-plaintext highlighter-rouge">fruit.apple</code> doit être <code class="language-plaintext highlighter-rouge">1</code>. Ce contrôle fonctionne dans les deux sens.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> en cas d’incohérence entre une colonne binaire et une colonne parente.</p>
+</main>
+</body>
+
+</html>

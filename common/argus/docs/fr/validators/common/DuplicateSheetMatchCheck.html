@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>DuplicateSheetMatchCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h2 id="contrôle-des-feuilles-en-double">Contrôle des feuilles en double</h2>
+
+<p>Chaque feuille de schéma du jeu de données ne doit correspondre qu’à une seule feuille Excel. Des correspondances multiples peuvent survenir si la correspondance approximative (fuzzy matching) est utilisée.</p>
+
+<p>Si une feuille de schéma inclut un <code class="language-plaintext highlighter-rouge">matching_term</code>, il est possible qu’elle soit associée à plusieurs fichiers Excel. Il s’agit d’un comportement attendu, ces correspondances ne sont donc pas incluses dans cette règle. Par exemple, les soumissions <code class="language-plaintext highlighter-rouge">analysis</code> s’attendent à une feuille <code class="language-plaintext highlighter-rouge">analysis_table</code>, mais il peut y avoir plusieurs feuilles d’analyse ; ces correspondances sont donc effectuées sur la base de la présence du terme <code class="language-plaintext highlighter-rouge">analysis</code> dans le nom de la feuille. Toutes les feuilles Excel correspondantes sont associées à cette unique feuille de schéma.</p>
+
+<p><strong>Implémentation</strong> : <code class="language-plaintext highlighter-rouge">common_validators/duplicate_sheet_match_validator.py</code></p>
+
+<p><strong>Nom de la règle :</strong> <code class="language-plaintext highlighter-rouge">DuplicateSheetMatchCheck</code></p>
+
+<p><strong>Contrôle 1</strong></p>
+
+<p>Vérifie si une feuille de schéma du jeu de données a été associée à plusieurs feuilles Excel.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si une feuille a été associée plusieurs fois.</p>
+</main>
+</body>
+
+</html>

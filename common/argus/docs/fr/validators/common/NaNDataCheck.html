@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>NaNDataCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h2 id="contrôle-des-valeurs-nan">Contrôle des valeurs NaN</h2>
+
+<p>Des valeurs numériques invalides comme -999 sont parfois saisies dans les enquêtes à la place d’une valeur légitime.</p>
+
+<p>Remarque : ce contrôle peut produire de faux positifs, car certaines valeurs incluses dans ce contrôle peuvent être des valeurs légitimes pour certaines questions. Vérifiez tout enregistrement signalé dans le cadre de ce contrôle.</p>
+
+<p><strong>Implémentation</strong> : <code class="language-plaintext highlighter-rouge">common_validators/nan_check_validator.py</code></p>
+
+<p><strong>Nom de la règle :</strong> <code class="language-plaintext highlighter-rouge">NaNDataCheck</code></p>
+
+<p><strong>Contrôle 1</strong></p>
+
+<p>Vérifie les données de toutes les feuilles chargées à la recherche de valeurs NaN. Les valeurs recherchées sont stockées dans <code class="language-plaintext highlighter-rouge">config.py</code>.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des valeurs sont trouvées.</p>
+</main>
+</body>
+
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>DataTypeCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h2 id="datatype-check">Datatype Check</h2>
+
+<p>Kobo surveys can specify a data type for responses (numeric, date etc). The data in the dataset should be the same type.</p>
+
+<p>Note: this check currently treats excel numeric dates (eg: 46187.0) as invalid.</p>
+
+<p><strong>Implementation</strong>: <code class="language-plaintext highlighter-rouge">common_validators/column_data_type_validator.py</code></p>
+
+<p><strong>Rule name:</strong> <code class="language-plaintext highlighter-rouge">DataTypeCheck</code></p>
+
+<p><strong>Check 1</strong></p>
+
+<p>Checks if values for questions listed as numeric (int, decimal) are all numeric</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if any non-numeric values are found</p>
+
+<p><strong>Check 2</strong></p>
+
+<p>Checks if values for questions listed as temporal (date) are all temporal.</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if any non-temporal values are found</p>
+</main>
+</body>
+
+</html>

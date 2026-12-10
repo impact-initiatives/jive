@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>EmptyColumnCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h2 id="empty-column-value-check">Empty Column Value Check</h2>
+
+<p>Dataset schema columns have a property <code class="language-plaintext highlighter-rouge">allow_empty_values</code> which determines if a column is allowed to contain empty values.</p>
+
+<p>Note: sheets classified as <code class="language-plaintext highlighter-rouge">raw_data_sheets</code> are exempt from this rule.</p>
+
+<p><strong>Implementation</strong>: <code class="language-plaintext highlighter-rouge">common_validators/empty_column_validator.py</code></p>
+
+<p><strong>Rule name:</strong> <code class="language-plaintext highlighter-rouge">EmptyColumnCheck</code></p>
+
+<p><strong>Check 1</strong></p>
+
+<p>Checks if there are any empty values in a column that has the <code class="language-plaintext highlighter-rouge">allow_empty_values</code> property set to False</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if any empty values are found.</p>
+</main>
+</body>
+
+</html>

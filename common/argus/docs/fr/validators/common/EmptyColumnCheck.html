@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>EmptyColumnCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h2 id="contrôle-des-valeurs-vides-dans-les-colonnes">Contrôle des valeurs vides dans les colonnes</h2>
+
+<p>Les colonnes du schéma du jeu de données possèdent une propriété <code class="language-plaintext highlighter-rouge">allow_empty_values</code> qui détermine si une colonne peut contenir des valeurs vides.</p>
+
+<p>Remarque : les feuilles classées comme <code class="language-plaintext highlighter-rouge">raw_data_sheets</code> sont exemptées de cette règle.</p>
+
+<p><strong>Implémentation</strong> : <code class="language-plaintext highlighter-rouge">common_validators/empty_column_validator.py</code></p>
+
+<p><strong>Nom de la règle :</strong> <code class="language-plaintext highlighter-rouge">EmptyColumnCheck</code></p>
+
+<p><strong>Contrôle 1</strong></p>
+
+<p>Vérifie s’il y a des valeurs vides dans une colonne dont la propriété <code class="language-plaintext highlighter-rouge">allow_empty_values</code> est définie à False.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des valeurs vides sont trouvées.</p>
+</main>
+</body>
+
+</html>

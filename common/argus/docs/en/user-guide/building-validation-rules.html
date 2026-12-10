@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>building-validation-rules.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h1 id="building-validation-rules">Building Validation Rules</h1>
+
+<p>This provides an overview on how individual validation rules are built, structured and integrate with the <code class="language-plaintext highlighter-rouge">Argus</code> framework.</p>
+
+<h2 id="base-structure">Base Structure</h2>
+
+<h3 id="base-validator-class">Base validator class</h3>
+
+<p>All validators follow a similar structure and logical workflow. To begin with, each validator inherits from the <code class="language-plaintext highlighter-rouge">BaseValidator</code> class to ensure that the required methods are implemented and that they can be integrated into the wider <code class="language-plaintext highlighter-rouge">Argus</code> framework. This base class has the following methods.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">name</code></td>
+      <td>Name of the validator. Used as part of validation messages.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">validate</code></td>
+      <td>Used to run the validation process. Returns a list of validation results</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">_</code></td>
+      <td>Method to link the language service. Used to build a message in the required language, if available.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">_validation</code></td>
+      <td>A context manager used for controlling the response of the validator</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="validator-response">Validator Response</h3>
+
+<p>Each validator returns a response with a set structure. This is managed in the <code class="language-plaintext highlighter-rouge">ValidatorResponse</code> class. This ensures that any tools that integrate with <code class="language-plaintext highlighter-rouge">Argus</code>get results in a consistent way. This class includes the following:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">name</code></td>
+      <td>Name of the validator.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">details</code></td>
+      <td>A list of validation rule results (<code class="language-plaintext highlighter-rouge">ValidationResult</code>)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">result</code></td>
+      <td>The overall result of the validator.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The <code class="language-plaintext highlighter-rouge">result</code> will be one of the options stored in <code class="language-plaintext highlighter-rouge">ValidatorResult</code>. This includes the following options:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">MISSING_COMPONENTS</code></td>
+      <td>The validator can not find components required to run the validation process. I.e, missing a sheet or column</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">RUN_SUCCESSFULLY</code></td>
+      <td>The validator completed successfully but contains <code class="language-plaintext highlighter-rouge">warnings</code> or <code class="language-plaintext highlighter-rouge">errors</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">PASSED</code></td>
+      <td>The validator completed successfully without and <code class="language-plaintext highlighter-rouge">warnings</code> or <code class="language-plaintext highlighter-rouge">errors</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">PENDING</code></td>
+      <td>Default value. This should not actually be returned.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ORCHESTRATOR_ERROR</code></td>
+      <td>There was an application specific error. I.e, a python error</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="validation-rules">Validation Rules</h3>
+
+<p>All validators can return validation details. Details are all based on the class <code class="language-plaintext highlighter-rouge">ValidationResult</code>. This class includes the following:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">message</code></td>
+      <td>Validation message. If this is a user specific message then this should utilise the _ method above</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">severity</code></td>
+      <td>The severity of the result. This is based on the <code class="language-plaintext highlighter-rouge">SeverityLevel</code> class to ensure all messages use the same severity.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sheet_name</code></td>
+      <td>The excel or schema sheet related to the validation result, if relevant</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">column_name</code></td>
+      <td>The excel or schema sheet column related to the validation result, if relevant</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">details</code></td>
+      <td>Additional details in a structured format. This could include records that failed a validation result, for example.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The severity of messages can be defined as one of the options in <code class="language-plaintext highlighter-rouge">SeverityLevel</code>. This currently has the following options:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Severity</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">INFO</code></td>
+      <td>Information related to a process. For example, if a column was fuzzy matched</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">WARNING</code></td>
+      <td>A non critical warning that users should check. For example, possible PII data or multiple cleaning log records for the same uuid and question</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ERROR</code></td>
+      <td>A critical error that users should address. For example, differences between clean and raw data not found in the cleaning log.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ADMIN_INFO</code></td>
+      <td>Info intended for GDT that could be useful for monitoring or debugging a process</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ADMIN_ERROR</code></td>
+      <td>Errors related to the validation framework. Eg, python related errors.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="validation-messages">Validation Messages</h3>
+
+<p>Validation messages should be specified in the translation files. For details on creating and managing these check the <a href="../../../../../jive_i18n/README.md">i18n documentation</a>.</p>
+
+<h2 id="building-a-new-validator">Building a New Validator</h2>
+
+<p>New validators should be stored in <code class="language-plaintext highlighter-rouge">validators</code> under either <code class="language-plaintext highlighter-rouge">common_validators</code>  for non-programme specific validators or <code class="language-plaintext highlighter-rouge">data_validators</code> or <code class="language-plaintext highlighter-rouge">"programme_type"</code> for programme specific validators like <code class="language-plaintext highlighter-rouge">jmmi</code>.</p>
+
+<p>A new validator will have a structure similar to this:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">...validators.base</span> <span class="kn">import</span> <span class="n">BaseValidator</span><span class="p">,</span> <span class="n">SeverityLevel</span><span class="p">,</span> <span class="n">ValidationResult</span>
+<span class="kn">from</span> <span class="n">...models.base_dataset</span> <span class="kn">import</span> <span class="n">BaseDatasetSchema</span>
+<span class="c1"># other relevant imports
+</span><span class="k">class</span> <span class="nc">NewValidator</span><span class="p">(</span><span class="n">BaseValidator</span><span class="p">):</span>
+
+    <span class="nd">@property</span>
+    <span class="nd">@override</span>
+    <span class="k">def</span> <span class="nf">name</span><span class="p">(</span><span class="n">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sh">"</span><span class="s">NewValidator</span><span class="sh">"</span>
+
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">schema</span><span class="p">:</span> <span class="n">BaseDatasetSchema</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">schema</span><span class="p">:</span> <span class="n">BaseDatasetSchema</span> <span class="o">=</span> <span class="n">schema</span>
+        <span class="c1"># other paramaters
+</span>
+		<span class="nd">@override</span>
+    <span class="k">def</span> <span class="nf">validate</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">ExcelLoaderData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ValidatorResponse</span><span class="p">:</span>
+		    <span class="k">with</span> <span class="n">self</span><span class="p">.</span><span class="nf">_validation</span><span class="p">()</span> <span class="k">as</span> <span class="n">response</span><span class="p">:</span>
+			    <span class="n">results</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ValidationResult</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+			    <span class="c1"># check required sheets/columns etc exists
+</span>				    <span class="c1"># return validation errors if required items are not found
+</span>			    <span class="c1"># perform actual validation logic
+</span>				    <span class="c1"># return validation errors as appropriate
+</span>				    
+				   <span class="n">response</span><span class="p">.</span><span class="n">details</span><span class="p">.</span><span class="nf">extend</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">response</span>
+</code></pre></div></div>
+
+<h3 id="init-parameters">init Parameters</h3>
+
+<p>To allow rules to be run by different datasets it may be useful to specify parameters in the <code class="language-plaintext highlighter-rouge">init</code> function. This could include, sheet names, column names or other required parameters. For example, the <code class="language-plaintext highlighter-rouge">RawToCleanToLog</code> validator, which checks that all the required values are in a cleaning log and that all cleaning log values are reflected in the clean data sheet, has the following parameters:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">schema</span><span class="p">:</span> <span class="n">BaseDatasetSchema</span><span class="p">,</span>
+<span class="n">clean_data_sheet</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sh">"</span><span class="s">clean_data</span><span class="sh">"</span><span class="p">,</span>
+<span class="n">raw_data_sheet</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sh">"</span><span class="s">raw_data</span><span class="sh">"</span><span class="p">,</span>
+<span class="n">cleaning_log_sheet</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="bp">None</span> <span class="o">=</span> <span class="sh">"</span><span class="s">cleaning_log</span><span class="sh">"</span><span class="p">,</span>
+<span class="n">cleaning_log_new_value_column</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sh">"</span><span class="s">new_value</span><span class="sh">"</span><span class="p">,</span>
+<span class="n">cleaning_log_old_value_column</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sh">"</span><span class="s">old_value</span><span class="sh">"</span><span class="p">,</span>
+<span class="n">cleaning_log_question_column</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sh">"</span><span class="s">question</span><span class="sh">"</span><span class="p">,</span>
+<span class="n">cleaning_log_change_type_column</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sh">"</span><span class="s">change_type</span><span class="sh">"</span>
+</code></pre></div></div>
+
+<p>This allows the same validator to be used when items are named differently between datasets or sheets. For example, when there are loops with multiple cleaning logs, clean data sheets and raw data sheets.</p>
+
+<h3 id="validate-method">Validate Method</h3>
+
+<p>The validate method will generally follow a similar workflow. Initially, the process will check if the required sheets and columns can be found. This could include checking for linkable Id columns. If any of the required items are not found a validation error is generated and the process will end.</p>
+
+<p>To help with this step a number of helper functions exist in <code class="language-plaintext highlighter-rouge">validators/data_helpers.py</code> and <code class="language-plaintext highlighter-rouge">validators/schema_helpers.py</code>. These include functions for loading required schema or data sheets and columns, finding linkable id columns, getting process value maps etc. These functions also return validation errors when something is not found which helps to standardise some of the error messages. This also simplifies the creation of new validation rules and reduces the code in each validator making it more readable.</p>
+
+<p>Once all the required sheets, columns etc have been checked/loaded then the actual validation process logic can begin. Generally, if there are any validation errors in this process a validation result will be created. This could include row level specific details. Depending on the validator, multiple validation results with different severities could be returned.</p>
+
+<p>At the end of the process, or whenever the process returns, a list of <code class="language-plaintext highlighter-rouge">ValidationResult</code> will be returned containing all the results generated by the process.</p>
+
+<h2 id="using-the-new-validator">Using the New Validator</h2>
+
+<p>To make the validator available to datasets, some reference files need to be updated.</p>
+
+<p>First, update the relevant <code class="language-plaintext highlighter-rouge">__init__.py</code> file to import the validator.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># src/argus/validators/common_validators/__init__.py
+</span><span class="kn">from</span> <span class="n">.new_validator</span> <span class="kn">import</span> <span class="p">(</span>
+    <span class="n">NewValidator</span><span class="p">,</span>  <span class="c1"># noqa: F401  # pyright: ignore[reportUnusedImport]
+</span><span class="p">)</span>
+
+<span class="bp">...</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="sh">"</span><span class="s">NewValidator</span><span class="sh">"</span><span class="p">,</span> <span class="p">...]</span>
+</code></pre></div></div>
+
+<p>This first step isn’t mandatory but it helps to keep other files cleaner by reducing the length of the imports.</p>
+
+<p>Then, the registry needs to be updated. A list of accepted validators is maintained in <code class="language-plaintext highlighter-rouge">models/resolver.py</code> in <code class="language-plaintext highlighter-rouge">VALIDATOR_REGISTRY</code>. Any new validation rules need to be imported and then added to this list.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">VALIDATOR_REGISTRY</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="sh">"</span><span class="s">CleaningLogToCleanCheck</span><span class="sh">"</span><span class="p">:</span> <span class="n">CleaningLogToCleanCheck</span><span class="p">,</span>
+    <span class="sh">"</span><span class="s">ConsentCheck</span><span class="sh">"</span><span class="p">:</span> <span class="n">ConsentCheck</span><span class="p">,</span>
+    <span class="sh">"</span><span class="s">NewValidator</span><span class="sh">"</span><span class="p">:</span> <span class="n">NewValidator</span>
+    <span class="p">...}</span>
+</code></pre></div></div>
+
+<p>Where <code class="language-plaintext highlighter-rouge">"NewValidator"</code> is the name that will be referenced in the <code class="language-plaintext highlighter-rouge">yaml</code> file.</p>
+
+<p>Validators can then be linked to any relevant dataset. This is covered in Argus: Datasets and Schemas in <code class="language-plaintext highlighter-rouge">Specfying Validation Rules.</code></p>
+</main>
+</body>
+
+</html>

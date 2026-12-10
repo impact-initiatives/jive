@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>CleaningLogToCleanCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h2 id="cleaning-log-vs-clean-data-check">Cleaning Log vs Clean Data Check</h2>
+
+<p>All changes listed in a <code class="language-plaintext highlighter-rouge">cleaning_log</code> should be reflected in the <code class="language-plaintext highlighter-rouge">clean_data</code> sheet.</p>
+
+<p>Note:</p>
+
+<ul>
+  <li>The precision of <code class="language-plaintext highlighter-rouge">decimal</code> and <code class="language-plaintext highlighter-rouge">datetime</code> value checks is reduced to allow more flexible comparisons.</li>
+  <li>Any records in the <code class="language-plaintext highlighter-rouge">cleaning_log</code> with a <code class="language-plaintext highlighter-rouge">uuid</code> value of <code class="language-plaintext highlighter-rouge">'all'</code> are removed from this check.</li>
+</ul>
+
+<p><strong>Implementation</strong>: <code class="language-plaintext highlighter-rouge">common_validators/cleaning_log_to_clean_validator.py</code></p>
+
+<p><strong>Rule name:</strong> <code class="language-plaintext highlighter-rouge">CleaningLogToCleanCheck</code></p>
+
+<p><strong>Check 1</strong></p>
+
+<p>Checks if survey responses listed in <code class="language-plaintext highlighter-rouge">cleaning_log</code> have multiple updates for the same question.</p>
+
+<p>Returns a <code class="language-plaintext highlighter-rouge">warning</code> for records that have multiple updates. These records are removed from subsequent checks.</p>
+
+<p><strong>Check 2</strong></p>
+
+<p>Checks if changes listed in the <code class="language-plaintext highlighter-rouge">cleaning_log</code> have the same value listed under the <code class="language-plaintext highlighter-rouge">old_value</code> and <code class="language-plaintext highlighter-rouge">new_value</code> columns.</p>
+
+<p>Returns a <code class="language-plaintext highlighter-rouge">warning</code> for any records that have the same old and new value.</p>
+
+<p><strong>Check 3</strong></p>
+
+<p>Checks if questions listed in the <code class="language-plaintext highlighter-rouge">cleaning_log</code> are not present in the <code class="language-plaintext highlighter-rouge">clean_data</code> sheet.</p>
+
+<p>Returns a <code class="language-plaintext highlighter-rouge">warning</code> for any questions not in <code class="language-plaintext highlighter-rouge">clean_data</code> and removes these questions from subsequent checks.</p>
+
+<p><strong>Check 4</strong></p>
+
+<p>Checks if changes listed in the <code class="language-plaintext highlighter-rouge">cleaning_log</code> are not reflected in the <code class="language-plaintext highlighter-rouge">clean_data</code> sheet.</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> for any <code class="language-plaintext highlighter-rouge">cleaning_log</code> changes not reflected in <code class="language-plaintext highlighter-rouge">clean_data</code>.</p>
+
+<p><strong>Check 5</strong></p>
+
+<p>Checks if no values were recorded as a change in the <code class="language-plaintext highlighter-rouge">cleaning_log</code>. This is based on the values in the <code class="language-plaintext highlighter-rouge">change_type</code> column. If no changes are found it is likely that the incorrect values are being used in this column.</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if no changes are found in the <code class="language-plaintext highlighter-rouge">cleaning_log</code>.</p>
+</main>
+</body>
+
+</html>

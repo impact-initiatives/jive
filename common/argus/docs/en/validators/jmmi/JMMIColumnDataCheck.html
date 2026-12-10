@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>JMMIColumnDataCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h2 id="jmmi-column-data-checks">JMMI Column Data Checks</h2>
+
+<p>Certain columns are expected to have data structured in a certain way. Note: this rule does not check for empty values - this should be managed using the <code class="language-plaintext highlighter-rouge">EmptyColumnCheck</code>.</p>
+
+<p><strong>Implementation</strong>: <code class="language-plaintext highlighter-rouge">jmmi/column_data_validator.py</code></p>
+
+<p><strong>Rule name:</strong> <code class="language-plaintext highlighter-rouge">JMMIColumnDataCheck</code></p>
+
+<p><strong>Check 1 (D004)</strong></p>
+
+<p>The <code class="language-plaintext highlighter-rouge">country</code> column in the <code class="language-plaintext highlighter-rouge">clean_data</code>, <code class="language-plaintext highlighter-rouge">meb_analysis</code> and <code class="language-plaintext highlighter-rouge">mfs_analysis</code> sheets should only contain 3 uppercase letters</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if any infringing column values were found.</p>
+
+<p><strong>Check 2 (D005)</strong></p>
+
+<p>The <code class="language-plaintext highlighter-rouge">round</code> column in the <code class="language-plaintext highlighter-rouge">clean_data</code> sheet should start with <code class="language-plaintext highlighter-rouge">country</code>, contain
+<code class="language-plaintext highlighter-rouge">month</code> and end with <code class="language-plaintext highlighter-rouge">year</code>.</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if any infringing column values were found.</p>
+</main>
+</body>
+
+</html>

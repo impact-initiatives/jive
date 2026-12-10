@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>readme.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h1 id="argus--règles-de-validation-implémentées">Argus : règles de validation implémentées</h1>
+
+<p>Voici un aperçu des règles de validation qui ont été implémentées. L’implémentation de ces règles se trouve dans <code class="language-plaintext highlighter-rouge">validators/common_validators</code> ou sous <code class="language-plaintext highlighter-rouge">validators/programme_type</code> pour les contrôles propres à un programme comme <code class="language-plaintext highlighter-rouge">jmmi</code>, au sein du dépôt Argus.</p>
+
+<p>Les règles de validation sont conçues pour être exécutées indépendamment. Cela peut entraîner un certain chevauchement entre les contrôles de validation et générer des messages de validation en double. Par exemple, si une feuille est attendue par plusieurs règles mais est introuvable, une erreur sera générée pour chaque règle ne pouvant pas trouver cette feuille.</p>
+
+<p>Chaque contrôle d’une règle au sein d’un validateur renvoie un message de résultat et une sévérité associée. La plupart des messages de validation signalant un résultat avec une sévérité <code class="language-plaintext highlighter-rouge">error</code> ou <code class="language-plaintext highlighter-rouge">warning</code> fournissent des détails supplémentaires. Cela peut inclure une liste des enregistrements non conformes, une liste des feuilles manquantes, etc.</p>
+</main>
+</body>
+
+</html>

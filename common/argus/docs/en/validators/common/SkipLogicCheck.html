@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>SkipLogicCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h2 id="skip-logic-check">Skip Logic Check</h2>
+
+<p>Some survey questions contain skip logic that determine when a question is shown or hidden.</p>
+
+<p>Note: Cross-sheet column references are only supported when a child sheet references a column on a parent sheet.</p>
+
+<p><strong>Implementation</strong>: <code class="language-plaintext highlighter-rouge">common_validators/skip_logic_validator.py</code></p>
+
+<p><strong>Rule name:</strong> <code class="language-plaintext highlighter-rouge">SkipLogicCheck</code></p>
+
+<p><strong>Check 1</strong></p>
+
+<p>Checks if any survey questions that were hidden contain a response.</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if any values are found.</p>
+
+<p><strong>Check 2</strong></p>
+
+<p>Checks if any survey questions that were shown due to skip logic do not contain a response if the question is marked as required.</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if any empty values are found.</p>
+
+<p><strong>Check 3</strong></p>
+
+<p>Checks if any skip logic expressions cant be validated. This most likely occurs if:</p>
+
+<ul>
+  <li>a reference column is in another sheet</li>
+  <li>A survey column name was changed but the skip logic references to this column were not updated</li>
+  <li>a function is not supported</li>
+  <li>there are issues with the conversion of Kobo skip logic into Python code</li>
+</ul>
+
+<p>Returns a <code class="language-plaintext highlighter-rouge">warning</code> if any expressions could not be converted.</p>
+</main>
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>ColumnNameCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h2 id="column-name-check">Column Name Check</h2>
+
+<p>When exporting data from Kobo, column names should be variables instead of labels.</p>
+
+<p>Note: Kobo <code class="language-plaintext highlighter-rouge">survey</code> and <code class="language-plaintext highlighter-rouge">choices</code> sheets are not included in this check.</p>
+
+<p><strong>Implementation</strong>: <code class="language-plaintext highlighter-rouge">common_validators/column_name_validator.py</code></p>
+
+<p><strong>Rule name:</strong> <code class="language-plaintext highlighter-rouge">ColumnNameCheck</code></p>
+
+<p><strong>Check 1</strong></p>
+
+<p>Check column names are variables instead of labels. This is performed through regex matching that checks that the column name only contains certain characters.</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if any matches are found</p>
+</main>
+</body>
+
+</html>

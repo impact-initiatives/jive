@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>MissingSheetsCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h2 id="missing-sheets-check">Missing Sheets Check</h2>
+
+<p>Checks to see if any expected sheets are missing across a dataset. Expected sheets are those specified in the dataset schema, for example <code class="language-plaintext highlighter-rouge">clean_data</code>.</p>
+
+<p><strong>Implementation</strong>: <code class="language-plaintext highlighter-rouge">common_validators/missing_sheets_validator.py</code></p>
+
+<p><strong>Rule name:</strong> <code class="language-plaintext highlighter-rouge">MissingSheetsCheck</code></p>
+
+<p><strong>Check 1</strong></p>
+
+<p>Checks if any sheets listed as required were not found in the dataset.</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if any sheets are missing.</p>
+
+<p><strong>Check 2</strong></p>
+
+<p>Checks if any sheets listed as optional were not found in the dataset.</p>
+
+<p>Returns a <code class="language-plaintext highlighter-rouge">warning</code> if any sheets are missing.</p>
+</main>
+</body>
+
+</html>

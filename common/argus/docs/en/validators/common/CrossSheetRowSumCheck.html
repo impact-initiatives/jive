@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>CrossSheetRowSumCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h2 id="cross-sheet-row-sum-check">Cross Sheet Row Sum Check</h2>
+
+<p>All rows removed from a dataset should be accounted for.</p>
+
+<p><strong>Implementation</strong>: <code class="language-plaintext highlighter-rouge">common_validators/cross_sheet_row_sum_check_validator.py</code></p>
+
+<p><strong>Rule name:</strong> <code class="language-plaintext highlighter-rouge">CrossSheetRowSumCheck</code></p>
+
+<p><strong>Check 1</strong></p>
+
+<p>Checks if the number of records in <code class="language-plaintext highlighter-rouge">raw_data</code> equals the sum of the records from <code class="language-plaintext highlighter-rouge">clean_data</code> and <code class="language-plaintext highlighter-rouge">deletion_log</code>. In the case of loops when the child sheet does not have its own <code class="language-plaintext highlighter-rouge">deletion_log</code>, a <code class="language-plaintext highlighter-rouge">deletion_log</code> record could represent deleting multiple child records so the <code class="language-plaintext highlighter-rouge">deletion_log</code>record is linked to the child’s parent to get an accurate count of the deleted child records.</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if there is a difference.</p>
+</main>
+</body>
+
+</html>

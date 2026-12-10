@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>PiiDataCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h2 id="pii-data-check">PII Data Check</h2>
+
+<p>PII data should not be included in a published/archived dataset. Checks all the sheets for possible PII Data.</p>
+
+<p><strong>Implementation</strong>: <code class="language-plaintext highlighter-rouge">common_validators/pii_validator.py</code></p>
+
+<p><strong>Rule name:</strong> <code class="language-plaintext highlighter-rouge">PiiDataCheck</code></p>
+
+<p><strong>Check 1</strong></p>
+
+<p>Checks the column names to see if the name suggests if it contains PII data.. <code class="language-plaintext highlighter-rouge">validators/options.py</code> stores a list of common PII column names. Column names are compared to this list with fuzzy matching also performed.</p>
+
+<p>Returns a <code class="language-plaintext highlighter-rouge">warning</code> if any possible PII columns are found.</p>
+
+<p><strong>Check 2</strong></p>
+
+<p>Checks the data in the sheets for possible PII data using Regex. This is currently limited to checking for email addresses and phone numbers. The phone number check is quite basic/limited. It looks for numbers that start with a 0 or +, are not decimals and are at least 6 digits long.</p>
+
+<p>Returns a <code class="language-plaintext highlighter-rouge">warning</code> if any possible PII data is found.</p>
+</main>
+</body>
+
+</html>

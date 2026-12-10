@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>UniqueColumnCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h2 id="unique-column-check">Unique Column Check</h2>
+
+<p>Some columns listed in a dataset schema could be marked as unique - ie the column should contain only unique values. This is managed through the column property <code class="language-plaintext highlighter-rouge">is_unique</code>.</p>
+
+<p>Note: sheets classified as <code class="language-plaintext highlighter-rouge">raw_data_sheets</code> are exempt from this rule.</p>
+
+<p><strong>Implementation</strong>: <code class="language-plaintext highlighter-rouge">common_validators/unique_column_validator.py</code></p>
+
+<p><strong>Rule name:</strong> <code class="language-plaintext highlighter-rouge">UniqueColumnCheck</code></p>
+
+<p><strong>Check 1</strong></p>
+
+<p>Checks to see if any expected unique columns contain any non unique values across relevant sheets.</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if any columns contain non-unique values</p>
+</main>
+</body>
+
+</html>

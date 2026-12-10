@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>ConsentCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h2 id="consent-check">Consent Check</h2>
+
+<p>All survey responses in the dataset should have provided consent for their data to be collected and used.</p>
+
+<p><strong>Implementation</strong>: <code class="language-plaintext highlighter-rouge">common_validators/consent_check_validator.py</code></p>
+
+<p><strong>Rule name:</strong> <code class="language-plaintext highlighter-rouge">ConsentCheck</code></p>
+
+<p><strong>Check 1</strong></p>
+
+<p>Checks that any records in <code class="language-plaintext highlighter-rouge">raw_data</code> that did not provide consent are not present in <code class="language-plaintext highlighter-rouge">clean_data</code>.</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if any records were found.</p>
+</main>
+</body>
+
+</html>

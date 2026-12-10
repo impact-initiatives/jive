@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>CrossSheetIdCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h2 id="contrôle-des-identifiants-entre-feuilles">Contrôle des identifiants entre feuilles</h2>
+
+<p>Ce contrôle vérifie si des valeurs d’identifiant sont trouvées dans des feuilles liables.</p>
+
+<p><strong>Implémentation</strong> : <code class="language-plaintext highlighter-rouge">common_validators/cross_sheet_id_check_validator.py</code></p>
+
+<p><strong>Nom de la règle :</strong> <code class="language-plaintext highlighter-rouge">CrossSheetIdCheck</code></p>
+
+<p><strong>Contrôle 1</strong></p>
+
+<p>Vérifie si les identifiants d’une feuille enfant ou traitée (<code class="language-plaintext highlighter-rouge">clean_data</code>, <code class="language-plaintext highlighter-rouge">cleaning_log</code>, etc.) sont absents d’une feuille parente ou de la feuille <code class="language-plaintext highlighter-rouge">raw_data</code> alors qu’ils devraient y figurer. Par exemple, les identifiants de <code class="language-plaintext highlighter-rouge">clean_data</code> doivent être dans <code class="language-plaintext highlighter-rouge">raw_data</code> ; les identifiants de <code class="language-plaintext highlighter-rouge">cleaning_log</code> doivent être dans <code class="language-plaintext highlighter-rouge">clean_data</code>.</p>
+
+<p>Ce contrôle suppose que les identifiants doivent être trouvés.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des identifiants sont introuvables.</p>
+
+<p><strong>Contrôle 2</strong></p>
+
+<p>Vérifie si les identifiants d’une feuille enfant ou traitée (<code class="language-plaintext highlighter-rouge">deletion_log</code>) sont présents dans une autre feuille (<code class="language-plaintext highlighter-rouge">cleaning_log</code>) alors qu’ils ne devraient PAS s’y trouver. Par exemple, les identifiants de <code class="language-plaintext highlighter-rouge">deletion_log</code> ne doivent PAS être dans <code class="language-plaintext highlighter-rouge">cleaning_log</code>.</p>
+
+<p>Ce contrôle suppose que les identifiants ne doivent pas être trouvés.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des identifiants sont trouvés.</p>
+</main>
+</body>
+
+</html>

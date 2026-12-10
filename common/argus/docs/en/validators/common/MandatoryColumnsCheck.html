@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>MandatoryColumnsCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h2 id="mandatory-columns-check">Mandatory Columns Check</h2>
+
+<p>Expected columns are specified in the dataset schema. For example, <code class="language-plaintext highlighter-rouge">uuid</code> in <code class="language-plaintext highlighter-rouge">clean_data</code>. Columns can be either required or optional. This is managed through the column property <code class="language-plaintext highlighter-rouge">required</code>.</p>
+
+<p><strong>Implementation</strong>: <code class="language-plaintext highlighter-rouge">common_validators/mandatory_column_validator.py</code></p>
+
+<p><strong>Rule name:</strong> <code class="language-plaintext highlighter-rouge">MandatoryColumnsCheck</code></p>
+
+<p><strong>Check 1</strong></p>
+
+<p>Checks if any required columns listed as part of a dataset schema were not found.</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if any columns were not found in the dataset.</p>
+
+<p><strong>Check 2</strong></p>
+
+<p>Checks if any optional columns listed as part of a dataset schema were not found.</p>
+
+<p>Returns a <code class="language-plaintext highlighter-rouge">warning</code> if any columns were not found.</p>
+</main>
+</body>
+
+</html>

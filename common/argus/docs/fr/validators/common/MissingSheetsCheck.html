@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>MissingSheetsCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h2 id="contrôle-des-feuilles-manquantes">Contrôle des feuilles manquantes</h2>
+
+<p>Vérifie si des feuilles attendues sont absentes d’un jeu de données. Les feuilles attendues sont celles spécifiées dans le schéma du jeu de données, par exemple <code class="language-plaintext highlighter-rouge">clean_data</code>.</p>
+
+<p><strong>Implémentation</strong> : <code class="language-plaintext highlighter-rouge">common_validators/missing_sheets_validator.py</code></p>
+
+<p><strong>Nom de la règle :</strong> <code class="language-plaintext highlighter-rouge">MissingSheetsCheck</code></p>
+
+<p><strong>Contrôle 1</strong></p>
+
+<p>Vérifie si des feuilles listées comme obligatoires sont introuvables dans le jeu de données.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des feuilles sont manquantes.</p>
+
+<p><strong>Contrôle 2</strong></p>
+
+<p>Vérifie si des feuilles listées comme facultatives sont introuvables dans le jeu de données.</p>
+
+<p>Renvoie un <code class="language-plaintext highlighter-rouge">warning</code> si des feuilles sont manquantes.</p>
+</main>
+</body>
+
+</html>

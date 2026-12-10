@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>SurveyChoicesCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h2 id="survey-choices-check">Survey Choices Check</h2>
+
+<p>Many values in the datasets are picked from lists in the Kobo survey. These are reflected in the <code class="language-plaintext highlighter-rouge">survey</code> sheet through <code class="language-plaintext highlighter-rouge">select_one</code> or <code class="language-plaintext highlighter-rouge">select_multiple</code> questions and have corresponding choices in the <code class="language-plaintext highlighter-rouge">choices</code> sheet.</p>
+
+<p><code class="language-plaintext highlighter-rouge">select_multiple</code> question responses are also exported as binary columns that reflect the individual choice options. For example, if the column <code class="language-plaintext highlighter-rouge">fruit</code>has the options <code class="language-plaintext highlighter-rouge">apple, mango</code> in the <code class="language-plaintext highlighter-rouge">choices</code> sheet then the data export will have the columns <code class="language-plaintext highlighter-rouge">fruit, fruit.apple, fruit.mango</code> with <code class="language-plaintext highlighter-rouge">fruit.apple, fruit.mango</code> containing values of <code class="language-plaintext highlighter-rouge">0</code>, <code class="language-plaintext highlighter-rouge">1</code>, or nothing depending on the survey response.</p>
+
+<p><strong>Implementation</strong>: <code class="language-plaintext highlighter-rouge">common_validators/survey_choices_validator.py</code></p>
+
+<p><strong>Rule name:</strong> <code class="language-plaintext highlighter-rouge">SurveyChoicesCheck</code></p>
+
+<p><strong>Check 1</strong></p>
+
+<p>Checks that <code class="language-plaintext highlighter-rouge">clean_data</code> values have a corresponding value in the <code class="language-plaintext highlighter-rouge">choices</code> sheet when they come from Kobo <code class="language-plaintext highlighter-rouge">select_one</code> or <code class="language-plaintext highlighter-rouge">select_multiple</code> questions.</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if any values are not found in the <code class="language-plaintext highlighter-rouge">choices</code> sheet.</p>
+
+<p><strong>Check 2</strong></p>
+
+<p>Checks that any questions listed on the <code class="language-plaintext highlighter-rouge">survey</code> sheet as a <code class="language-plaintext highlighter-rouge">select_one</code> or <code class="language-plaintext highlighter-rouge">select_multiple</code> has options listed on the  <code class="language-plaintext highlighter-rouge">choices</code> sheet</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if a question has no options on the <code class="language-plaintext highlighter-rouge">choices</code> sheet.</p>
+
+<p><strong>Check 3</strong></p>
+
+<p>Checks that the binary columns for a <code class="language-plaintext highlighter-rouge">select_multiple</code> question have valid values: <code class="language-plaintext highlighter-rouge">0</code>, <code class="language-plaintext highlighter-rouge">1</code>, or is empty (if there is no response in the parent column).</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if a binary column has an invalid value.</p>
+
+<p><strong>Check 4</strong></p>
+
+<p>Checks that the values in binary columns for a <code class="language-plaintext highlighter-rouge">select_multiple</code> reflect the value in the parent column. For example, if the <code class="language-plaintext highlighter-rouge">fruit</code> column contains <code class="language-plaintext highlighter-rouge">apple</code> then the value in the column <code class="language-plaintext highlighter-rouge">fruit.apple</code> should be <code class="language-plaintext highlighter-rouge">1</code>. This check works both directions.</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if there is a mismatch between a binary column and a parent column..</p>
+</main>
+</body>
+
+</html>

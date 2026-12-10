@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>about.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h1 id="jive-argus-and-hermes">Jive, Argus and Hermes</h1>
+
+<p>Jive is a collection of components aimed at automating aspects of the RQA dataset review and
+validation process. Two of these components are Argus and Hermes.</p>
+
+<h2 id="what-is-hermes">What is Hermes?</h2>
+<p>Hermes is a frontend web application for the Argus validation framework. It allows users to easily 
+run the programme and dataset specific checks built into Argus on an ad-hoc basis prior to 
+submitting a dataset for any formal review process.</p>
+
+<h2 id="what-is-argus">What is Argus?</h2>
+<p>Argus is designed to allow for the review and validation of different excel based datasets. 
+This is performed through the construction of a dataset schema and specifying a list of validation 
+rules that are required to be run against the data.</p>
+
+<p>It provides a standardised and rapid data validation pipeline. 
+Datasets are automatically assessed against strict organisational Minimum Standards (schemas) 
+when they are uploaded, delivering immediate feedback to the user without any 
+manual intervention.</p>
+
+<h3 id="how-argus-knows-what-to-check-schema--validation-rules">How Argus Knows What to Check: Schema &amp; Validation Rules</h3>
+
+<p>These are the two building blocks that define what ARGUS checks and how it checks</p>
+
+<h4 id="the-dataset-schema---the-blueprint">The Dataset Schema - The blueprint</h4>
+
+<p>The schema is a formal description of what a valid dataset should look like. 
+It answers the question: <strong>what am I expecting to find?</strong></p>
+
+<p>It defines:</p>
+
+<ul>
+  <li>Which <strong>sheets</strong> must be present, which are optional, and which should exist 
+but don’t need to be analysed</li>
+  <li>Which <strong>columns</strong> are required in each sheet</li>
+  <li>Accepted <strong>alternative names</strong> for sheets and columns 
+(to handle naming variations across countries or teams)</li>
+  <li>Whether a column should contain <strong>unique values</strong></li>
+  <li>Special values used by certain checks — for example, 
+which values in the consent column count as “consent given”</li>
+</ul>
+
+<h4 id="validation-rules--the-checks">Validation Rules — the checks</h4>
+
+<p>Each validation rule is an independent check that answers a specific question about the data. 
+For example:</p>
+
+<ul>
+  <li>Are all required sheets present?</li>
+  <li>Do all records in clean data have a matching entry in raw data?</li>
+  <li>Are all cleaning log changes reflected in clean data?</li>
+  <li>Does the data contain possible personal information (PII)?</li>
+</ul>
+
+<p>Rules are <strong>modular</strong> — each one does exactly one thing, and a dataset can use any 
+combination of them.</p>
+
+<h3 id="how-they-work-together">How they work together</h3>
+
+<p>The schema is the <strong>shared reference</strong> that most rules rely on. A rule asks the schema: 
+<em>where should I look, and what should I find there?</em> Then it checks the actual data 
+against that expectation.</p>
+
+<p>This separation is intentional. It means:</p>
+
+<ul>
+  <li>Adding a new dataset only requires writing a new schema — the existing rules can be reused as-is</li>
+  <li>Adding a new check only requires writing one new rule — it can immediately be applied to any 
+dataset type</li>
+  <li>Rules and schemas can evolve independently</li>
+</ul>
+
+<h2 id="argus-and-hermes-is-open-source">Argus and Hermes is Open Source</h2>
+
+<p>Argus and Hermes is open source and available on GitHub. See the 
+<a href="https://github.com/impact-initiatives/jive/tree/main/common/argus">Argus code here</a>
+and the <a href="https://github.com/impact-initiatives/jive/tree/main/apps/hermes">Hermes code here</a>.</p>
+
+<p>Details on the currently supported schemas is 
+<a href="https://github.com/impact-initiatives/jive/tree/main/common/argus_schemas">available here</a>.</p>
+
+<p>Details on the currently supported validation rules is 
+<a href="https://github.com/impact-initiatives/jive/tree/main/common/argus/src/docs/en/validators">available here</a>.</p>
+
+<p>More technical details on how Argus works is available in the <a href="https://github.com/impact-initiatives/jive/tree/main/common/argus/src/docs/en/user-guide">user documentation</a></p>
+</main>
+</body>
+
+</html>

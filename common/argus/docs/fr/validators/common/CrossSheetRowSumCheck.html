@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>CrossSheetRowSumCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h2 id="contrôle-de-la-somme-des-lignes-entre-feuilles">Contrôle de la somme des lignes entre feuilles</h2>
+
+<p>Toutes les lignes retirées d’un jeu de données doivent pouvoir être justifiées.</p>
+
+<p><strong>Implémentation</strong> : <code class="language-plaintext highlighter-rouge">common_validators/cross_sheet_row_sum_check_validator.py</code></p>
+
+<p><strong>Nom de la règle :</strong> <code class="language-plaintext highlighter-rouge">CrossSheetRowSumCheck</code></p>
+
+<p><strong>Contrôle 1</strong></p>
+
+<p>Vérifie si le nombre d’enregistrements dans <code class="language-plaintext highlighter-rouge">raw_data</code> est égal à la somme des enregistrements de <code class="language-plaintext highlighter-rouge">clean_data</code> et de <code class="language-plaintext highlighter-rouge">deletion_log</code>. Dans le cas des boucles, lorsque la feuille enfant n’a pas son propre <code class="language-plaintext highlighter-rouge">deletion_log</code>, un enregistrement du <code class="language-plaintext highlighter-rouge">deletion_log</code> peut représenter la suppression de plusieurs enregistrements enfants ; l’enregistrement du <code class="language-plaintext highlighter-rouge">deletion_log</code> est donc rattaché au parent de l’enfant afin d’obtenir un comptage exact des enregistrements enfants supprimés.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> s’il y a une différence.</p>
+</main>
+</body>
+
+</html>

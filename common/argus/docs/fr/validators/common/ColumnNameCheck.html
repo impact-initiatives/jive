@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>ColumnNameCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h2 id="contrôle-des-noms-de-colonnes">Contrôle des noms de colonnes</h2>
+
+<p>Lors de l’exportation des données depuis Kobo, les noms de colonnes doivent être des variables plutôt que des étiquettes.</p>
+
+<p>Remarque : les feuilles <code class="language-plaintext highlighter-rouge">survey</code> et <code class="language-plaintext highlighter-rouge">choices</code> de Kobo ne sont pas incluses dans ce contrôle.</p>
+
+<p><strong>Implémentation</strong> : <code class="language-plaintext highlighter-rouge">common_validators/column_name_validator.py</code></p>
+
+<p><strong>Nom de la règle :</strong> <code class="language-plaintext highlighter-rouge">ColumnNameCheck</code></p>
+
+<p><strong>Contrôle 1</strong></p>
+
+<p>Vérifie que les noms de colonnes sont des variables plutôt que des étiquettes. Cette vérification s’effectue par correspondance regex, afin de s’assurer que le nom de colonne ne contient que certains caractères.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des correspondances sont trouvées.</p>
+</main>
+</body>
+
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>loading-and-matching-excel-files.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h1 id="loading-and-matching-excel-files">Loading and Matching Excel Files</h1>
+
+<p>This is an overview of how excel files are loaded and matched to a dataset schema in Argus.</p>
+
+<p>The aims of the excel file loading process is to:</p>
+
+<ul>
+  <li>Load an excel file</li>
+  <li>match excel sheets to a dataset schema</li>
+  <li>match excel columns to a dataset schema</li>
+  <li>return any relevant information or error validation messages</li>
+</ul>
+
+<p>To help achieve this a number of base classes are used.</p>
+
+<h2 id="base-classes">Base Classes</h2>
+
+<p><code class="language-plaintext highlighter-rouge">ExcelLoaderData</code> stores information on all the loaded and unloaded sheets including the excel data, when relevant.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">loaded_sheets</code></td>
+      <td>A list of <code class="language-plaintext highlighter-rouge">DataSheetMap</code> for excel sheets that were expected including the loaded data</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">unloaded_sheets</code></td>
+      <td>A list of <code class="language-plaintext highlighter-rouge">DataSheetMap</code> for excel sheets that were expected but the data does not need to be loaded for further validation</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">unexpected_sheets</code></td>
+      <td>A list of excel sheets that were unexpected because they were not part of the dataset schema.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">hidden_sheets</code></td>
+      <td>A list of excel sheets that were hidden.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code class="language-plaintext highlighter-rouge">DataSheetMap</code> stores information on the actual excel sheets. This includes:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">schema_sheet_name</code></td>
+      <td>The dataset schema sheet that the excel sheet was linked to</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">data_sheet_name</code></td>
+      <td>The name of the excel sheet</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">data</code></td>
+      <td>The excel sheet data, if loaded, stored as a <code class="language-plaintext highlighter-rouge">polars</code> <code class="language-plaintext highlighter-rouge">dataframe</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">column_map</code></td>
+      <td>A list of mapped columns which stored matches between excel sheet columns and dataset schema sheet columns</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">auto_loaded</code></td>
+      <td>If the sheet was auto-loaded without any matching attempt. Used as part of the dynamic schema generation process</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code class="language-plaintext highlighter-rouge">DataColumnMap</code> stores information on the matched excel sheet columns and the schema sheet columns. This includes:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">schema_column_name</code></td>
+      <td>Name of the schema sheet <code class="language-plaintext highlighter-rouge">standard_name</code> column</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">data_column_name</code></td>
+      <td>Name of the excel sheet column</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Many of these classes/parameters are used as part of individual validator rules and include a number of helper methods that are useful for interacting with them.</p>
+
+<h2 id="loading-excel-data">Loading Excel Data</h2>
+
+<p>The excel file loading process follows this general workflow.</p>
+
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">fastexcel</code> reads the excel file</li>
+  <li>For each sheet in the file
+    <ol>
+      <li>An attempt is made to match the sheet to a dataset schema sheet. This optionally includes fuzzy matching.</li>
+      <li>If a match is made and
+        <ol>
+          <li>the sheet is part of <code class="language-plaintext highlighter-rouge">loaded_sheets</code> then an attempt is made to match schema sheet columns and excel sheet columns. This optionally included fuzzy matching. The sheet and column matches are then stored.</li>
+          <li>the sheet is part of <code class="language-plaintext highlighter-rouge">unloaded_sheets</code> then the match is stored.</li>
+        </ol>
+      </li>
+    </ol>
+  </li>
+  <li>Once all the sheets have been processed then the data is returned along with any validation results.</li>
+</ol>
+
+<h2 id="the-matching-process">The Matching Process</h2>
+
+<p>The matching process for sheets, <code class="language-plaintext highlighter-rouge">match_excel_sheet_to_schema</code>, and columns, <code class="language-plaintext highlighter-rouge">match_excel_columns_to_schema</code>, follows a general workflow:</p>
+
+<ol>
+  <li>For column matching only - the excel column list is filtered to remove certain columns that need to be ignored. These are mostly Kobo standard columns and are not currently included in dataset schemas. This is done to help prevent fuzzy matching to the wrong columns.</li>
+  <li>For each schema dataset sheet/column
+    <ol>
+      <li>A literal match to the excel sheet/column is attempted. If there is a literal match then this is stored as a match.</li>
+      <li>If there is no literal match and fuzzy matching is allowed then an attempt to fuzzy match the sheet/column is made. If the sheet/column was only fuzzy matched to one excel sheet/column then this is stored as a match with a validation message.</li>
+    </ol>
+  </li>
+</ol>
+
+<h3 id="fuzzy-matching-process">Fuzzy Matching Process</h3>
+
+<p>Fuzzy matching, performed in <code class="language-plaintext highlighter-rouge">match_list_to_list</code>, uses a combination of <code class="language-plaintext highlighter-rouge">rapidfuzz</code> and a string length tolerance check between the two search strings to determine possible matches.</p>
+
+<p>Firstly the tolerance ratio is calculated. This checks that the strings are of a similar enough length before fuzzy matching is attempted. This helps to prevent some fuzzy matching algorithms from reporting strong matches. For example, ‘mobile’ and ‘ssd_accepted_mobile_money_type_sm’ would be reported as a strong match for some algorithms even though it is clearly not an accepted match.</p>
+
+<p>If the tolerance ratio is acceptable, then fuzzy matching is attempted. This currently uses the <code class="language-plaintext highlighter-rouge">WRatio</code> method and requires a minimum score of 90. the <code class="language-plaintext highlighter-rouge">WRatio</code> uses a number of algorithms and returns a weighted score.</p>
+</main>
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>MandatoryColumnsCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h2 id="contrôle-des-colonnes-obligatoires">Contrôle des colonnes obligatoires</h2>
+
+<p>Les colonnes attendues sont spécifiées dans le schéma du jeu de données. Par exemple, <code class="language-plaintext highlighter-rouge">uuid</code> dans <code class="language-plaintext highlighter-rouge">clean_data</code>. Les colonnes peuvent être soit obligatoires, soit facultatives. Cela est géré via la propriété de colonne <code class="language-plaintext highlighter-rouge">required</code>.</p>
+
+<p><strong>Implémentation</strong> : <code class="language-plaintext highlighter-rouge">common_validators/mandatory_column_validator.py</code></p>
+
+<p><strong>Nom de la règle :</strong> <code class="language-plaintext highlighter-rouge">MandatoryColumnsCheck</code></p>
+
+<p><strong>Contrôle 1</strong></p>
+
+<p>Vérifie si des colonnes obligatoires listées dans le schéma du jeu de données sont introuvables.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des colonnes sont introuvables dans le jeu de données.</p>
+
+<p><strong>Contrôle 2</strong></p>
+
+<p>Vérifie si des colonnes facultatives listées dans le schéma du jeu de données sont introuvables.</p>
+
+<p>Renvoie un <code class="language-plaintext highlighter-rouge">warning</code> si des colonnes sont introuvables.</p>
+</main>
+</body>
+
+</html>

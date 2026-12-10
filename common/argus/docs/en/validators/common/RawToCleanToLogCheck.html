@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>RawToCleanToLogCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h2 id="raw-data-vs-clean-data-vs-cleaning-log-check">Raw Data vs Clean Data vs Cleaning Log Check</h2>
+
+<p>Any changes made between the <code class="language-plaintext highlighter-rouge">raw_data</code> and <code class="language-plaintext highlighter-rouge">clean_data</code> sheets should be reflected in the <code class="language-plaintext highlighter-rouge">cleaning_log</code> sheet.</p>
+
+<p>Notes:</p>
+
+<ul>
+  <li>The precision of <code class="language-plaintext highlighter-rouge">decimal</code> and <code class="language-plaintext highlighter-rouge">datetime</code> value checks is reduced to allow more flexible comparisons.</li>
+  <li>The questions/variables compared in this check do not include those in the <code class="language-plaintext highlighter-rouge">cleaning_log</code> with a <code class="language-plaintext highlighter-rouge">uuid</code> value of <code class="language-plaintext highlighter-rouge">'all'</code>.</li>
+</ul>
+
+<p><strong>Implementation</strong>: <code class="language-plaintext highlighter-rouge">common_validators/raw_clean_cleaning_log_validator.py</code></p>
+
+<p><strong>Rule name:</strong> <code class="language-plaintext highlighter-rouge">RawToCleanToLogCheck</code></p>
+
+<p><strong>Check 1</strong></p>
+
+<p>Checks the differences between the clean and raw data sheets and then checks that all the differences are reflected in the cleaning log.</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if differences are not reflected in the cleaning log.</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if there are differences and there is no cleaning log.</p>
+</main>
+</body>
+
+</html>

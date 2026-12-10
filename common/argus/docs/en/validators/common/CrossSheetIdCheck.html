@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>CrossSheetIdCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h2 id="cross-sheet-id-check">Cross Sheet ID Check</h2>
+
+<p>This checks if ID values are found in linkable sheets.</p>
+
+<p><strong>Implementation</strong>: <code class="language-plaintext highlighter-rouge">common_validators/cross_sheet_id_check_validator.py</code></p>
+
+<p><strong>Rule name:</strong> <code class="language-plaintext highlighter-rouge">CrossSheetIdCheck</code></p>
+
+<p><strong>Check 1</strong></p>
+
+<p>Checks if IDs from a child or processed sheet (<code class="language-plaintext highlighter-rouge">clean_data</code>, <code class="language-plaintext highlighter-rouge">cleaning_log</code> etc) are not present in a parent or <code class="language-plaintext highlighter-rouge">raw_data</code> sheet when they should be there. For example. IDs from <code class="language-plaintext highlighter-rouge">clean_data</code> should be in <code class="language-plaintext highlighter-rouge">raw_data</code>. IDs from <code class="language-plaintext highlighter-rouge">cleaning_log</code> should be in <code class="language-plaintext highlighter-rouge">clean_data</code>.</p>
+
+<p>This check assumes the IDs should be found.</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if any IDs are not found.</p>
+
+<p><strong>Check 2</strong></p>
+
+<p>Checks if IDs from a child or processed sheet (<code class="language-plaintext highlighter-rouge">deletion_log</code> ) are present in another sheet (<code class="language-plaintext highlighter-rouge">cleaning_log</code>) when they should NOT be there. For example, IDs from <code class="language-plaintext highlighter-rouge">deletion_log</code> should NOT be in <code class="language-plaintext highlighter-rouge">cleaning_log</code>.</p>
+
+<p>This check assumes the IDs should not be found.</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if any IDs are found.</p>
+</main>
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>JMMIColumnDataCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h2 id="contrôles-des-données-de-colonnes-jmmi">Contrôles des données de colonnes JMMI</h2>
+
+<p>Certaines colonnes doivent contenir des données structurées d’une manière précise. Remarque : cette règle ne contrôle pas les valeurs vides — cela doit être géré à l’aide de <code class="language-plaintext highlighter-rouge">EmptyColumnCheck</code>.</p>
+
+<p><strong>Implémentation</strong> : <code class="language-plaintext highlighter-rouge">jmmi/column_data_validator.py</code></p>
+
+<p><strong>Nom de la règle :</strong> <code class="language-plaintext highlighter-rouge">JMMIColumnDataCheck</code></p>
+
+<p><strong>Contrôle 1 (D004)</strong></p>
+
+<p>La colonne <code class="language-plaintext highlighter-rouge">country</code> des feuilles <code class="language-plaintext highlighter-rouge">clean_data</code>, <code class="language-plaintext highlighter-rouge">meb_analysis</code> et <code class="language-plaintext highlighter-rouge">mfs_analysis</code> ne doit contenir que 3 lettres majuscules.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des valeurs de colonnes non conformes sont trouvées.</p>
+
+<p><strong>Contrôle 2 (D005)</strong></p>
+
+<p>La colonne <code class="language-plaintext highlighter-rouge">round</code> de la feuille <code class="language-plaintext highlighter-rouge">clean_data</code> doit commencer par <code class="language-plaintext highlighter-rouge">country</code>, contenir <code class="language-plaintext highlighter-rouge">month</code> et se terminer par <code class="language-plaintext highlighter-rouge">year</code>.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des valeurs de colonnes non conformes sont trouvées.</p>
+</main>
+</body>
+
+</html>

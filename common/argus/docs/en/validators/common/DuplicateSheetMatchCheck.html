@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>DuplicateSheetMatchCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+<strong>en</strong>
+
+
+
+
+
+
+<span title="translation missing">fr</span>
+
+</nav>
+    <main><h2 id="duplicate-sheets-check">Duplicate Sheets Check</h2>
+
+<p>Dataset schema sheets should only match to one excel sheet. Multiple matches could occur if fuzzy matching is being used.</p>
+
+<p>If a schema sheet includes a <code class="language-plaintext highlighter-rouge">matching_term</code> then it is possible that it could be matched to multiple excel files. This is expected behaviour so these matches are not included in this rule. For example, <code class="language-plaintext highlighter-rouge">analysis</code> submissions expect an <code class="language-plaintext highlighter-rouge">analysis_table</code> sheet but there could be multiple analysis sheets so these matches are done based on having the term <code class="language-plaintext highlighter-rouge">analysis</code> in the sheet name. All matched excel_sheets are matched to the one schema sheet.</p>
+
+<p><strong>Implementation</strong>: <code class="language-plaintext highlighter-rouge">common_validators/duplicate_sheet_match_validator.py</code></p>
+
+<p><strong>Rule name:</strong> <code class="language-plaintext highlighter-rouge">DuplicateSheetMatchCheck</code></p>
+
+<p><strong>Check 1</strong></p>
+
+<p>Checks to see if a dataset schema sheet was matched to multiple excel sheets.</p>
+
+<p>Returns an <code class="language-plaintext highlighter-rouge">error</code> if a sheet was matched multiple times.</p>
+</main>
+</body>
+
+</html>

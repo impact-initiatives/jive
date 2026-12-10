@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>ConsentCheck.md · Project Documentation</title>
+    <link rel="stylesheet" href="/jive/assets/css/style.css">
+    <link rel="stylesheet" href="/jive/assets/css/syntax.css">
+</head>
+
+<body>
+    <nav><a href="/jive/">Home</a> · 
+
+
+
+
+
+<span title="translation missing">en</span>
+
+
+<strong>fr</strong>
+</nav>
+    <main><h2 id="contrôle-du-consentement">Contrôle du consentement</h2>
+
+<p>Toutes les réponses à l’enquête présentes dans le jeu de données doivent avoir donné leur consentement pour que leurs données soient collectées et utilisées.</p>
+
+<p><strong>Implémentation</strong> : <code class="language-plaintext highlighter-rouge">common_validators/consent_check_validator.py</code></p>
+
+<p><strong>Nom de la règle :</strong> <code class="language-plaintext highlighter-rouge">ConsentCheck</code></p>
+
+<p><strong>Contrôle 1</strong></p>
+
+<p>Vérifie qu’aucun enregistrement dans <code class="language-plaintext highlighter-rouge">raw_data</code> n’ayant pas donné de consentement n’est présent dans <code class="language-plaintext highlighter-rouge">clean_data</code>.</p>
+
+<p>Renvoie une <code class="language-plaintext highlighter-rouge">error</code> si des enregistrements sont trouvés.</p>
+</main>
+</body>
+
+</html>
