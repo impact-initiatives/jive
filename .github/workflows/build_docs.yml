@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1        
         with: 
-          path: repo                     # main, with the docs
+          path: jive                     # main, with the docs
           persist-credentials: false
       - uses: actions/checkout@v7.0.1
         with: 
@@ -34,7 +34,7 @@ jobs:
           cp -r shell/. site/
           for proj in argus hermes; do
             mkdir -p "site/$proj"
-            cp -r "repo/$proj/src/docs" "site/$proj/docs"
+            cp -r "jive/$proj/src/docs" "site/$proj/docs"
           done
           # prepend empty front matter where missing (staged copies only)
           find site -name '*.md' -type f | while read f; do
