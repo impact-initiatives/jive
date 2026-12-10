@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir site
           cp -r shell/. site/
-          for proj in argus hermes; do
+          for proj in common/argus apps/hermes; do
             mkdir -p "site/$proj"
             cp -r "jive/$proj/src/docs" "site/$proj/docs"
           done
