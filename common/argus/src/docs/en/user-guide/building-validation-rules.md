@@ -12,7 +12,7 @@ All validators follow a similar structure and logical workflow. To begin with, e
 | --- | --- |
 | `name` | Name of the validator. Used as part of validation messages. |
 | `validate` | Used to run the validation process. Returns a list of validation results |
-| `_` | Method to link the language service. Used to build a message in the required language, if available.  |
+| `localise` | Method to link the language service. Used to build a message in the required language, if available.  |
 | `_validation` | A context manager used for controlling the response of the validator |
 
 ### Validator Response
