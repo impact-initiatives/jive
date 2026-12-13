@@ -4,7 +4,8 @@ import rehypeMermaid from 'rehype-mermaid';
 import { unified } from '@astrojs/markdown-remark';
 
 export default defineConfig({
-	site: 'https://impact-initiatives.github.io/jive/',
+	site: 'https://impact-initiatives.github.io/',
+	base: '/jive',
 	markdown: {
 		processor: unified({
 			rehypePlugins: [rehypeMermaid],
