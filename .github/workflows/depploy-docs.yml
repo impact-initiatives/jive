@@ -4,9 +4,13 @@ name: Deploy docs to GitHub Pages
 on:
   push:
     branches: [main]
+    paths:
+      - "docs-site"
+      - "common/argus/src/docs"
+      - "apps/hermes/src/docs"
   workflow_dispatch:
 
-  pull_request:
+  pull_request: # remove this line
 
         # needed to push to the gh-pages branch
 
