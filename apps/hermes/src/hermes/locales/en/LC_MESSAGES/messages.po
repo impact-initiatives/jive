@@ -60,7 +60,7 @@ msgid "upload.programme_dropdown.title"
 msgstr "Programme Type"
 
 msgid "upload.programme_dropdown.help"
-msgstr "Schemas for 'Other" programme types are dynamically generated. Check the documentation for how this works."
+msgstr "Schemas for 'Other' programme types are dynamically generated. Check the documentation for how this works."
 
 msgid "upload.programme_dropdown.placeholder"
 msgstr "Select a programme type..."
