@@ -41,6 +41,19 @@ jobs:
             head -1 "$f" | grep -q '^---' || \
               { printf -- '---\n---\n' | cat - "$f" > tmp && mv tmp "$f"; }
           done
+          find site -type d \( -name en -o -name fr \) | while read -r d; do
+            if [ ! -f "$d/index.md" ]; then
+              proj=$(basename "$(dirname "$(dirname "$d")")")
+              {
+                printf -- '---\n---\n# %s documentation\n\n' "$proj"
+                for m in "$d"/*.md; do
+                  [ -e "$m" ] || continue
+                  b=$(basename "$m" .md)
+                  printf -- '- [%s](./%s/)\n' "$b" "$b"
+                done
+              } > "$d/index.md"
+            fi
+          done
 
       - name: Build
         run: |
