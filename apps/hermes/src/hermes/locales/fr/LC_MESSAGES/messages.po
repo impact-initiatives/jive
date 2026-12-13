@@ -45,6 +45,9 @@ msgstr "Ressources"
 msgid "sidebar.language"
 msgstr "Langue"
 
+msgid "sidebar.language.help"
+msgstr "Sélectionnez une langue avant de lancer le processus de validation afin d'obtenir les résultats dans la langue choisie."
+
 msgid "sidebar.report_issue"
 msgstr "Signaler un problème"
 
@@ -55,6 +58,9 @@ msgstr "Valider un jeu de données"
 
 msgid "upload.programme_dropdown.title"
 msgstr "Type de programme"
+
+msgid "upload.programme_dropdown.help"
+msgstr "Les schémas pour les types de programme 'Other' sont générés dynamiquement. Consultez la documentation pour comprendre comment cela fonctionne."
 
 msgid "upload.programme_dropdown.placeholder"
 msgstr "Sélectionnez un type de programme..."

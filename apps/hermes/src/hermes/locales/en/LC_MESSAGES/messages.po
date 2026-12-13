@@ -45,6 +45,9 @@ msgstr "Resources"
 msgid "sidebar.language"
 msgstr "Language"
 
+msgid "sidebar.language.help"
+msgstr "Select a language before running the validation process to return results in the selected language."
+
 msgid "sidebar.report_issue"
 msgstr "Report An Issue"
 
@@ -55,6 +58,9 @@ msgstr "Validate a Dataset"
 
 msgid "upload.programme_dropdown.title"
 msgstr "Programme Type"
+
+msgid "upload.programme_dropdown.help"
+msgstr "Schemas for 'Other" programme types are dynamically generated. Check the documentation for how this works."
 
 msgid "upload.programme_dropdown.placeholder"
 msgstr "Select a programme type..."

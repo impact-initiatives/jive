@@ -54,6 +54,7 @@ _ = st.sidebar.selectbox(
     options=list(LOCALES),
     format_func=lambda locale: LOCALES[locale],
     key=LANGUAGE_KEY,
+    help=localise("sidebar.language.help"),
 )
 
 _ = st.sidebar.divider()

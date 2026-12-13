@@ -23,6 +23,7 @@ with programme_column:
         ("JMMI", "Other"),
         index=None,
         placeholder=localise("upload.programme_dropdown.placeholder"),
+        help=localise("upload.programme_dropdown.help"),
     )
 
 
