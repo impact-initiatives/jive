@@ -2,7 +2,7 @@
 # Stages monorepo docs into Starlight's content dir, ensuring every
 # Markdown file has the frontmatter Starlight requires (title, description).
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 DEST="src/content/docs"
 PROJECTS=(
