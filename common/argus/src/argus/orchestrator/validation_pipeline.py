@@ -8,7 +8,7 @@ from fastexcel import CalamineCellError
 from jive_logging.logger import get_logger
 
 from ..config import settings
-from ..i18n import i18n, translate
+from ..i18n import i18n, localise
 from ..loaders.base import DataSheetMap
 from ..loaders.base_excel_loader import ExcelLoaderData
 from ..loaders.excel_loader import ExcelLoader, ExcelSource
@@ -261,7 +261,7 @@ class ValidationPipeline:
         except CalamineCellError as ce:
             orchestrator_results.append(
                 ValidationResult(
-                    message=translate(
+                    message=localise(
                         "validation_pipeline.calamine_cell_error", file=self.filename, error=str(ce)
                     ),
                     severity=SeverityLevel.ERROR,
@@ -423,7 +423,7 @@ class ValidationPipeline:
                     result.details[key] = value[: settings.LIMIT_DETAILS_THRESHOLD]
                     was_truncated = True
             if was_truncated:
-                result.message = f"{result.message} " + translate(
+                result.message = f"{result.message} " + localise(
                     "validation_pipeline.limit_details", count=settings.LIMIT_DETAILS_THRESHOLD
                 )
 

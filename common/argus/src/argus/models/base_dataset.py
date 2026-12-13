@@ -4,7 +4,7 @@ import polars as pl
 
 from ..common.list_matching import duplicate_list_items, filter_list, unique_list
 from ..config import settings
-from ..i18n import translate
+from ..i18n import localise
 from ..loaders.base_excel_loader import ExcelLoaderData
 from ..models.base import SheetClassification
 from ..validators.base import BaseValidator, SeverityLevel, SortedSheets, ValidationResult
@@ -240,7 +240,7 @@ class BaseDataset:
             if len(items) > min_items:
                 results.append(
                     ValidationResult(
-                        message=translate(
+                        message=localise(
                             f"base_dataset.validate_schema.{issue_key}",
                             count=len(items),
                             sheet_type=sheet_type,
@@ -264,7 +264,7 @@ class BaseDataset:
             if len(unique_items) > 1:
                 results.append(
                     ValidationResult(
-                        message=translate(
+                        message=localise(
                             "base_dataset.validate_schema.multiple_parents",
                             count=len(unique_items),
                             sheet_type=sheet_type,
@@ -281,7 +281,7 @@ class BaseDataset:
                 "parent_sheet",
                 "clean_data",
                 "",
-                translate("base_dataset.validate_schema.no_parent.issue"),
+                localise("base_dataset.validate_schema.no_parent.issue"),
                 "no_parent",
                 1,
             )
@@ -296,7 +296,7 @@ class BaseDataset:
                     "linked_sheet",
                     "clean_data",
                     "raw_data",
-                    translate("base_dataset.validate_schema.missing_links.issue", sheet="raw_data"),
+                    localise("base_dataset.validate_schema.missing_links.issue", sheet="raw_data"),
                     "missing_links",
                 )
 
@@ -307,7 +307,7 @@ class BaseDataset:
                     "linked_log",
                     "clean_data",
                     "cleaning_log",
-                    translate(
+                    localise(
                         "base_dataset.validate_schema.missing_links.issue", sheet="cleaning_log"
                     ),
                     "missing_links",
@@ -320,7 +320,7 @@ class BaseDataset:
                 "parent_sheet",
                 "raw_data",
                 "",
-                translate("base_dataset.validate_schema.no_parent.issue"),
+                localise("base_dataset.validate_schema.no_parent.issue"),
                 "no_parent",
                 1,
             )
@@ -335,7 +335,7 @@ class BaseDataset:
                     "linked_sheet",
                     "raw_data",
                     "clean_data",
-                    translate(
+                    localise(
                         "base_dataset.validate_schema.missing_links.issue", sheet="clean_data"
                     ),
                     "missing_links",
@@ -348,7 +348,7 @@ class BaseDataset:
                     "linked_log",
                     "raw_data",
                     "deletion_log",
-                    translate(
+                    localise(
                         "base_dataset.validate_schema.missing_links.issue", sheet="deletion_log"
                     ),
                     "missing_links",
@@ -361,7 +361,7 @@ class BaseDataset:
                 "parent_sheet",
                 "deletion_log",
                 "raw_data",
-                translate("base_dataset.validate_schema.missing_links.issue", sheet="raw_data"),
+                localise("base_dataset.validate_schema.missing_links.issue", sheet="raw_data"),
                 "missing_links",
             )
 
@@ -372,7 +372,7 @@ class BaseDataset:
                 "parent_sheet",
                 "cleaning_log",
                 "clean_data",
-                translate("base_dataset.validate_schema.missing_links.issue", sheet="clean_data"),
+                localise("base_dataset.validate_schema.missing_links.issue", sheet="clean_data"),
                 "missing_links",
             )
         return results

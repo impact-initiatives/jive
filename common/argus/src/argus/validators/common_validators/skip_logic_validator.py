@@ -371,14 +371,14 @@ class SkipLogicCheck(BaseValidator):
                             pl.when(pl.col("missing"))
                             .then(
                                 pl.lit(
-                                    self.translate(
+                                    self.localise(
                                         "skip_logic_validator.invalid_values.issue.empty_value"
                                     )
                                 )
                             )
                             .otherwise(
                                 pl.lit(
-                                    self.translate(
+                                    self.localise(
                                         "skip_logic_validator.invalid_values.issue.not_empty_value"
                                     )
                                 )
@@ -405,7 +405,7 @@ class SkipLogicCheck(BaseValidator):
                 # might have duplicates but not a big issue
                 results.append(
                     ValidationResult(
-                        message=self.translate(
+                        message=self.localise(
                             "skip_logic_validator.failed_conversions",
                             count=len(failed_conversions),
                         ),
@@ -420,7 +420,7 @@ class SkipLogicCheck(BaseValidator):
             if all_issues_df.height > 0:
                 results.append(
                     ValidationResult(
-                        message=self.translate(
+                        message=self.localise(
                             "skip_logic_validator.invalid_values",
                             count=all_issues_df.height,
                         ),

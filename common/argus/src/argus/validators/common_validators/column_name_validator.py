@@ -74,7 +74,7 @@ class ColumnNameCheck(BaseValidator):
                 column_match_df = pl.DataFrame(match_records)
                 results.append(
                     ValidationResult(
-                        message=self.translate(
+                        message=self.localise(
                             "column_name_validator.labels",
                             count=column_match_df.select(pl.col("sheet")).unique().height,
                         ),

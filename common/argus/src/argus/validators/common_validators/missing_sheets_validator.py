@@ -60,12 +60,12 @@ class MissingSheetsCheck(BaseValidator):
             if missing_sheets:
                 issue_df = pl.DataFrame({"sheet": missing_sheets}).with_columns(
                     pl.lit(
-                        self.translate(key="missing_sheets_validator.missing_sheets.issue")
+                        self.localise(key="missing_sheets_validator.missing_sheets.issue")
                     ).alias("issue")
                 )
                 results.append(
                     ValidationResult(
-                        message=self.translate(
+                        message=self.localise(
                             key="missing_sheets_validator.missing_sheets", count=len(missing_sheets)
                         ),
                         severity=SeverityLevel.ERROR,
@@ -77,14 +77,14 @@ class MissingSheetsCheck(BaseValidator):
                 if "sampling_info" in optional_missing_sheets:
                     issue_df = pl.DataFrame({"sheet": ["sampling_info"]}).with_columns(
                         pl.lit(
-                            self.translate(
+                            self.localise(
                                 key="missing_sheets_validator.optional_missing_sheets.issue"
                             )
                         ).alias("issue")
                     )
                     results.append(
                         ValidationResult(
-                            message=self.translate("missing_sheets_validator.sampling_info"),
+                            message=self.localise("missing_sheets_validator.sampling_info"),
                             sheet_name="sampling_info",
                             severity=SeverityLevel.WARNING,
                             details=issue_df.to_dict(as_series=False),
@@ -94,14 +94,14 @@ class MissingSheetsCheck(BaseValidator):
                 if optional_missing_sheets:
                     issue_df = pl.DataFrame({"sheet": optional_missing_sheets}).with_columns(
                         pl.lit(
-                            self.translate(
+                            self.localise(
                                 key="missing_sheets_validator.optional_missing_sheets.issue"
                             )
                         ).alias("issue")
                     )
                     results.append(
                         ValidationResult(
-                            message=self.translate(
+                            message=self.localise(
                                 key="missing_sheets_validator.optional_missing_sheets",
                                 count=len(optional_missing_sheets),
                             ),

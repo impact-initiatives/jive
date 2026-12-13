@@ -13,7 +13,7 @@ from ..common.list_matching import (
     unique_list,
 )
 from ..config import settings
-from ..i18n import translate
+from ..i18n import localise
 from ..loaders.base_excel_loader import BaseExcelLoader
 from ..models.base import (
     DynamicSheetMatching,
@@ -313,7 +313,7 @@ class DynamicDataset(BaseDataset):
                     )
                     results.append(
                         ValidationResult(
-                            message=translate(
+                            message=localise(
                                 "helpers.number_unique_columns",
                                 sheet=sheet.data_sheet_name,
                                 count=len(unique_columns),

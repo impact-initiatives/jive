@@ -28,7 +28,7 @@ from hermes.config import (
     FOCUS_RULE_KEY,
     RESULTS_PAGE,
 )
-from hermes.i18n import translate
+from hermes.i18n import localise
 
 # name of the md file
 CRITICAL_ERRORS_RULE = "ArgusOrchestrator"
@@ -92,7 +92,7 @@ def render_critical_issues(results: PipelineResponse) -> None:
 
     with st.container(border=True, key="container-critical"):
         title_col, help_col = st.columns([8, 2], vertical_alignment="center")
-        _ = title_col.subheader(f"{translate('summary.critical_title')}", icon="🚨")
+        _ = title_col.subheader(f"{localise('summary.critical_title')}", icon="🚨")
         with (
             help_col,
             st.container(horizontal=True, horizontal_alignment="right"),
@@ -100,7 +100,7 @@ def render_critical_issues(results: PipelineResponse) -> None:
             render_rule_help(CRITICAL_ERRORS_RULE, "summary.about", icon="❔")
         _ = st.markdown(
             f"{
-                translate(
+                localise(
                     'summary.critical_description', count=len(critical_validator_responses_sorted)
                 )
             }"
@@ -115,7 +115,7 @@ def render_critical_issues(results: PipelineResponse) -> None:
                 rule_name,
                 f"failure_details_{rule_name}",
                 [(entry.severities[0], entry.messages)] if entry.messages else [],
-                f"{translate('summary.validator_no_messages')}",
+                f"{localise('summary.validator_no_messages')}",
                 entry.results,
             )
 
@@ -127,9 +127,9 @@ def render_summary(data: ValidationData) -> None:
 
     #  status banner
     if results.success:
-        _ = st.success(f"**JIVE {translate('summary.validation_passed')}**", icon="✅")
+        _ = st.success(f"**JIVE {localise('summary.validation_passed')}**", icon="✅")
     else:
-        _ = st.error(f"**JIVE {translate('summary.validation_failed')}**", icon="❌")
+        _ = st.error(f"**JIVE {localise('summary.validation_failed')}**", icon="❌")
 
     #  context line
     metadata = results.metadata
@@ -141,10 +141,10 @@ def render_summary(data: ValidationData) -> None:
             )
 
     _ = st.caption(
-        f"{translate('summary.caption_file')}: **{metadata.file_name}** · "
-        + f"{translate('summary.caption_programme')}: **{metadata.programme_type}** · "
-        + f"{translate('summary.caption_output')}: **{metadata.output_type}** · "
-        + f"{translate('summary.caption_validated')}: {validated_at}"
+        f"{localise('summary.caption_file')}: **{metadata.file_name}** · "
+        + f"{localise('summary.caption_programme')}: **{metadata.programme_type}** · "
+        + f"{localise('summary.caption_output')}: **{metadata.output_type}** · "
+        + f"{localise('summary.caption_validated')}: {validated_at}"
     )
 
     #  counts grouped by result severity
@@ -180,7 +180,7 @@ def render_summary(data: ValidationData) -> None:
         _ = column.metric(
             label=f"{build_severity_badge(severity)}",
             value=f"{metric_values.get(severity.value, 0):,}",
-            help=translate(SEVERITY_HELP[severity]),
+            help=localise(SEVERITY_HELP[severity]),
         )
 
     #  failing validators and issue roll-up
@@ -190,11 +190,11 @@ def render_summary(data: ValidationData) -> None:
     # show passed checks
     if passed_rules:
         _ = st.markdown(
-            f"*{translate('summary.count_passed', count=len(passed_rules))} ✅"
+            f"*{localise('summary.count_passed', count=len(passed_rules))} ✅"
             + f" ({', '.join(passed_rules)}).*"
         )
     else:
-        _ = st.markdown(f"*{translate('summary.no_passed')}*")
+        _ = st.markdown(f"*{localise('summary.no_passed')}*")
 
 
 def render_summary_card(
@@ -223,7 +223,7 @@ def render_summary_card(
 
         with link_column:
             if st.button(
-                f"{translate('summary.view_details_button')}",
+                f"{localise('summary.view_details_button')}",
                 key=button_key,
                 use_container_width=True,
                 icon=":material/arrow_forward:",
@@ -250,7 +250,7 @@ def render_issue_summary(data: pl.DataFrame, results: PipelineResponse) -> None:
     if actionable_validator_responses.height == 0:
         return
 
-    _ = st.subheader(f"{translate('summary.summary_title')}")
+    _ = st.subheader(f"{localise('summary.summary_title')}")
 
     consolidate_issues_df = (
         actionable_validator_responses.group_by("rule")
@@ -300,7 +300,7 @@ def render_issue_summary(data: pl.DataFrame, results: PipelineResponse) -> None:
     # check if a row is selected
     selected_rows = selection.get("selection", {}).get("rows", [])
     if not selected_rows:
-        _ = st.caption(f"{translate('summary.select_summary')}")
+        _ = st.caption(f"{localise('summary.select_summary')}")
         return
 
     # display the details of the selected row
@@ -316,5 +316,5 @@ def render_issue_summary(data: pl.DataFrame, results: PipelineResponse) -> None:
         picked["rule"],
         "issue_summary_drilldown",
         severity_message_groups(results, picked["rule"]),
-        f"{translate('summary.rule_no_messages')}",
+        f"{localise('summary.rule_no_messages')}",
     )

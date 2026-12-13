@@ -32,7 +32,7 @@ class UnexpectedSheetsCheck(BaseValidator):
             if data.unexpected_sheets:
                 results.append(
                     ValidationResult(
-                        message=self.translate(
+                        message=self.localise(
                             "unexpected_sheets_validator.unexpected_sheets",
                             count=len(data.unexpected_sheets),
                         ),
@@ -44,7 +44,7 @@ class UnexpectedSheetsCheck(BaseValidator):
             if data.hidden_sheets:
                 results.append(
                     ValidationResult(
-                        message=self.translate(
+                        message=self.localise(
                             "unexpected_sheets_validator.hidden_sheets",
                             count=len(data.hidden_sheets),
                         ),

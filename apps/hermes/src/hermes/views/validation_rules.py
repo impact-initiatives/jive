@@ -8,7 +8,7 @@ from hermes.common.docs import build_rules_index, load_readme, load_rule_documen
 from hermes.common.severity import (
     build_severity_list,
 )
-from hermes.i18n import translate
+from hermes.i18n import localise
 
 # --- overview readme
 
@@ -21,11 +21,11 @@ build_severity_list()
 
 # --- search
 
-search_text = st.text_input(f"{translate('rules.search')}", placeholder="e.g. rule name…")
+search_text = st.text_input(f"{localise('rules.search')}", placeholder="e.g. rule name…")
 
 index = build_rules_index()
 if not index:
-    _ = st.info(f"{translate('rules.not_found')}")
+    _ = st.info(f"{localise('rules.not_found')}")
     st.stop()
 
 # --- filtering
@@ -74,7 +74,7 @@ for folder, names in sorted(index.items()):
         visible_documentation_sections[folder] = matched_documentation
 
 if search_text and not visible_documentation_sections:
-    _ = st.info(f"{translate('rules.search_not_found', search_text=search_text)}")
+    _ = st.info(f"{localise('rules.search_not_found', search_text=search_text)}")
     st.stop()
 
 # --- table of contents
@@ -98,5 +98,5 @@ for folder, matched_documentation in visible_documentation_sections.items():
     _ = st.divider()
     for title, body in matched_documentation:
         _ = st.subheader(title, anchor=build_heading_link(title))
-        _ = st.markdown(body) if body else st.caption(f"{translate('rules.rule_not_found')}")
+        _ = st.markdown(body) if body else st.caption(f"{localise('rules.rule_not_found')}")
         _ = st.divider()

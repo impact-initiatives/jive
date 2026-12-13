@@ -1,4 +1,4 @@
-from argus.i18n import translate
+from argus.i18n import localise
 
 from ...models.base import ProcessValueMap, SchemaColumnMap, SchemaSheetMap
 from ...models.base_dataset_schemas import BaseDatasetSchema
@@ -29,7 +29,7 @@ def get_schema_process_value(
 
     if process_values is None or len(process_values.values) == 0:
         result = ValidationResult(
-            message=translate(
+            message=localise(
                 "schema_helpers.get_schema_process_value",
                 column=schema_column.standard_name,
                 process=process_value_map_name,
@@ -96,7 +96,7 @@ def get_schema_loaded_column(
     if schema_column is None:
         # should not actually happen as its already mapped above.
         result = ValidationResult(
-            message=translate(
+            message=localise(
                 "helpers.get_loaded_column",
                 column=column,
                 sheet=loaded_sheet.standard_name,
@@ -158,7 +158,7 @@ def get_schema_loaded_sheet(
 
     if not schema_sheet:
         result = ValidationResult(
-            message=translate("helpers.get_loaded_sheet", sheet=sheet_name, sheet_type="schema"),
+            message=localise("helpers.get_loaded_sheet", sheet=sheet_name, sheet_type="schema"),
             severity=SeverityLevel.ERROR,
             sheet_name=sheet_name,
         )
@@ -229,7 +229,7 @@ def consolidate_messages(
                 items.append(result.sheet_name)
 
         result = ValidationResult(
-            message=translate(
+            message=localise(
                 "schema_helpers.missing_items",
                 item_type=item_type,
                 item_source=item_source,

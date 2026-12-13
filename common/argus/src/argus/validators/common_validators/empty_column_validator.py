@@ -91,7 +91,7 @@ class EmptyColumnCheck(BaseValidator):
                 )
                 results.append(
                     ValidationResult(
-                        message=self.translate(
+                        message=self.localise(
                             "empty_column_validator.empty_values",
                             count=empty_rows,
                         ),

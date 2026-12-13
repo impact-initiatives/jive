@@ -1,6 +1,6 @@
 import polars as pl
 
-from argus.i18n import translate
+from argus.i18n import localise
 
 from ...common.list_matching import get_set_overlap, match_sheet_columns, match_sheet_columns_ids
 from ...common.schema_matching import get_matching_unique_columns
@@ -32,7 +32,7 @@ def get_data_loaded_sheet(
 
     if loaded_sheet is None:
         result = ValidationResult(
-            message=translate("helpers.get_loaded_sheet", sheet=sheet_name, sheet_type="data"),
+            message=localise("helpers.get_loaded_sheet", sheet=sheet_name, sheet_type="data"),
             severity=SeverityLevel.ERROR,
             sheet_name=sheet_name,
         )
@@ -93,7 +93,7 @@ def get_data_loaded_column(
     column = loaded_sheet.get_column_map(column_name)
     if column is None:
         result = ValidationResult(
-            message=translate(
+            message=localise(
                 "helpers.get_loaded_column",
                 column=column_name,
                 sheet=loaded_sheet.data_sheet_name,
@@ -162,7 +162,7 @@ def get_data_sheet_id(
 
     if not ids:
         result = ValidationResult(
-            message=translate(
+            message=localise(
                 "helpers.number_unique_columns", sheet=loaded_sheet.data_sheet_name, count=0
             ),
             severity=SeverityLevel.ERROR,
@@ -170,7 +170,7 @@ def get_data_sheet_id(
         )
     elif len(ids) != expected:
         result = ValidationResult(
-            message=translate(
+            message=localise(
                 "data_helpers.get_data_sheet_id.count_invalid",
                 count=expected,
                 sheet=sheet_name,
@@ -241,7 +241,7 @@ def get_matching_columns(
     # should only be one matching id column between the sheets.
     if len(matching_columns) != 1:
         result = ValidationResult(
-            message=translate(
+            message=localise(
                 "data_helpers.get_matching_columns",
                 source_sheet=source_sheet,
                 target_sheet=target_sheet,
@@ -283,7 +283,7 @@ def get_matching_columns_alt(
     source_columns, target_columns = match_sheet_columns_ids(source, target)
     if len(source_columns) != 1 or len(target_columns) != 1:
         result = ValidationResult(
-            message=translate(
+            message=localise(
                 "data_helpers.get_matching_columns_alt",
                 source_sheet=source_sheet,
                 target_sheet=target_sheet,
@@ -418,7 +418,7 @@ def get_id_linking_columns(
             if result_match_alt is not None:
                 results.append(
                     ValidationResult(
-                        message=translate(
+                        message=localise(
                             "data_helpers.get_id_linking_columns.no_columns",
                             source_sheet=source_sheet,
                             target_sheet=target_sheet,
@@ -458,7 +458,7 @@ def get_id_linking_columns(
 
     results.append(
         ValidationResult(
-            message=translate(
+            message=localise(
                 "data_helpers.get_id_linking_columns.linked_columns",
                 source_sheet=source_sheet,
                 source_column=source_sheet_id_column.data_column_name,
@@ -526,7 +526,7 @@ def check_id_column_overlap(
 
     if overlap < min_overlap:
         result = ValidationResult(
-            message=translate(
+            message=localise(
                 "data_helpers.check_id_column_overlap",
                 source_sheet=source_sheet,
                 source_column=source_column,
@@ -554,7 +554,7 @@ def check_data_exists(data: pl.DataFrame, sheet: str) -> ValidationResult | None
     """
     if data.height < 1:
         return ValidationResult(
-            message=translate(
+            message=localise(
                 "data_helpers.check_data_exists",
                 sheet=sheet,
             ),

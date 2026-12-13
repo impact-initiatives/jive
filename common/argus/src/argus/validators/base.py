@@ -6,7 +6,7 @@ from enum import StrEnum, auto
 from pathlib import Path
 from typing import Any
 
-from argus.i18n import translate
+from argus.i18n import localise
 
 
 class SeverityLevel(StrEnum):
@@ -72,8 +72,8 @@ class BaseValidator(ABC):
     def name(self) -> str:
         pass
 
-    def translate(self, key: str, **kwargs: str | int | float):
-        return translate(key, **kwargs)
+    def localise(self, key: str, **kwargs: str | int | float):
+        return localise(key, **kwargs)
 
     @contextmanager
     def _validation(self) -> Generator[ValidatorResponse]:

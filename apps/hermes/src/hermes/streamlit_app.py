@@ -21,7 +21,7 @@ for _src in _bases:
 from hermes.config import get_settings  # noqa: E402
 from hermes.i18n import (  # noqa: E402
     LANGUAGE_KEY,  # noqa: E402
-    translate,  # noqa: E402
+    localise,  # noqa: E402
 )
 from hermes.logs import get_logger  # noqa: E402
 
@@ -31,18 +31,18 @@ logger = get_logger("hermes")
 settings = get_settings()
 
 
-st.set_page_config(page_title=translate("project.title"), layout="wide", page_icon="👁️")
+st.set_page_config(page_title=localise("project.title"), layout="wide", page_icon="👁️")
 
 page = st.navigation(
     {
-        translate("project.validator_group"): [
-            st.Page("views/upload.py", title=translate("project.upload_page"), default=True),
-            st.Page("views/results.py", title=translate("project.results_page")),
+        localise("project.validator_group"): [
+            st.Page("views/upload.py", title=localise("project.upload_page"), default=True),
+            st.Page("views/results.py", title=localise("project.results_page")),
         ],
-        translate("project.resources_group"): [
-            st.Page("views/about.py", title=translate("project.about_page")),
-            st.Page("views/validation_rules.py", title=translate("project.rules_page")),
-            st.Page("views/programme_documentation.py", title=translate("project.programme_page")),
+        localise("project.resources_group"): [
+            st.Page("views/about.py", title=localise("project.about_page")),
+            st.Page("views/validation_rules.py", title=localise("project.rules_page")),
+            st.Page("views/programme_documentation.py", title=localise("project.programme_page")),
         ],
     }
 )
@@ -50,7 +50,7 @@ page = st.navigation(
 LOCALES = {"en": "English", "fr": "Français - AI"}
 
 _ = st.sidebar.selectbox(
-    label=f"🌏 {translate('sidebar.language')}",
+    label=f"🌏 {localise('sidebar.language')}",
     options=list(LOCALES),
     format_func=lambda locale: LOCALES[locale],
     key=LANGUAGE_KEY,
@@ -58,7 +58,7 @@ _ = st.sidebar.selectbox(
 
 _ = st.sidebar.divider()
 _ = st.sidebar.link_button(
-    label=translate("sidebar.report_issue"),
+    label=localise("sidebar.report_issue"),
     url="https://github.com/impact-initiatives/jive/issues",
     use_container_width=True,
     on_click="ignore",

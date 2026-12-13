@@ -212,7 +212,7 @@ class DataTypeCheck(BaseValidator):
                         )
 
                         if incorrect_values_df.height > 0:
-                            numeric_issue_message = self.translate(
+                            numeric_issue_message = self.localise(
                                 "column_data_type_validator.numeric_check.issue"
                             )
 
@@ -222,7 +222,7 @@ class DataTypeCheck(BaseValidator):
                             )
                             results.append(
                                 ValidationResult(
-                                    message=self.translate(
+                                    message=self.localise(
                                         "column_data_type_validator.numeric_check",
                                         count=incorrect_values_df.height,
                                         sheet=sheet,
@@ -302,7 +302,7 @@ class DataTypeCheck(BaseValidator):
                         )
 
                         if incorrect_values_df.height > 0:
-                            date_issue_message = self.translate(
+                            date_issue_message = self.localise(
                                 "column_data_type_validator.temporal_check.issue"
                             )
 
@@ -312,7 +312,7 @@ class DataTypeCheck(BaseValidator):
                             )
                             results.append(
                                 ValidationResult(
-                                    message=self.translate(
+                                    message=self.localise(
                                         "column_data_type_validator.temporal_check",
                                         count=incorrect_values_df.height,
                                         sheet=sheet,

@@ -162,7 +162,7 @@ class PiiDataCheck(BaseValidator):
                 if final_df.height > 0:
                     results.append(
                         ValidationResult(
-                            message=self.translate(
+                            message=self.localise(
                                 "pii_validator.pii_data", sheet=sheet.data_sheet_name
                             ),
                             severity=SeverityLevel.WARNING,
@@ -173,7 +173,7 @@ class PiiDataCheck(BaseValidator):
             if match_records:
                 results.append(
                     ValidationResult(
-                        message=self.translate(
+                        message=self.localise(
                             "pii_validator.pii_columns", count=len(match_records)
                         ),
                         severity=SeverityLevel.WARNING,
