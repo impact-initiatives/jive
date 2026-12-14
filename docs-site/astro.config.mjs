@@ -6,6 +6,7 @@ import { unified } from '@astrojs/markdown-remark';
 export default defineConfig({
 	site: 'https://impact-initiatives.github.io/',
 	base: '/jive',
+	trailingSlash: "always",
 	markdown: {
 		processor: unified({
 			rehypePlugins: [rehypeMermaid],
@@ -32,11 +33,18 @@ export default defineConfig({
 			sidebar: [
 				{
 					label: 'Argus',
-					items: [{ autogenerate: { "directory": "argus", collapsed: true, } }]
+					items: [{ autogenerate: { "directory": "Argus", collapsed: true, } }]
 				},
 				{
 					label: 'Hermes',
-					items: [{ autogenerate: { "directory": "hermes", collapsed: true, } }]
+					items: [{ autogenerate: { "directory": "Hermes", collapsed: true, } }]
+				},
+				{
+					label: 'Resources',
+					items: [{ autogenerate: { "directory": "Resources", collapsed: true, } }],
+					translations: {
+						'fr': 'Ressources',
+					},
 				},
 			],
 		}),

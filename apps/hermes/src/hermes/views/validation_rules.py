@@ -14,7 +14,9 @@ from hermes.i18n import localise
 
 readme = load_readme()
 if readme:
-    _ = st.markdown(readme)
+    title, body = rule_display("", load_readme())
+    title = f"# {title} \n"
+    _ = st.markdown(f"{title}{body}")
 
 
 build_severity_list()

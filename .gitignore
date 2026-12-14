@@ -64,5 +64,4 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
-# generated files
-docs-site/src/content/
+

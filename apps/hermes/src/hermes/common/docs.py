@@ -1,6 +1,5 @@
 import re
 from functools import cache
-from importlib import resources
 from importlib.resources.abc import Traversable
 from pathlib import Path
 
@@ -12,10 +11,23 @@ from hermes.i18n import current_locale, localise
 settings = get_settings()
 
 
-RULES_README_NAME = "readme.md"
+RULES_README_NAME = "index.md"
 _FIRST_HEADING = re.compile(r"^##\s+(.+?)\s*$", re.MULTILINE)
-VALIDATORS_FOLDER = "Validators"
-_ARGUS_RULES_DIR = resources.files("argus") / "../docs"
+VALIDATORS_FOLDER = "Argus/Validators"
+_FRONTMATTER_RE = re.compile(r"\A---\s*\n.*?\n---\s*\n?", re.DOTALL)
+_TITLE_FRONTMATTER_RE = re.compile(r'^title:\s*["\']?(.*?)["\']?\s*$', re.MULTILINE)
+
+
+def _docs_root() -> Path:
+    """Locate the docs folder."""
+    for parent in Path(__file__).resolve().parents:
+        candidate = parent / "docs-site" / "src" / "content" / "docs"
+        if candidate.is_dir():
+            return candidate
+    raise RuntimeError("docs folder (docs-site/src/content/docs) not found; ")
+
+
+_DOCS_DIR = _docs_root()
 
 
 def _find_documents(
@@ -51,9 +63,10 @@ def _load_markdown(
         locale_dir, file_name=file_name, folder=folder, search_subdirs=search_subdirs
     ):
         try:
-            return candidate.read_text(encoding="utf-8")
+            text = candidate.read_text(encoding="utf-8")
         except FileNotFoundError, NotADirectoryError:
             continue
+        return text  # _FRONTMATTER_RE.sub("", text, count=1)
     return None
 
 
@@ -73,7 +86,7 @@ def _load_localised(**path_params: str | Path | bool | Traversable) -> str | Non
 def load_rule_document(rule_name: str) -> str | None:
     """Load a rule's document in the current locale, falling back to the fallback locale."""
     return _load_localised(
-        base_directory=_ARGUS_RULES_DIR,
+        base_directory=_DOCS_DIR,
         root_folder=VALIDATORS_FOLDER,
         file_name=f"{rule_name}.md",
         search_subdirs=True,
@@ -82,7 +95,7 @@ def load_rule_document(rule_name: str) -> str | None:
 
 def load_readme(
     folder: str = "",
-    base_directory: Path | Traversable = _ARGUS_RULES_DIR,
+    base_directory: Path | Traversable = _DOCS_DIR,
     root_folder: str = VALIDATORS_FOLDER,
     file_name: str = RULES_README_NAME,
 ) -> str | None:
@@ -98,17 +111,21 @@ def load_readme(
 def render_rule_help(rule_name: str, label: str = "docs.about", icon: str = "ℹ️") -> None:
     """'Adds a pop over button to display the rules documentation.
     Displays nothing when there is no documentation."""
-    doc = load_rule_document(rule_name)
-    if doc is None:
+    document = load_rule_document(rule_name)
+    if document is None:
         return
+    frontmatter = _TITLE_FRONTMATTER_RE.search(document)
+    title = ""
+    if frontmatter:
+        title = f"# {frontmatter.group(1).strip()} \n"
     with st.popover(f"{icon} {localise(label)}"):
-        _ = st.markdown(doc)
+        _ = st.markdown(f"{title}{_FRONTMATTER_RE.sub('', document, count=1)}")
 
 
 @cache
 def build_rules_index(root_folder: str = VALIDATORS_FOLDER) -> dict[str, list[str]]:
     """Find all the validation rule documentation"""
-    locale_root = _ARGUS_RULES_DIR / settings.fallback_locale / root_folder
+    locale_root = _DOCS_DIR / settings.fallback_locale / root_folder
     index: dict[str, list[str]] = {}
     for entry in sorted(locale_root.iterdir(), key=lambda item: item.name):
         if entry.is_dir():
@@ -131,6 +148,10 @@ def rule_display(name: str, document: str | None) -> tuple[str, str | None]:
     that is returned as the title."""
     if not document:
         return name, document
+    frontmatter = _TITLE_FRONTMATTER_RE.search(document)
+    if frontmatter:
+        title = frontmatter.group(1).strip()
+        return title, _FRONTMATTER_RE.sub("", document, count=1)
     match = _FIRST_HEADING.search(document)
     if not match:
         return name, document
