@@ -1,12 +1,7 @@
-# Starlight Starter Kit: Basics
+# Jive Documentation Site
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+[Built with Starlight](https://starlight.astro.build)
 
-```
-npm create astro@latest -- --template starlight
-```
-
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
 
 ## 🚀 Project Structure
 
@@ -32,6 +27,14 @@ Images can be added to `src/assets/` and embedded in Markdown with a relative li
 Static assets, like favicons, can be placed in the `public/` directory.
 
 ## 🧞 Commands
+
+### Pre-requisits
+- [Install npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
+- install playwright
+```bash
+npx playwright install
+```
+### Running 
 
 All commands are run from the root of the project, from a terminal:
 

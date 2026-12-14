@@ -9,6 +9,7 @@ updates:
     directories: 
       - "/workers/*"
       - "/common/*"
+      - "/apps/hermes"
       - "/api"
     schedule:
       interval: "weekly"
@@ -23,6 +24,21 @@ updates:
     - dependency-name: "jira"
     - dependency-name: "argus"
     - dependency-name: "jive_logging"
+    - dependency-name: "jive_i18n"
+    - dependency-name: "worker_base"
+
+  - package-ecosystem: "npm" 
+    directories: 
+      - "/apps/doc-site"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+      time: "00:00"  
+    cooldown:
+      default-days: 7
+    groups:
+      all-dependencies:
+        patterns: ["*"]
 
   - package-ecosystem: "docker"
     directories: 

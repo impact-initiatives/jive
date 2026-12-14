@@ -40,7 +40,7 @@ data/
 
 
 # ------------------astro docs-----------------
-!docs-site/**/*.json
+!apps/docs-site/**/*.json
 
 dist/
 # generated types

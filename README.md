@@ -34,6 +34,8 @@ User facing applications like web applications.
 [hermes](apps/hermes/) - Hermes is a [Streamlit](https://streamlit.io/) based front-end for [Argus](common/argus/) that allows users to easily 
 run the programme and dataset specific checks built into [argus](common/argus/) on an ad-hoc basis.
 
+[docs-site](apps/docs-site/) - docs-site is a [Starlight](https://starlight.astro.build) based site for managing and viewing Jive related documentation. Deployed as a Github page.
+
 ### common
 Shared components that can be resued by workers or other components.
 
@@ -62,6 +64,7 @@ While some of the individual projects will have more project specific requiremen
 - [Azure cli](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest)
 - [pre-commit](https://pre-commit.com/#install)
 - [OpenTofu](https://opentofu.org/docs/intro/install/)
+- [npm](https://docs.npmjs.com/about-npm)
 
 To sync all the projects run from the jive directory
 ```bash

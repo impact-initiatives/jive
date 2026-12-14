@@ -1,11 +1,10 @@
-# .github/workflows/deploy-docs.yml
 name: Deploy docs to GitHub Pages
 
 on:
   push:
     branches: [main]
     paths:
-      - "docs-site"
+      - "apps/docs-site"
   workflow_dispatch:
 
   pull_request: # remove this line
@@ -32,18 +31,18 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: docs-site/package-lock.json
+          cache-dependency-path: apps/docs-site/package-lock.json
 
       - name: Install dependencies
-        working-directory: docs-site
+        working-directory: apps/docs-site
         run: npm ci
 
       - name: Install Playwright browser for mermaid
-        working-directory: docs-site
+        working-directory: apps/docs-site
         run: npx playwright install --with-deps chromium
 
       - name: Build
-        working-directory: docs-site
+        working-directory: apps/docs-site
         run: npm run build
 
       - name: Publish to gh-pages branch
@@ -51,7 +50,7 @@ jobs:
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cd docs-site/dist
+          cd apps/docs-site/dist
           touch .nojekyll
           git init -q -b gh-pages
           git config user.name  "github-actions[bot]"

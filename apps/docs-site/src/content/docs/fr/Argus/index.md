@@ -61,4 +61,4 @@ type d'ensemble de données
 - Les règles et les schémas peuvent évoluer indépendamment
 
 ## Détails techniques
-Consultez le [readme du projet](https://github.com/impact-initiatives/jive/blob/main/common/argus/README.md) pour savoir comment construire, déployer et contribuer, ou les autres pages de la section `user-guide` pour un aperçu de plus haut niveau.
+Consultez le [readme du projet](https://github.com/impact-initiatives/jive/blob/main/common/argus/README.md) pour savoir comment construire, déployer et contribuer, ou les autres pages de la section `Guides` pour un aperçu de plus haut niveau.

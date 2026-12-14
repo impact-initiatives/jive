@@ -61,4 +61,4 @@ dataset type
 - Rules and schemas can evolve independently
 
 ## Technical Details
-See the [project readme](https://github.com/impact-initiatives/jive/blob/main/common/argus/README.md) on how to build, deploy and contribute or the other pages in the `user-guide` section for a higher level overview.
+See the [project readme](https://github.com/impact-initiatives/jive/blob/main/common/argus/README.md) on how to build, deploy and contribute or the other pages in the `Guides` section for a higher level overview.
