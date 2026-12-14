@@ -21,7 +21,8 @@ RUN mkdir -p /app/logs
 
 # Run as a non-root user
 RUN useradd --create-home --no-log-init jive
-RUN chown -R jive:jive /app/logs 
+RUN mkdir -p /app/apps/hermes/logs \
+    && chown -R jive:jive /app/apps/hermes/logs
 USER jive
 EXPOSE 8501
 # HEALTHCHECK CMD curl --fail http://localhost:8501/_stcore/health

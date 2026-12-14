@@ -17,14 +17,30 @@ VALIDATORS_FOLDER = "Argus/Validators"
 _FRONTMATTER_RE = re.compile(r"\A---\s*\n.*?\n---\s*\n?", re.DOTALL)
 _TITLE_FRONTMATTER_RE = re.compile(r'^title:\s*["\']?(.*?)["\']?\s*$', re.MULTILINE)
 
+_DOC_SUFFIXES = (
+    ("docs-site", "src", "content", "docs"),  # monorepo checkout
+    ("content", "docs"),  # Docker: /app/content/docs
+    ("app", "content", "docs"),  # Posit bundle: <bundle>/app/content/docs
+)
 
+
+@cache
 def _docs_root() -> Path:
-    """Locate the docs folder."""
-    for parent in Path(__file__).resolve().parents:
-        candidate = parent / "docs-site" / "src" / "content" / "docs"
-        if candidate.is_dir():
-            return candidate
-    raise RuntimeError("docs folder (docs-site/src/content/docs) not found; ")
+    """Locate the consolidated docs folder in any deployment shape:
+    a monorepo checkout, the Docker image, or a Posit Connect bundle.
+    """
+
+    module = Path(__file__).resolve()
+    for parent in module.parents:
+        for suffix in _DOC_SUFFIXES:
+            candidate = parent.joinpath(*suffix)
+            if candidate.is_dir():
+                return candidate
+    raise RuntimeError(
+        "Docs folder not found. Looked for docs-site/src/content/docs, "
+        "content/docs, and app/content/docs under every parent of "
+        f"{module}; or set JIVE_DOCS_DIR."
+    )
 
 
 _DOCS_DIR = _docs_root()

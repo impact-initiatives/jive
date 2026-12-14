@@ -86,6 +86,7 @@ jobs:
           rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/argus_schemas app/
           rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/jive_i18n    app/
           rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../common/jive_logging app/
+          rsync -a --exclude='.venv/' --exclude='__pycache__/' ../../docs-site/src/content app/
           uv export --format requirements-txt --no-hashes --no-dev --no-emit-project -o requirements.txt
           grep -Ev '^(-e|\.)' requirements.txt > requirements.clean && mv requirements.clean requirements.txt
 
