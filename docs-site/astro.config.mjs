@@ -20,7 +20,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Jive Documentation',
-			favicon: '/public/images/JIVE_logo.svg',
+			favicon: '/images/JIVE_logo.svg',
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/impact-initiatives/jive' },
 			],
