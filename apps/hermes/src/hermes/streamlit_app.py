@@ -47,7 +47,6 @@ page = st.navigation(
                 icon=":material/open_in_new:",
             ),
             st.Page("views/validation_rules.py", title=localise("project.rules_page")),
-            st.Page("views/programme_documentation.py", title=localise("project.programme_page")),
         ],
     }
 )

@@ -28,13 +28,10 @@ msgid "project.results_page"
 msgstr "Résultats de la validation"
 
 msgid "project.about_page"
-msgstr "À propos de Jive, Argus et Hermes"
+msgstr "Documentation"
 
 msgid "project.rules_page"
 msgstr "Règles de validation"
-
-msgid "project.programme_page"
-msgstr "Documentation du programme"
 
 msgid "project.validator_group"
 msgstr "Validation"

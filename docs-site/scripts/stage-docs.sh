@@ -152,14 +152,22 @@ IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
 LINK_RE = re.compile(r"(\[[^\]]*\]\()([^)\s]+?)(\))")
 rewritten, unresolvable = [], []
 
+def astro_slug(part):
+    # Mirrors Astro's slugs closely enough for typical file names:
+    # lowercase, trim, spaces -> hyphens.
+    part = re.sub(r"\s+", "-", part.strip().lower())
+    return part
+
 def staged_route(staged):
+    """Route URL Starlight will serve a staged docs path at."""
     d, base = posixpath.split(staged)
     stem, ext = posixpath.splitext(base)
     if ext.lower() == ".md":
+        segs = [astro_slug(s) for s in d.split("/") if s]
         if stem.lower() == "index":
-            return f"{d}/" if d else "/"
-        return f"{d}/{stem}/" if d else f"{stem}/"
-    return staged
+            return "/".join(segs + [""]) or "/"
+        return "/".join(segs + [astro_slug(stem), ""])
+    return staged     
 
 def repo_exists(p):
     return (REPO_ROOT / p).exists()
