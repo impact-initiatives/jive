@@ -44,10 +44,6 @@ jobs:
         working-directory: docs-site
         run: npx playwright install --with-deps chromium
 
-      - name: Stage monorepo docs
-        working-directory: docs-site
-        run: bash scripts/stage-docs.sh   
-
       - name: Build
         working-directory: docs-site
         run: npm run build
