@@ -65,5 +65,4 @@ pnpm-debug.log*
 .DS_Store
 
 # generated files
-docs-site/**/argus/
-docs-site/**/hermes/
+docs-site/src/content/

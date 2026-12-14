@@ -21,6 +21,7 @@ for _src in _bases:
 from hermes.config import get_settings  # noqa: E402
 from hermes.i18n import (  # noqa: E402
     LANGUAGE_KEY,  # noqa: E402
+    current_locale,  # noqa: E402
     localise,  # noqa: E402
 )
 from hermes.logs import get_logger  # noqa: E402
@@ -40,7 +41,11 @@ page = st.navigation(
             st.Page("views/results.py", title=localise("project.results_page")),
         ],
         localise("project.resources_group"): [
-            st.Page("views/about.py", title=localise("project.about_page")),
+            st.Page(
+                page=f"https://impact-initiatives.github.io/jive/{current_locale()}",
+                title=localise("project.about_page"),
+                icon=":material/open_in_new:",
+            ),
             st.Page("views/validation_rules.py", title=localise("project.rules_page")),
             st.Page("views/programme_documentation.py", title=localise("project.programme_page")),
         ],

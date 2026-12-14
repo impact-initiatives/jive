@@ -20,6 +20,10 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Jive Documentation',
+			favicon: '/images/JIVE_logo.svg',
+			social: [
+				{ icon: 'github', label: 'GitHub', href: 'https://github.com/impact-initiatives/jive' },
+			],
 			defaultLocale: 'en',
 			locales: {
 				en: { label: 'English', lang: 'en' },
@@ -28,11 +32,11 @@ export default defineConfig({
 			sidebar: [
 				{
 					label: 'Argus',
-					items: [{ autogenerate: { "directory": "argus" } }]
+					items: [{ autogenerate: { "directory": "argus", collapsed: true, } }]
 				},
 				{
 					label: 'Hermes',
-					items: [{ autogenerate: { "directory": "hermes" } }]
+					items: [{ autogenerate: { "directory": "hermes", collapsed: true, } }]
 				},
 			],
 		}),

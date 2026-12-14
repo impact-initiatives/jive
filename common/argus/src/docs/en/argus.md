@@ -1,28 +1,21 @@
-# Jive, Argus and Hermes
+---
+title: "About Argus"
+---
 
-Jive is a collection of components aimed at automating aspects of the RQA dataset review and
-validation process. Two of these components are Argus and Hermes.
-
-## What is Hermes?
-Hermes is a frontend web application for the Argus validation framework. It allows users to easily 
-run the programme and dataset specific checks built into Argus on an ad-hoc basis prior to 
-submitting a dataset for any formal review process.
-
-## What is Argus?
-Argus is designed to allow for the review and validation of different excel based datasets. 
+Argus is a python framework designed to allow for the review and validation of different excel based datasets. 
 This is performed through the construction of a dataset schema and specifying a list of validation 
 rules that are required to be run against the data.
 
 It provides a standardised and rapid data validation pipeline. 
-Datasets are automatically assessed against strict organisational Minimum Standards (schemas) 
+Datasets are automatically assessed against strict organisational minimum Standards (schemas) 
 when they are uploaded, delivering immediate feedback to the user without any 
 manual intervention.
 
-###  How Argus Knows What to Check: Schema & Validation Rules
+##  How Argus Knows What to Check: Schema & Validation Rules
 
 These are the two building blocks that define what ARGUS checks and how it checks 
 
-#### The Dataset Schema - The blueprint
+### The Dataset Schema - The blueprint
 
 The schema is a formal description of what a valid dataset should look like. 
 It answers the question: **what am I expecting to find?**
@@ -40,7 +33,7 @@ which values in the consent column count as "consent given"
 
 
 
-#### Validation Rules — the checks
+### Validation Rules — the checks
 
 Each validation rule is an independent check that answers a specific question about the data. 
 For example:
@@ -53,7 +46,7 @@ For example:
 Rules are **modular** — each one does exactly one thing, and a dataset can use any 
 combination of them.
 
-### How they work together
+## How they work together
 
 The schema is the **shared reference** that most rules rely on. A rule asks the schema: 
 *where should I look, and what should I find there?* Then it checks the actual data 
@@ -66,16 +59,5 @@ This separation is intentional. It means:
 dataset type
 - Rules and schemas can evolve independently
 
-## Argus and Hermes is Open Source
-
-Argus and Hermes is open source and available on GitHub. See the 
-[Argus code here](https://github.com/impact-initiatives/jive/tree/main/common/argus)
-and the [Hermes code here](https://github.com/impact-initiatives/jive/tree/main/apps/hermes). 
-
-Details on the currently supported schemas is 
-[available here](https://github.com/impact-initiatives/jive/tree/main/common/argus_schemas).
-
-Details on the currently supported validation rules is 
-[available here](https://github.com/impact-initiatives/jive/tree/main/common/argus/src/docs/en/validators).
-
-More technical details on how Argus works is available in the [user documentation](https://github.com/impact-initiatives/jive/tree/main/common/argus/src/docs/en/user-guide)
+## Technical Details
+See the [project readme](../../../README.md) on how to build, deploy and contribute or the other pages in the `user-guide` section for a higher level overview.

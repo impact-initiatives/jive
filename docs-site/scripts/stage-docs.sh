@@ -14,6 +14,7 @@ PROJECTS=(
 for LANG in en fr; do
   mkdir -p "$DEST/$LANG"
   rm -rf "$DEST/$LANG/argus" "$DEST/$LANG/hermes"
+
   for entry in "${PROJECTS[@]}"; do
     name="${entry%%:*}"; src="${entry#*:}"
     mkdir -p "$DEST/$LANG/$name"
@@ -23,21 +24,32 @@ for LANG in en fr; do
         echo "warn: no '$LANG' folder in $src — untranslated pages should be copied from en/ instead"
     fi
 
-    # Project-root README becomes the section landing page
-    projroot="../${src%/src/docs}"
-    readme="$(ls "$projroot"/readme.md "$projroot"/README.md "$projroot"/Readme.md 2>/dev/null | head -1 || true)"
-    locreadme="$(ls "$projroot"/readme.$LANG.md "$projroot"/README.$LANG.md 2>/dev/null | head -1 || true)"
-    if [ -n "$locreadme" ]; then
-        cp "$locreadme" "$DEST/$LANG/$name/readme.md"
-    elif [ -n "$readme" ]; then
-        [ "$LANG" = "fr" ] && echo "warn: no French README for $name — staging English one"
-        cp "$readme" "$DEST/$LANG/$name/readme.md"
-    else
-        echo "warn: no project-root README found for $name"
+    # Landing page now lives with the docs: ../$src/$LANG/$name.md
+    landing="../$src/$LANG/$name.md"
+    if [ -f "$landing" ]; then
+    rm -f "$DEST/$LANG/$name/$name.md"
+    cp "$landing" "$DEST/$LANG/$name/index.md"
+    elif [ "$LANG" != "en" ]; then
+    echo "info: no $LANG landing page for $name — Starlight will fall back to English"
     fi
-    done
-done
+    if [ -f "$landing" ]; then
+      # The bulk copy above already brought $name.md in; remove it so it
+      # doesn't build a duplicate '/<lang>/<name>/<name>/' route next to
+      # the staged index.md.
+      rm -f "$DEST/$LANG/$name/$name.md"
+      cp "$landing" "$DEST/$LANG/$name/index.md"
+    else
+      echo "warn: no landing page for $name/$LANG"
+    fi
+  done
 
+  # Home page is site-owned, so it stays in src/landing-pages
+  if [ -f "src/landing-pages/$LANG/home.md" ]; then
+    cp "src/landing-pages/$LANG/home.md" "$DEST/$LANG/index.md"
+  else
+    echo "warn: no home page for $LANG"
+  fi
+done
 
 
 # 2. Normalize readme.md -> index.md (directory landing pages)
@@ -128,82 +140,101 @@ from urllib.parse import urlparse
 
 DOCS = Path("src/content/docs")
 REPO_URL = os.environ.get("DOCS_REPO_URL", "").rstrip("/")
+REPO_ROOT = Path("..").resolve()
 BRANCH = os.environ.get("DOCS_REPO_BRANCH", "main")
 PROJECT_MAP = dict(kv.split("=", 1) for kv in
                    os.environ.get("DOCS_PROJECT_MAP", "").split(",") if "=" in kv)
-
-IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
-LINK_RE = re.compile(r"(\[[^\]]*\]\()([^)\s]+?)(\))")   # inline links AND images
-LANGS = {"en", "fr"}
 ROOT_MAP = dict(kv.split("=", 1) for kv in
                 os.environ.get("DOCS_PROJECT_ROOT_MAP", "").split(",") if "=" in kv)
+LANDING_SRC = Path("src/landing-pages")   # home pages only, now
+
+IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
+LINK_RE = re.compile(r"(\[[^\]]*\]\()([^)\s]+?)(\))")
 rewritten, unresolvable = [], []
 
 def staged_route(staged):
-    """Directory-style route URL for a staged docs path."""
     d, base = posixpath.split(staged)
     stem, ext = posixpath.splitext(base)
     if ext.lower() == ".md":
         if stem.lower() == "index":
             return f"{d}/" if d else "/"
         return f"{d}/{stem}/" if d else f"{stem}/"
-    return staged                        # non-markdown: stays a file path
+    return staged
+
+def repo_exists(p):
+    return (REPO_ROOT / p).exists()
 
 def resolve(file_rel, target):
-    """Returns a replacement URL, or None to keep the original link."""
     p = urlparse(target)
     if p.scheme or p.netloc or target.startswith("#"):
-        return None                                  # external / same-page anchor
+        return None
     path, frag = p.path, (f"#{p.fragment}" if p.fragment else "")
 
-    # Reconstruct this staged file's location in the source repo:
-    parts = file_rel.split("/")                       # en/argus/rest/of/path.md
-    lang, proj = parts[0], parts[1]
-    src_root = PROJECT_MAP.get(proj)
-    if not src_root:
-        unresolvable.append((file_rel, target, "no repo mapping configured"))
-        return None
+    parts = file_rel.split("/")
+    lang = parts[0]
 
-    if parts[2:] == ["index.md"]:                     # section landing page:
-        proj_root = ROOT_MAP.get(proj)                # came from the project-root
-        if not proj_root:                             # README, so links resolve
-            unresolvable.append((file_rel, target, "no project-root mapping"))
-            return None                               # against the project root
-        repo_file = posixpath.join(proj_root, "readme.md")
+    if file_rel.endswith("/index.md") and len(parts) == 2:
+        # Site home page: links are written against src/landing-pages/<lang>/home.md
+        target_abs = (LANDING_SRC / lang / path).resolve()
+        if not target_abs.exists() or REPO_ROOT not in target_abs.parents:
+            return None                      # route-style site link — leave alone
+        repo_target = target_abs.relative_to(REPO_ROOT).as_posix()
     else:
-        repo_file = posixpath.join(src_root, lang, *parts[2:])
-    repo_target = posixpath.normpath(
-        posixpath.join(posixpath.dirname(repo_file), path))
+        proj = parts[1]
+        src_root = PROJECT_MAP.get(proj)
+        if not src_root:
+            unresolvable.append((file_rel, target, "no repo mapping configured"))
+            return None
 
-    # Case A: target lives under this project's en/ or fr/ docs subtree ->
-    #         map it FORWARD into staged coordinates and recompute the
-    #         relative path (fixes all depth-mismatch cases, incl. links
-    #         to the other language's copy of a page).
-    m = re.match(rf"^{re.escape(src_root)}/(en|fr)/(.+)$", repo_target)
-    if m and (Path("..") / repo_target).exists():
-        staged_target = f"{m.group(1)}/{proj}/{m.group(2)}"
+        if parts[2:] == ["index.md"]:
+            # Project landing page, authored at <src_docs>/<lang>/<proj>.md.
+            # A fr page may have been staged from the en copy, so look in
+            # both language folders for the real source file.
+            repo_file = next((posixpath.join(src_root, l, f"{proj}.md")
+                              for l in (lang, "en")
+                              if repo_exists(posixpath.join(src_root, l, f"{proj}.md"))),
+                             None)
+            if repo_file is None:
+                # Legacy fallback: README-derived section landing page
+                proj_root = ROOT_MAP.get(proj)
+                if not proj_root:
+                    unresolvable.append((file_rel, target, "no landing page or project-root mapping"))
+                    return None
+                repo_file = posixpath.join(proj_root, "readme.md")
+        else:
+            repo_file = posixpath.join(src_root, lang, *parts[2:])
+        repo_target = posixpath.normpath(
+            posixpath.join(posixpath.dirname(repo_file), path))
 
-        # Directory of THIS page's route URL. Astro serves 'user-guide/x.md'
-        # at '/user-guide/x/', so relative links must be computed from the
-        # page's route directory and must point at routes, not .md files.
-        cur_dir = staged_route(file_rel).rstrip("/")
-        tgt = staged_route(staged_target)
-
-        if tgt.endswith("/"):            # markdown page -> route link
-            rel = posixpath.relpath(tgt.rstrip("/"), cur_dir)
-            return f"{rel}/{frag}"
-        rel = posixpath.relpath(tgt, cur_dir)   # asset -> file link
-        return f"{rel}{frag}"
+    # Case A: target inside ANY project's staged docs subtree -> site route
+    for other_proj, other_src in PROJECT_MAP.items():
+        m = re.match(rf"^{re.escape(other_src)}/(en|fr)/(.+)$", repo_target)
+        if m and repo_exists(repo_target):
+            # A project's landing page <proj>.md stages as <proj>/index.md
+            if m.group(2) == f"{other_proj}.md":
+                staged_target = f"{m.group(1)}/{other_proj}/index.md"
+            else:
+                staged_target = f"{m.group(1)}/{other_proj}/{m.group(2)}"
+            cur_dir = staged_route(file_rel).rstrip("/")
+            tgt = staged_route(staged_target)
+            if tgt.endswith("/"):
+                rel = posixpath.relpath(tgt.rstrip("/"), cur_dir)
+                return f"{rel}/{frag}"
+            rel = posixpath.relpath(tgt, cur_dir)
+            return f"{rel}{frag}"
 
     # Case B: outside any staged subtree -> point at GitHub
     if repo_target.startswith("../"):
         unresolvable.append((file_rel, target, "escapes repo root"))
         return None
-    if not (Path("..") / repo_target).exists():
-        unresolvable.append((file_rel, target, "target not found in repo"))
+    if not repo_exists(repo_target):
+        # Doesn't exist relative to the source file, so treat it as a
+        # route-style link and leave it untouched.
+        unresolvable.append((file_rel, target, "target not found in repo (left unchanged)"))
+        return None
 
     ext = posixpath.splitext(repo_target)[1].lower()
-    abs_target = Path("..") / repo_target
+    abs_target = REPO_ROOT / repo_target
     if ext in IMAGE_EXT:
         kind = "raw"
     elif abs_target.is_dir() or repo_target.endswith("/"):

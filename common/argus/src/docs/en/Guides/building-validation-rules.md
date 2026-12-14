@@ -29,7 +29,7 @@ The `result` will be one of the options stored in `ValidatorResult`. This includ
 
 | Parameter | Description |
 | --- | --- |
-| `MISSING_COMPONENTS` | The validator can not find components required to run the validation process. I.e, missing a sheet or column |
+| `MISSING_COMPONENTS` | The validator cannot find components required to run the validation process. I.e, missing a sheet or column |
 | `RUN_SUCCESSFULLY` | The validator completed successfully but contains `warnings` or `errors`. |
 | `PASSED` | The validator completed successfully without and `warnings` or `errors`.  |
 | `PENDING` | Default value. This should not actually be returned. |

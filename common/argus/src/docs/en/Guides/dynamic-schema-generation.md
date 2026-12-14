@@ -1,4 +1,4 @@
-# Argus: Dynamic Schema Generation
+# Dynamic Schema Generation
 This provides an overview of how a schema is dynamically generated for datasets that do not have a standardised schema.
 
 Many datasets are currently not standardised. This makes building a schema that integrates with Argus challenging. In order to do this certain assumptions need to be made on how the dataset is structured and what it contains. This has led to a set of requirements that datasets should follow to allow them to be processed by the validator. By using these requirements and analysing a dataset it is possible to dynamically build a schema.
