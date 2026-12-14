@@ -20,14 +20,14 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Jive Documentation',
-			favicon: '/images/JIVE_logo.svg',
+			favicon: '/public/images/JIVE_logo.svg',
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/impact-initiatives/jive' },
 			],
 			defaultLocale: 'en',
 			locales: {
 				en: { label: 'English', lang: 'en' },
-				fr: { label: 'Français', lang: 'fr' },
+				fr: { label: 'Français - AI', lang: 'fr' },
 			},
 			sidebar: [
 				{
