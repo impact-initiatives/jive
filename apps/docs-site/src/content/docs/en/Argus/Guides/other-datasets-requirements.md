@@ -8,8 +8,8 @@ When `Argus` does not have a schema for a particular programme, it attempts to b
 This is an extension of the minimum standards checklist. It lists additional requirements for datasets to help ensure that they can properly undergo all required validation steps in `Argus`.
 
 **NOTE**: 
-- Check the [schema files](https://github.com/impact-initiatives/jive/tree/main/common/argus_schemas/other) to get the exact current requirements for the base sheets.
-- The code that implements this is [available here](https://github.com/impact-initiatives/jive/blob/main/common/argus/src/argus/models/dynamic_schema.py) with an explanation of the process [available here](dynamic-schema-generation.md).
+- Check the [schema files](https://github.com/impact-initiatives/jive/tree/main/common/argus_schemas/other) to get the current requirements for the base sheets.
+- The code that implements this is [available here](https://github.com/impact-initiatives/jive/blob/main/common/argus/src/argus/models/dynamic_schema.py) with an explanation of the process [available here](../dynamic-schema-generation).
 
 ## Quant Data Cleaning
 
