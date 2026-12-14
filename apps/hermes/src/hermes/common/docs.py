@@ -14,7 +14,7 @@ settings = get_settings()
 
 RULES_README_NAME = "readme.md"
 _FIRST_HEADING = re.compile(r"^##\s+(.+?)\s*$", re.MULTILINE)
-VALIDATORS_FOLDER = "validators"
+VALIDATORS_FOLDER = "Validators"
 _ARGUS_RULES_DIR = resources.files("argus") / "../docs"
 
 
