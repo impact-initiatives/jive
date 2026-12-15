@@ -3,10 +3,17 @@ import starlight from '@astrojs/starlight';
 import rehypeMermaid from 'rehype-mermaid';
 import { unified } from '@astrojs/markdown-remark';
 
+const version = process.env.JIVE_VERSION?.trim();
+
 export default defineConfig({
 	site: 'https://impact-initiatives.github.io/',
 	base: '/jive',
 	trailingSlash: "always",
+	vite: {
+		define: {
+			__DOC_VERSION__: JSON.stringify(process.env.JIVE_VERSION?.trim() || 'unknown'),
+		},
+	},
 	markdown: {
 		processor: unified({
 			rehypePlugins: [rehypeMermaid],
@@ -47,6 +54,9 @@ export default defineConfig({
 					},
 				},
 			],
+			components: {
+				SiteTitle: './src/components/VersionSiteTitle.astro',
+			},
 		}),
 	],
 });

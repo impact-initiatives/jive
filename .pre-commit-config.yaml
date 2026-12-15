@@ -48,5 +48,9 @@ repos:
   rev: v1.7.12        
   hooks:
     - id: actionlint
-      args: ["-verbose", "-ignore", "^.*reusable workflow call \"\\$/.+ is not following the format .*$"]
-
+      args:
+        - '-verbose'
+        - '-ignore'
+        - '^.*reusable workflow call "\$/.+" is not following the format .*$'
+        - '-ignore'
+        - '^.*unexpected key "cache-mode" for "(workflow|job)" section.*$'

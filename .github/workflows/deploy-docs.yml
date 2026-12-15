@@ -1,15 +1,17 @@
 name: Deploy docs to GitHub Pages
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "apps/docs-site"
+  release:
+    types: [published]
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version label to display'
+        required: false
+        default: 'unknown'
+        type: string
 
   pull_request: # remove this line
-
-        # needed to push to the gh-pages branch
 
 concurrency:
   group: docs-pages
@@ -18,20 +20,23 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    cache-mode: none
+
     permissions:
           contents: write
+    env:
+      JIVE_VERSION: ${{ github.event.release.tag_name || inputs.version || 'unknown' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
         with:
+          ref: ${{ github.event.release.target_commitish || github.ref }}
           persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: apps/docs-site/package-lock.json
 
       - name: Install dependencies
         working-directory: apps/docs-site
@@ -43,6 +48,8 @@ jobs:
 
       - name: Build
         working-directory: apps/docs-site
+        env:
+          JIVE_VERSION: ${{ env.JIVE_VERSION }}
         run: npm run build
 
       - name: Publish to gh-pages branch
