@@ -12,10 +12,10 @@ A searchable list of all the validation rules and their severities is availaible
 
 ## Steps
 
-1. Open the 'Validate a Dataset' page
-2. Select the required language in the sidebar. The page and any results will be displayed in this language.
-3. From the Programme Type dropdown, select the programme the dataset belongs to.
-4. Select an Output Type from the available options.
+1. Open the `Validate a Dataset` page
+2. Select the required language in the sidebar. The page and any results will be displayed in this language, if available.
+3. Select an `Programme Type` from the available options. See [Other dataset requirements](../../../argus/guides/other-datasets-requirements/) for details on `Other` datasets.
+4. Select an `Output Type` from the available options.
 5. Select `Upload` and choose your Dataset File (Excel).
 6. Select `Run validation`. The validation runs immediately and typically completes in under a minute.
 7. Review the summary results shown on the page. 

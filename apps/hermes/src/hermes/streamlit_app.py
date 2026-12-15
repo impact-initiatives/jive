@@ -42,7 +42,7 @@ page = st.navigation(
         ],
         localise("project.resources_group"): [
             st.Page(
-                page=f"https://impact-initiatives.github.io/jive/{current_locale()}",
+                page=f"https://impact-initiatives.github.io/jive/{current_locale()}/hermes/guides/how-to-validate-a-dataset/",
                 title=localise("project.about_page"),
                 icon=":material/open_in_new:",
             ),

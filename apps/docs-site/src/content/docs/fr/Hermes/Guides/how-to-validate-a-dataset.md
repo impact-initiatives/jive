@@ -13,9 +13,9 @@ Une liste consultable de toutes les règles de validation et de leurs sévérit�
 ## Étapes
 
 1. Ouvrez la page `Valider un jeu de données`.
-2. Sélectionnez la langue souhaitée dans la barre latérale. La page et l'ensemble des résultats seront affichés dans cette langue.
-3. Dans la liste déroulante Type de programme, sélectionnez le programme auquel appartient le jeu de données.
-4. Sélectionnez un Type de sortie parmi les options disponibles.
+2. Sélectionnez la langue souhaitée dans la barre latérale. La page et l'ensemble des résultats seront affichés dans cette langue, si elle est disponible.
+3. Sélectionnez un `Type de programme` parmi les options disponibles. Consultez [Exigences pour les autres jeux de données](../../../argus/guides/other-datasets-requirements/) pour plus de détails sur les jeux de données `Other`.
+4. Sélectionnez un `Type de sortie` parmi les options disponibles.
 5. Sélectionnez `Upload` et choisissez votre Fichier du jeu de données (Excel).
 6. Sélectionnez `Lancer la validation`. La validation s'exécute immédiatement et se termine généralement en moins d'une minute.
 7. Consultez le résumé des résultats affiché sur la page.
