@@ -2,6 +2,7 @@
 title: "Ressources du programme"
 description: "Ressources associées — user and reference documentation."
 ---
+Les équipes de programme tiennent à jour une documentation sur ce qui est attendu dans un jeu de données. Ces exigences sont intégrées aux schémas et aux règles de validation d’Argus.
 
 ## Nettoyage et traitement RQA
 Le RQA maintient des exigences relatives aux normes minimales pour le nettoyage, le traitement et l'analyse des jeux de données. Les détails peuvent être [trouvés ici](https://acted.sharepoint.com/sites/IMPACT-Research/SitePages/Data-collection-and-processing.aspx).

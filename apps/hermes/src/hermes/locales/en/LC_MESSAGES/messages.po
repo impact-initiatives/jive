@@ -51,7 +51,7 @@ msgstr "Report An Issue"
 ### uploade page
 
 msgid "upload.title"
-msgstr "Validate a Dataset"
+msgstr "Validate A Dataset"
 
 msgid "upload.programme_dropdown.title"
 msgstr "Programme Type"

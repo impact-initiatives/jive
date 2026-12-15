@@ -3,6 +3,8 @@ title: "Programme Resources"
 description: "Related Resources — user and reference documentation."
 ---
 
+Programme teams maintain documentation on what is expected in a dataset. These requirements are incorporated into Argus schemas and validation rules.
+
 ## RQA Cleaning and Processing
 RQA maintains requirements related to the minimum standards for dataset cleaning, processing and analysis. Details can be [found here](https://acted.sharepoint.com/sites/IMPACT-Research/SitePages/Data-collection-and-processing.aspx). 
 
