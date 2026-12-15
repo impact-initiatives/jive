@@ -1,16 +1,24 @@
 ---
 title: "JIVE"
-description: "JIVE is a mono-repository that stores a collection of components aimed at automating aspects of the RQA dataset review and validation process."
+description: "Documentation de JIVE, l'outil de révision et de validation des jeux de données RQA."
 ---
 
-**JIVE** est une collection d'outils visant à automatiser certains aspects du processus d'examen et de validation des ensembles de données RQA. La documentation présentée sur ce site ne couvre que les composants avec lesquels les utilisateurs sont susceptibles d'interagir directement. Pour consulter l'ensemble des composants, visitez la [page Github du projet](https://github.com/impact-initiatives/jive).
+JIVE fournit les outils utilisés pour réviser et valider les jeux de données par rapport aux normes minimales RQA.
 
-
-## Argus
-[Argus](./argus/) est un framework Python conçu pour permettre l'examen et la validation de différents ensembles de données Excel par rapport aux normes minimales RQA. Il a été intégré dans plusieurs projets, notamment [Hermes](./hermes/) et le [worker de validation Jira](https://github.com/impact-initiatives/jive/tree/main/workers/validator).
+**Pour valider un jeu de données**, ouvrez `Hermes` : importez votre fichier Excel, lancez la validation et consultez les résultats. Commencez par [Comment valider un jeu de données](./hermes/guides/how-to-validate-a-dataset/).
 
 ## Hermes
-[Hermes](./hermes/) est une application web frontend multilingue pour le framework de validation [Argus](./argus/). Elle permet aux utilisateurs d'exécuter facilement, de manière ad hoc, les vérifications propres aux programmes et aux ensembles de données intégrées dans [Argus](./argus/), avant de soumettre un ensemble de données à RQA pour tout processus formel d'examen.
+
+Une application web multilingue permettant d'exécuter les validations Argus de manière ponctuelle, avant de soumettre un jeu de données à RQA pour une révision formelle. → [Hermes](./hermes/)
+
+## Argus
+
+Un framework Python qui révisе et valide les jeux de données basés sur Excel par rapport aux normes minimales RQA. Argus alimente [Hermes](./hermes/) et le [Jira validation worker](https://github.com/impact-initiatives/jive/tree/main/workers/validator). → [Argus](./argus/)
+
+## À propos de ce projet
+
+JIVE est un monorepo regroupant une collection de composants destinés à automatiser le processus de révision et de validation des jeux de données RQA. Cette documentation couvre uniquement les composants avec lesquels les utilisateurs interagissent directement ; la collection complète est disponible sur la [page GitHub du projet](https://github.com/impact-initiatives/jive).
 
 ## Problèmes et retours
-Les problèmes peuvent être consultés et signalés sur la [page Github](https://github.com/impact-initiatives/jive/issues).
+
+Signalez les problèmes ou faites part de vos retours sur [GitHub Issues](https://github.com/impact-initiatives/jive/issues).

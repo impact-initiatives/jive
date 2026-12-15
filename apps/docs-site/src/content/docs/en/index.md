@@ -1,16 +1,24 @@
 ---
 title: "JIVE"
-description: "JIVE is a mono-repository that stores a collection of components aimed at automating aspects of the RQA dataset review and validation process."
+description: "Documentation for JIVE, the tooling for RQA dataset review and validation."
 ---
 
-**JIVE** is a collection of tools aimed at automating aspects of the RQA dataset review and validation process. The documentation listed on this site only covers the components that users are likely to interact with directly. To view the entire collection of components visit the project [Github page](https://github.com/impact-initiatives/jive).
+JIVE provides tools used to review and validate datasets against RQA minimum standards.
 
+**To validate a dataset**, open `Hermes`: upload your Excel file, run the validation, and review the results. Start with [How to validate a dataset](./hermes/guides/how-to-validate-a-dataset/).
 
-## [Argus](./argus/)
-[Argus](./argus/) is a python framework designed to allow for the review and validation of different excel based datasets against RQA minimum standards. It has been incorporated into several projects including [Hermes](./hermes/) and the [Jira validation worker](https://github.com/impact-initiatives/jive/tree/main/workers/validator).
+## Hermes
 
-## [Hermes](./hermes/)
-[Hermes](./hermes/) is a multi-lingual frontend web application for the [Argus](./argus/) validation framework. It allows users to easily run the programme and dataset specific checks built into [Argus](./argus/) on an ad-hoc basis prior to submitting a dataset to RQA for any formal review process.
+A multilingual web application for running Argus validations on an ad-hoc basis, before submitting a dataset to RQA for formal review. → [Hermes](./hermes/)
+
+## Argus
+
+A Python framework that reviews and validates Excel-based datasets against RQA minimum standards. Argus powers [Hermes](./hermes/) and the [Jira validation worker](https://github.com/impact-initiatives/jive/tree/main/workers/validator). → [Argus](./argus/)
+
+## About this project
+
+JIVE is a monorepo holding a collection of components for automating the RQA dataset review and validation process. This documentation covers only the components users interact with directly; the full collection is on the [GitHub project page](https://github.com/impact-initiatives/jive).
 
 ## Issues and Feedback
-Issues can be viewed and reported on the [Github page](https://github.com/impact-initiatives/jive/issues).
+
+Report issues or feedback on [GitHub Issues](https://github.com/impact-initiatives/jive/issues).

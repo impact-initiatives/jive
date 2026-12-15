@@ -1,13 +1,14 @@
 ---
 title: "À propos d'Hermes"
-description: "Hermes est une application web frontend multilingue pour le framework de validation Argus. Elle est développée en Python à l'aide de Streamlit, ce qui…"
+description: "Hermes est une application web multilingue pour exécuter les validations de jeux de données Argus et consulter les résultats."
 ---
 
-Hermes est une application web frontend multilingue pour le framework de validation [Argus](../argus/). Elle est développée en Python à l'aide de [Streamlit](https://streamlit.io/), ce qui la rend facile à construire, maintenir et déployer.
+Hermes est une application web multilingue pour le framework de validation [Argus](../argus/). Elle permet d'exécuter des vérifications spécifiques aux programmes et aux jeux de données de manière ponctuelle, avant de soumettre un jeu de données à RQA pour une révision formelle — sans installation ni programmation requises.
 
-L'objectif de Hermes est de permettre aux utilisateurs d'exécuter facilement, de manière ad hoc, les vérifications propres aux programmes et aux ensembles de données intégrées dans [Argus](../argus/), avant de 
-soumettre un ensemble de données à RQA pour tout processus formel d'examen. En traitant un ensemble de données avec Hermes, les utilisateurs peuvent aisément consulter, rechercher et télécharger tous les résultats de validation produits par Argus.
+En important votre jeu de données dans Hermes, vous pouvez lancer sa validation, puis consulter, rechercher et télécharger les résultats. L'interface et les résultats sont disponibles en anglais et en français.
 
+**Pour commencer :** [Comment valider un jeu de données](./guides/how-to-validate-a-dataset/).
 
 ## Détails techniques
-Consultez le [readme du projet](https://github.com/impact-initiatives/jive/blob/main/apps/hermes/README.md) pour savoir comment construire, déployer et contribuer.
+
+Hermes est développé en Python avec [Streamlit](https://streamlit.io/). Pour les instructions de build, de déploiement et de contribution, consultez le [readme du projet](https://github.com/impact-initiatives/jive/blob/main/apps/hermes/).

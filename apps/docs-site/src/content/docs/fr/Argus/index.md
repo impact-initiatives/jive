@@ -1,64 +1,48 @@
 ---
 title: "À propos d'Argus"
-description: "Argus est un framework Python conçu pour permettre l'examen et la validation de différents ensembles de données basés sur Excel. Cela s'effectue par la…"
+description: "Argus est un framework Python pour la révision et la validation de jeux de données basés sur Excel, selon des schémas définis et des règles de validation."
 ---
 
-Argus est un framework Python conçu pour permettre l'examen et la validation de différents ensembles de données basés sur Excel. 
-Cela s'effectue par la construction d'un schéma d'ensemble de données et par la définition d'une liste de règles 
-de validation qui doivent être exécutées sur les données.
+Argus est un framework Python destiné à la révision et à la validation de différents jeux de données basés sur Excel. Cela se fait en construisant un schéma de jeu de données et en spécifiant une liste de règles de validation à exécuter sur les données.
 
-Il fournit un pipeline de validation des données standardisé et rapide. 
-Les ensembles de données sont automatiquement évalués par rapport aux normes organisationnelles minimales strictes (schémas) 
-lors de leur téléversement, fournissant à l'utilisateur un retour immédiat sans aucune 
-intervention manuelle.
+Il fournit un pipeline de validation de données standardisé et rapide. Les jeux de données sont automatiquement évalués par rapport aux normes minimales organisationnelles strictes (schémas) lors de leur importation, fournissant un retour à l'utilisateur sans aucune intervention manuelle.
 
-##  Comment Argus sait quoi vérifier : schéma et règles de validation
+##  Comment Argus sait quoi vérifier : schémas et règles de validation
 
-Ce sont les deux blocs fondamentaux qui définissent ce qu'ARGUS vérifie et comment il le vérifie.
+Voici les deux éléments constitutifs qui définissent ce qu'Argus vérifie et comment il le vérifie.
 
-### Le schéma d'ensemble de données — le plan directeur
+### Le schéma du jeu de données — le plan directeur
 
-Le schéma est une description formelle de ce à quoi doit ressembler un ensemble de données valide. 
-Il répond à la question : **que suis-je censé trouver ?**
+Le schéma est une description formelle de ce à quoi un jeu de données valide doit ressembler. Il répond à la question : **qu'est-ce que je m'attends à trouver ?**
 
 Il définit :
 
-- Quelles **feuilles** doivent être présentes, lesquelles sont facultatives et lesquelles doivent exister 
-mais n'ont pas besoin d'être analysées
-- Quelles **colonnes** sont requises dans chaque feuille
-- Les **noms alternatifs** acceptés pour les feuilles et les colonnes 
-(pour gérer les variations de nommage selon les pays ou les équipes)
-- Si une colonne doit contenir des **valeurs uniques**
-- Les valeurs spéciales utilisées par certaines vérifications — par exemple, 
-quelles valeurs dans la colonne de consentement comptent comme « consentement donné »
-
-
+- quelles **feuilles** doivent être présentes, lesquelles sont facultatives, et lesquelles peuvent exister sans devoir être analysées ;
+- quelles **colonnes** sont requises dans chaque feuille ;
+- les **noms alternatifs** acceptés pour les feuilles et les colonnes (pour gérer les variations de nommage entre pays ou équipes) ;
+- si une colonne doit contenir des **valeurs uniques** ;
+- les valeurs spéciales utilisées par certaines vérifications — par exemple, quelles valeurs de la colonne de consentement comptent comme « consentement donné ».
 
 ### Les règles de validation — les vérifications
 
-Chaque règle de validation est une vérification indépendante qui répond à une question précise sur les données. 
-Par exemple :
+Chaque règle de validation est une vérification indépendante qui répond à une question précise sur les données. Par exemple :
 
 - Toutes les feuilles requises sont-elles présentes ?
 - Tous les enregistrements des données nettoyées ont-ils une entrée correspondante dans les données brutes ?
-- Tous les changements du journal de nettoyage sont-ils reflétés dans les données nettoyées ?
-- Les données contiennent-elles des informations personnelles potentielles (PII) ?
+- Toutes les modifications du journal de nettoyage sont-elles reflétées dans les données nettoyées ?
+- Les données contiennent-elles d'éventuelles informations personnelles (PII) ?
 
-Les règles sont **modulaires** — chacune fait exactement une seule chose, et un ensemble de données peut utiliser n'importe quelle 
-combinaison d'entre elles.
+Les règles sont **modulaires** — chacune fait exactement une chose, et un jeu de données peut utiliser n'importe quelle combinaison d'entre elles.
 
-## Comment ils fonctionnent ensemble
+## Comment elles fonctionnent ensemble
 
-Le schéma est la **référence partagée** sur laquelle la plupart des règles s'appuient. Une règle demande au schéma : 
-*où dois-je regarder, et que dois-je y trouver ?* Puis elle vérifie les données réelles 
-par rapport à cette attente.
+Le schéma est la **référence partagée** sur laquelle la plupart des règles s'appuient. Une règle demande au schéma : *où dois-je regarder, et qu'est-ce que je dois y trouver ?* Elle vérifie ensuite les données réelles par rapport à cette attente.
 
-Cette séparation est intentionnelle. Cela signifie que :
+Cette séparation est intentionnelle. Elle signifie que :
 
-- Ajouter un nouvel ensemble de données nécessite seulement d'écrire un nouveau schéma — les règles existantes peuvent être réutilisées telles quelles
-- Ajouter une nouvelle vérification nécessite seulement d'écrire une nouvelle règle — elle peut être appliquée immédiatement à n'importe quel 
-type d'ensemble de données
-- Les règles et les schémas peuvent évoluer indépendamment
+- l'ajout d'un nouveau jeu de données ne nécessite que l'écriture d'un nouveau schéma — les règles existantes peuvent être réutilisées telles quelles ;
+- l'ajout d'une nouvelle vérification ne nécessite que l'écriture d'une seule règle — celle-ci peut immédiatement être appliquée à tout type de jeu de données ;
+- les règles et les schémas peuvent évoluer indépendamment.
 
-## Détails techniques
-Consultez le [readme du projet](https://github.com/impact-initiatives/jive/blob/main/common/argus/README.md) pour savoir comment construire, déployer et contribuer, ou les autres pages de la section `Guides` pour un aperçu de plus haut niveau.
+## Contribution et déploiement
+Pour les instructions de build, de déploiement et de contribution, consultez le [readme du projet](https://github.com/impact-initiatives/jive/blob/main/common/argus/), ou parcourez la section `Guides` pour un aperçu de plus haut niveau.
