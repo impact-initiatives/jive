@@ -5,16 +5,16 @@ Ce guide explique comment importer un jeu de données pour validation et interpr
 
 ## Avant de commencer
 ### Le jeu de données
-Votre fichier de jeu de données doit être un fichier Excel (.xlsx) contenant les feuilles et colonnes requises. Pour les jeux de données de programmes disposant de leur propre schéma, consultez leurs [exigences de programme](../../../resources/related-resources/). Pour les autres jeux de données, consultez [Exigences pour les autres jeux de données](../../../argus/guides/other-datasets-requirements/).
+Votre fichier de jeu de données doit être un fichier Excel (.xlsx) contenant les feuilles et colonnes requises. Pour les jeux de données de programmes disposant de leur propre schéma, consultez leurs [exigences de programme](/jive/fr/resources/related-resources/). Pour les autres jeux de données, consultez [Exigences pour les autres jeux de données](/jive/en/argus/guides/other-datasets-requirements/).
 
 ### Règles de validation
-Une liste consultable de toutes les règles de validation et de leurs sévérités est disponible sur la page `Règles de validation`. Elle est accessible dans le groupe `Validation` de la barre de navigation latérale `Hermes`. Elle est également disponible [ici](../../../argus/validators/).
+Une liste consultable de toutes les règles de validation et de leurs sévérités est disponible sur la page `Règles de validation`. Elle est accessible dans le groupe `Validation` de la barre de navigation latérale `Hermes`. Elle est également disponible [ici](/jive/fr/argus/validators/).
 
 ## Étapes
 
 1. Ouvrez la page `Valider un jeu de données`.
 2. Sélectionnez la langue souhaitée dans la barre latérale. La page et l'ensemble des résultats seront affichés dans cette langue, si elle est disponible.
-3. Sélectionnez un `Type de programme` parmi les options disponibles. Consultez [Exigences pour les autres jeux de données](../../../argus/guides/other-datasets-requirements/) pour plus de détails sur les jeux de données `Other`.
+3. Sélectionnez un `Type de programme` parmi les options disponibles. Consultez [Exigences pour les autres jeux de données](/jive/en/argus/guides/other-datasets-requirements/) pour plus de détails sur les jeux de données `Other`.
 4. Sélectionnez un `Type de sortie` parmi les options disponibles.
 5. Sélectionnez `Upload` et choisissez votre Fichier du jeu de données (Excel).
 6. Sélectionnez `Lancer la validation`. La validation s'exécute immédiatement et se termine généralement en moins d'une minute.

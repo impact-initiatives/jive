@@ -5,16 +5,16 @@ This guide explains how to upload a dataset for validation and interpret the res
 
 ## Before You Start
 ### The Dataset
-Your dataset file must be an Excel file (.xlsx) that contains the required sheets and columns. For programme datasets that are supported with their own schema see their [programme requirements](../../../resources/related-resources/). For other datasets see [Other dataset requirements](../../../argus/guides/other-datasets-requirements/).
+Your dataset file must be an Excel file (.xlsx) that contains the required sheets and columns. For programme datasets that are supported with their own schema see their [programme requirements](/jive/en/resources/related-resources/). For other datasets see [Other dataset requirements](/jive/en/argus/guides/other-datasets-requirements/).
 
 ### Validation Rules
-A searchable list of all the validation rules and their severities is availaible on the `Validation Rules` page. This is accessible on the `Hermes` sidebar navigation. It is also available [here](../../../argus/validators/).
+A searchable list of all the validation rules and their severities is availaible on the `Validation Rules` page. This is accessible on the `Hermes` sidebar navigation. It is also available [here](/jive/en/argus/validators/).
 
 ## Steps
 
 1. Open the `Validate a Dataset` page
 2. Select the required language in the sidebar. The page and any results will be displayed in this language, if available.
-3. Select a `Programme Type` from the available options. See [Other dataset requirements](../../../argus/guides/other-datasets-requirements/) for details on `Other` datasets.
+3. Select a `Programme Type` from the available options. See [Other dataset requirements](/jive/en/argus/guides/other-datasets-requirements/) for details on `Other` datasets.
 4. Select an `Output Type` from the available options.
 5. Select `Upload` and choose your Dataset File (Excel).
 6. Select `Run validation`. The validation runs immediately and typically completes in under a minute.

@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import rehypeMermaid from 'rehype-mermaid';
 import { unified } from '@astrojs/markdown-remark';
+import starlightLinksValidator from 'starlight-links-validator'
 
 const version = process.env.JIVE_VERSION?.trim();
 
@@ -27,6 +28,7 @@ export default defineConfig({
 	},
 	integrations: [
 		starlight({
+			plugins: [starlightLinksValidator()],
 			title: 'Jive Documentation',
 			favicon: '/images/JIVE_logo.svg',
 			social: [

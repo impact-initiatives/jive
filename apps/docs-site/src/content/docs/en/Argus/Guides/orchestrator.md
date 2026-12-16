@@ -65,14 +65,14 @@ The method returns `PipelineResponse` and includes:
    },
 ```
 
-See [validators](../building-validation-rules/) for details on `ValidatorResponse`
+See [validators](/jive/en/argus/guides/building-validation-rules/) for details on `ValidatorResponse`
 
 ## What the pipeline actually does
 
 The pipeline follows a series of steps.
 
 1. The dataset schema is loaded based on the `programme_type` and `output_type`. If a provided `programme_type` and `output_type` is not supported it falls back to the dynamic schema.
-2. The schema is validated. This checks that the schema does not contain duplicate sheets or columns. If there are any errors the process ends and returns the errors. See [loading Excel files](../loading-and-matching-excel-files/) for details on how dataset schemas are created.
+2. The schema is validated. This checks that the schema does not contain duplicate sheets or columns. If there are any errors the process ends and returns the errors. See [loading Excel files](/jive/en/argus/guides/loading-and-matching-excel-files/) for details on how dataset schemas are created.
 3. The excel file is loaded. See this for more details on this process. If there are any errors the process ends and returns the errors.
 4. If using a dynamically created schema, the process to create this is run.
 5. Each of the validation rules for the dataset is run. All validation responses are accumulated.

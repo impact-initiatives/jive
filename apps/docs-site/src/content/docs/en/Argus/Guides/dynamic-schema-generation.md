@@ -7,13 +7,13 @@ sidebar:
 
 This provides an overview of how a schema is dynamically generated for datasets that do not have a standardised schema.
 
-Many datasets are currently not standardised. This makes building a schema that integrates with Argus challenging. In order to do this certain assumptions need to be made on how the dataset is structured and what it contains. This has led to a [set of requirements](../other-datasets-requirements/) that datasets should follow to allow them to be processed by the validator. By using these requirements and analysing a dataset it is possible to dynamically build a schema.
+Many datasets are currently not standardised. This makes building a schema that integrates with Argus challenging. In order to do this certain assumptions need to be made on how the dataset is structured and what it contains. This has led to a [set of requirements](/jive/en/argus/guides/other-datasets-requirements/) that datasets should follow to allow them to be processed by the validator. By using these requirements and analysing a dataset it is possible to dynamically build a schema.
 
 This process also supports datasets with loops.
 
 ## Base Requirements
 
-Even though the schema is largely created dynamically there are still some sheets that are always assumed to be present. These are listed in [Other dataset requirements](../other-datasets-requirements/).
+Even though the schema is largely created dynamically there are still some sheets that are always assumed to be present. These are listed in [Other dataset requirements](/jive/en/argus/guides/other-datasets-requirements/).
 
 **Note**: check the [schema files](https://github.com/impact-initiatives/jive/tree/main/common/argus_schemas/other) to get the current implementation for the base sheets.
 
