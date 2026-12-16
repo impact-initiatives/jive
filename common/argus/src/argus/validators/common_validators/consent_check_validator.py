@@ -25,7 +25,26 @@ from ..helpers.schema_helpers import (
 
 class ConsentCheck(BaseValidator):
     """Checks that records in raw_data that did not provide consent are
-    not present in clean_data"""
+    not present in clean_data.
+
+    Expects process_values to be present for the `raw_data_sheet` schema sheet
+    in the `consent` column to store the values considered to be giving consent.
+
+    Docs Site Reference
+    ----------
+    Individual validator checks and severities:
+        `/Argus/Validators/Common/ConsentCheck.md`
+
+    Args
+    ----------
+    schema (BaseDatasetSchema): dataset schema
+    raw_data_sheet (str, optional):
+        schema raw_data sheet name. Defaults to 'raw_data'.
+    clean_data_sheet (str, optional):
+        shema clean_data sheet name. Defaults to 'clean_data'.
+    schema_consent_column (str, optional):
+        column in raw_data that gives consent value. Defaults to 'consent'.
+    """
 
     def __init__(
         self,
@@ -34,16 +53,6 @@ class ConsentCheck(BaseValidator):
         clean_data_sheet: str = "clean_data",
         schema_consent_column: str = "consent",
     ) -> None:
-        """
-        Args:
-            schema (BaseDatasetSchema): dataset schema
-            raw_data_sheet (str, optional): schema raw_data sheet name.
-                Defaults to 'raw_data'.
-            clean_data_sheet (str, optional): shema clean_data sheet name.
-                Defaults to 'clean_data'.
-            schema_consent_column (str, optional): column in raw_data that gives
-                consent value. Defaults to 'consent'.
-        """
         self.raw_data_sheet: str = raw_data_sheet
         self.clean_data_sheet: str = clean_data_sheet
         self.schema: BaseDatasetSchema = schema
@@ -57,14 +66,15 @@ class ConsentCheck(BaseValidator):
 
     @override
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
-        """Checks that records in raw_data that did not provide consent are
-        not present in clean_data.
-
-        Args:
-            data (ExcelLoaderData): data to be validated
+        """Run the validation against the loaded data.
 
         Returns:
-            List[ValidationResult]: List of validation errors.
+            List[ValidatorResponse]: List of validation errors.
+
+        Parameters
+        ----------
+        data (ExcelLoaderData): data to be validated
+
         """
         with self._validation() as response:
             results: list[ValidationResult] = []

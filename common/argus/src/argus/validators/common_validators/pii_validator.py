@@ -18,15 +18,34 @@ from ..helpers.options import PII_PATTERN_EXPRESSIONS, PII_PATTERNS, get_pii_col
 
 
 class PiiDataCheck(BaseValidator):
-    """Checks all the sheets for possible PII Data"""
+    """Checks all the sheets for possible PII Data.
+
+    Firstly, checks to see if any pii columns are present across relevant sheets.
+    Possible pii columns are currently stored in models/config.
+    Fuzzy matching is also optionally performed.
+
+    Secondly, performs regex matching on sheets for possible pii data.
+    Currently matching is fairly simple and limited to:
+    - emails
+    - possible phone numbers: must start with a 0 or +
+        and not be a decimal. This is a limited implementaion.
+
+    Docs Site Reference
+    ----------
+    Individual validator checks and severities:
+        `/Argus/Validators/Common/PiiDataCheck.md`
+
+    Args
+    ----------
+    schema (BaseDatasetSchema):
+        schema for the dataset
+    ignore_sheets (list[str] | None, optional):
+        List of schema sheets to ignore during. Defaults to "choices"
+        and "survey" if None is specefied.
+    """
 
     def __init__(self, schema: BaseDatasetSchema, ignore_sheets: list[str] | None = None):
-        """
-        Args:
-            schema (BaseDatasetSchema): dataset schema
-            ignore_sheets (list[str] | None, optional): List of schema sheets to ignore during.
-                Defaults to "choices" and "survey" if None is specefied.
-        """
+
         self.schema: BaseDatasetSchema = schema
         self.ignore_sheets: list[str] = (
             ignore_sheets
@@ -41,23 +60,14 @@ class PiiDataCheck(BaseValidator):
 
     @override
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
-        """This performs two sets of checks
-
-        First: checks to see if any pii columns are present across relevant sheets.
-            Possible pii columns are currently stored in models/config.
-            Fuzzy matching is also optionally performed.
-
-        Second: performs regex matching on sheets for possible pii data.
-            Currently matching is fairly simple and limited to:
-            - emails
-            - possible phone numbers: must start with a 0 or +
-                and not be a decimal. This is a limited implementaion.
-
-        Args:
-            data (ExcelLoaderData): data to be validated
+        """Run the validation against the loaded data.
 
         Returns:
-            List[ValidationResult]: List of validation errors.
+            List[ValidatorResponse]: List of validation errors.
+
+        Parameters
+        ----------
+        data (ExcelLoaderData): data to be validated
         """
         with self._validation() as response:
             results: list[ValidationResult] = []

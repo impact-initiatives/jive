@@ -10,6 +10,21 @@ from ..base import (
 
 
 class UnexpectedSheetsCheck(BaseValidator):
+    """Checks to see if there are any unexpected sheets
+    across a dataset.
+
+    Docs Site Reference
+    ----------
+    Individual validator checks and severities:
+        `/Argus/Validators/Common/UnexpectedSheetsCheck.md`
+
+    Args
+    ----------
+    schema (BaseDatasetSchema):
+        schema for the dataset
+
+    """
+
     @property
     @override
     def name(self) -> str:
@@ -17,14 +32,14 @@ class UnexpectedSheetsCheck(BaseValidator):
 
     @override
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
-        """Checks to see if there are any unexpected sheets
-        across a dataset.
-
-        Args:
-            data (ExcelLoaderData): data to be validated
+        """Run the validation against the loaded data.
 
         Returns:
-            List[ValidationResult]: List of validation errors.
+            List[ValidatorResponse]: List of validation errors.
+
+        Parameters
+        ----------
+        data (ExcelLoaderData): data to be validated
         """
         with self._validation() as response:
             results: list[ValidationResult] = []

@@ -26,12 +26,32 @@ class CleaningLogToCleanCheck(BaseValidator):
 
     After making sure that the required sheets and columns have been loaded and matched
     the process validates that all the items in a cleaning log are reflected in
-      the clean data.
+    the clean data.
 
-    The output includes:
-    - items in cleaning log that have multiple updates for the same question
-    - questions in cleaning log that are not present in clean_data
-    - items where there is a difference between cleaning_log and clean_data values
+    Docs Site Reference
+    ----------
+    Individual validator checks and severities:
+        `/Argus/Validators/Common/CleaningLogToCleanCheck.md`
+
+    Args
+    ----------
+    schema (BaseDatasetSchema):
+        Dataset schema for the target dataset.
+    clean_data_sheet (str, optional):
+        Name of the clean data sheet. Defaults to "clean_data"
+    cleaning_log_sheet (str, optional):
+        Name of the cleaning log sheet. Defaults to "cleaning_log".
+    cleaning_log_new_value_column (str, optional):
+        Name of the cleaning log column holding the new (cleaned) value. Defaults to "new_value".
+    cleaning_log_old_value_column (str, optional):
+        Name of the cleaning log column holding the original value. Defaults to "old_value".
+    cleaning_log_question_column (str, optional):
+        Name of the cleaning log column identifying the question (variable). Defaults to "variable".
+    cleaning_log_change_type_column (str, optional):
+        Name of the cleaning log column describing the change type; validated against the
+        ``cleaning_log_validation`` process value map. Defaults to "change_type".
+    exclude_id_values (list[str] | None, optional):
+        ID values filtered out of this check, e.g. ``["all"]``. Defaults to None.
 
     """
 
@@ -46,25 +66,7 @@ class CleaningLogToCleanCheck(BaseValidator):
         cleaning_log_change_type_column: str = "change_type",
         exclude_id_values: list[str] | None = None,
     ) -> None:
-        """Validates that the items in a cleaning log are reflected in the clean data
 
-        Args:
-            schema (BaseDatasetSchema): dataset schema for the dataset
-            clean_data_sheet (str, optional): name of the clean data sheet.
-                Defaults to 'clean_data'.
-            cleaning_log_sheet (str, optional): name of the cleaning log sheet.
-                Defaults to 'cleaning_log'.
-            cleaning_log_new_value_column (str, optional): name of the cleaning log
-                new value column. Defaults to 'new_value'.
-            cleaning_log_old_value_column (str, optional): name of the cleaning log
-                old value column. Defaults to 'old_value'.
-            cleaning_log_question_column (str, optional): name of the cleaning log
-                quesitons column. Defaults to 'question'.
-            cleaning_log_change_type_column (str, optional): name of the cleaning log
-                change_type column. Defaults to 'change_type'
-            exclude_id_values (list[str] | None): used to filter out questions from
-                this check. ie, when uuid == 'all'
-        """
         self.schema: BaseDatasetSchema = schema
         self.clean_data_sheet: str = clean_data_sheet
         self.cleaning_log_sheet: str = cleaning_log_sheet
@@ -86,23 +88,14 @@ class CleaningLogToCleanCheck(BaseValidator):
 
     @override
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
-        """This process validates the data in the cleaning log
-
-        After making sure that the required sheets and columns have been loaded
-        and matched the process validates that all the items in a cleaning log
-        are reflected in the clean data.
-
-
-        The output includes:
-        - items in cleaning log that have multiple updates for the same question
-        - questions in cleaning log that are not present in clean_data
-        - items where there is a difference between cleaning_log and clean_data values
-
-        Args:
-            data (ExcelLoaderData): data to be validated
+        """Run the validation against the loaded data.
 
         Returns:
-            List[ValidationResult]: List of validation errors.
+            List[ValidatorResponse]: List of validation errors.
+
+        Parameters
+        ----------
+        data (ExcelLoaderData): data to be validated
         """
         with self._validation() as response:
             results: list[ValidationResult] = []

@@ -17,6 +17,32 @@ from ..helpers.data_helpers import (
 
 
 class JMMIMebAnalysisCheck(BaseValidator):
+    """Validates the column names for JMMI meb_analysis sheets.
+
+    JMMI datasets have standardised naming conventions. This checks the follwoing rules:
+    - there are at least two columns ending in "_local_currency" and "usd_xrate_official"
+    - numeric variables should only end "_currency", "official","parallel", "year”
+        - also checks if there are non-numeric variables with these suffixes
+    - (not implemented yet) if there are any columns with "exchange_rate_buy_usd_" or
+    "exchange_rate_sell_usd_" in clean_data then meb should have columns with
+    usd_xrate_official and usd_xrate_parallel
+
+    Docs Site Reference
+    ----------
+    Individual validator checks and severities:
+        `/Argus/Validators/JMMI/JMMIMebAnalysisCheck.md`
+
+    Args
+    ----------
+    meb_analysis_sheet (str, optional):
+        Defaults to "meb_analysis".
+    clean_data_sheet (str, optional):
+        Defaults to "clean_data".
+    numeric_column_suffix_check_list (list[str] | None, optional):
+        Suffix used for numeric columns. Defaults to ["currency", "official", "parallel", "year"].
+
+    """
+
     def __init__(
         self,
         meb_analysis_sheet: str = "meb_analysis",
@@ -41,21 +67,14 @@ class JMMIMebAnalysisCheck(BaseValidator):
     def validate(
         self, data: ExcelLoaderData, **kwargs: str | int | float | Path
     ) -> ValidatorResponse:
-        """Validates the column names for JMMI meb_analysis sheets.
-
-        JMMI datasets have standardised naming conventions. This checks the follwoing rules:
-        - there are at least two columns ending in "_local_currency" and "usd_xrate_official"
-        - numeric variables should only end "_currency", "official","parallel", "year”
-            - also checks if there are non-numeric variables with these suffixes
-        - (not implemented yet) if there are any columns with "exchange_rate_buy_usd_" or
-        "exchange_rate_sell_usd_" in clean_data then meb should have columns with
-        usd_xrate_official and usd_xrate_parallel
-
-        Args:
-            data (ExcelLoaderData): data (ExcelLoaderData): data to be validated
+        """Run the validation against the loaded data.
 
         Returns:
-            list[ValidationResult]: a list of validation results
+            List[ValidatorResponse]: List of validation errors.
+
+        Parameters
+        ----------
+        data (ExcelLoaderData): data to be validated
         """
         with self._validation() as response:
             results: list[ValidationResult] = []

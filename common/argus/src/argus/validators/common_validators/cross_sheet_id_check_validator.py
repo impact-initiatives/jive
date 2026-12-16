@@ -22,6 +22,28 @@ from ..helpers.schema_helpers import get_schema_loaded_sheet
 
 
 class CrossSheetIdCheck(BaseValidator):
+    """Checks to see if ids from child sheet/s are present in a master/parent sheet
+
+    Docs Site Reference
+    ----------
+    Individual validator checks and severities:
+        `/Argus/Validators/Common/CrossSheetIdCheck.md`
+
+    Args
+    ----------
+    schema (BaseDatasetSchema): dataset schema
+    master_sheet (str, optional):
+        Sheet to make sure that child ids are in. Defaults to 'raw_data'.
+    child_sheets (List, optional):
+        Sheet/s to make sure that ids are in master_sheet.
+        Defaults to ['clean_data', 'deletion_log', 'cleaning_log']
+    is_in (bool, optional):
+        determins if the child ids should (true) or should not (false) be in the matser sheet
+    exclude_id_values (list[str] | None):
+        excludes uuid records from a child sheet from the checks. Currently used for filtering
+        out "all" from the cleaning log. Defaults to ["all"]
+    """
+
     def __init__(
         self,
         schema: BaseDatasetSchema,
@@ -30,20 +52,7 @@ class CrossSheetIdCheck(BaseValidator):
         is_in: bool = True,
         exclude_id_values: list[str] | None = None,
     ):
-        """Checks to see if ids from child sheet/s are present in a master/parent sheet
 
-        Args:
-            schema (BaseDatasetSchema): dataset schema
-            master_sheet (str, optional): Sheet to make sure that child ids are in.
-                Defaults to 'raw_data'.
-            child_sheets (List, optional): Sheet/s to make sure that ids are in
-                master_sheet. Defaults to ['clean_data', 'deletion_log', 'cleaning_log']
-            is_in (bool, optional): determins if the child ids should (true) or
-                should not (false) be in the matser sheet
-            exclude_id_values (list[str] | None): excludes uuid records from a child sheet from
-                the checks. Currently used for filtering out "all" from the cleaning log.
-                Defaults to ["all"]
-        """
         self.master_sheet: str = master_sheet
         self.child_sheets: list[str] = (
             child_sheets
@@ -64,17 +73,16 @@ class CrossSheetIdCheck(BaseValidator):
 
     @override
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
-        """Checks to see if ids from child sheet/s are present in a master/parent sheet
-
-            this process assumes that:
-                -if both sheets have a unique column then these should be compared
-                -if one sheet does not have a unique id column then a match is attempted
-                based on schema name.
-        Args:
-            data (ExcelLoaderData): data to be validated
+        """Run the validation against the loaded data.
 
         Returns:
-            List[ValidationResult]: List of validation errors.
+            List[ValidatorResponse]: List of validation errors.
+
+        Parameters
+        ----------
+        data (ExcelLoaderData): data to be validated
+
+
         """
         with self._validation() as response:
             results: list[ValidationResult] = []
@@ -87,8 +95,6 @@ class CrossSheetIdCheck(BaseValidator):
             else:
                 join_type = "semi"
                 issue_message = self.localise("cross_sheet_id_check_validator.id_check_isin.issue")
-
-            # join_type = "anti" if self.is_in else "semi"
 
             result, data_loaded_sheets = get_data_loaded_sheets(
                 data=data, sheet_names=[self.master_sheet]

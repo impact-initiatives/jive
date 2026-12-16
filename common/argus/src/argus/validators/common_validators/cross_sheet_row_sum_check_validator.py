@@ -18,6 +18,33 @@ from ..helpers.schema_helpers import get_schema_loaded_sheet
 
 
 class CrossSheetRowSumCheck(BaseValidator):
+    """
+    Checks to see if master_sheet rows equals the sum of child sheet rows
+
+    Note:
+    Using master_deletion_log can produce "incorrect" counts if there is only one deletion log
+    for multiple clean/raw sheets when a child record has been deleted
+    but the parent record was not deleted.
+
+    Ideally, each clean/raw data sheet will have its own deletion log.
+
+    Docs Site Reference
+    ----------
+    Individual validator checks and severities:
+        `/Argus/Validators/Common/CrossSheetRowSumCheck.md`
+
+    Args
+    ----------
+    master_sheet (str, optional):
+        Sheet to make sure that child ids are in. Defaults to 'raw_data'.
+    child_sheets (List, optional):
+        Sheet/s to make sure that ids are in master_sheet. Dont pass deletion log
+        here if processing loops. Defaults to ['clean_data', 'deletion_log'].
+    master_deletion_log (str, optional):
+        if loops are being processed, specify the deletion log here to make sure the
+        correct deletion count is used. Dont pass it as a child sheet in this case.
+    """
+
     def __init__(
         self,
         schema: BaseDatasetSchema,
@@ -25,26 +52,7 @@ class CrossSheetRowSumCheck(BaseValidator):
         child_sheets: list[str] | None = None,
         master_deletion_log: str | None = None,
     ):
-        """
-        Checks to see if master_sheet rows equals the sum of child sheet rows
 
-        Note:
-        Using master_deletion_log can produce "incorrect" counts if there is only one deletion log
-        for multiple clean/raw sheets when a child record has been deleted
-        but the parent record was not deleted.
-
-        Ideally, each clean/raw data sheet will have its own deletion log.
-
-        Args:
-            master_sheet (str, optional): Sheet to make sure that child ids are in.
-                Defaults to 'raw_data'.
-            child_sheets (List, optional): Sheet/s to make sure that ids are in
-                master_sheet. Dont pass deletion log here if processing loops.
-                Defaults to ['clean_data', 'deletion_log'].
-            master_deletion_log (str, optional): if loops are being processed,
-                specify the deletion log here to make sure the correct deletion count
-                 is used. Dont pass it as a child sheet in this case.
-        """
         self.schema: BaseDatasetSchema = schema
         self.master_sheet: str = master_sheet
         self.child_sheets: list[str] = (
@@ -59,13 +67,15 @@ class CrossSheetRowSumCheck(BaseValidator):
 
     @override
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
-        """Checks to see if master_sheet rows equals the sum of child sheet rows rows.
-
-        Args:
-            data (ExcelLoaderData): data to be validated
+        """Run the validation against the loaded data.
 
         Returns:
-            List[ValidationResult]: List of validation errors.
+            List[ValidatorResponse]: List of validation errors.
+
+        Parameters
+        ----------
+        data (ExcelLoaderData): data to be validated
+
         """
         with self._validation() as response:
             results: list[ValidationResult] = []

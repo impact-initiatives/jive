@@ -23,6 +23,43 @@ from ..helpers.skip_logic_parser import build_relevance_expression, get_all_refe
 
 
 class SkipLogicCheck(BaseValidator):
+    """Checks that clean_data columns/questions from the survey that contain skip logic
+    contain:
+    - no value when the question was skipped
+    - a value when the question was not skipped and marked as required.
+
+    This is done through converting kobo skip logic into polars expressions.
+
+    Limitations:
+    Support for cross sheet references is limited.
+    This process only supports column references that are on
+    a parent sheet (child referencing parent). If the reference is on a child sheet
+    (parent reference to child) or between child sheets then
+    any affected columns will produce a warning.
+
+    Docs Site Reference
+    ----------
+    Individual validator checks and severities:
+        `/Argus/Validators/Common/SkipLogicCheck.md`
+
+    Args
+    ----------
+    schema (BaseDatasetSchema): schema for the dataset
+    survey_sheet (str, optional):
+        name of the kobo survey sheet. Defaults to 'survey'.
+    survey_relevant_column (str, optional):
+        name of the relevant column in the kobo survey sheet. Defaults to 'relevant'.
+    survey_required_column: (str, optional):
+        name of the required column in the kobo survey sheet. Defaults to 'required'.
+    survey_name_column (str, optional):
+        name of the name column in the kobo survey sheet. Defaults to 'name'.
+    parent_sheet (str):
+        parent clean data sheet. Deffaults to 'clean_data'.
+    child_sheets (list[str] | None):
+        list of child clean data sheets to check, if any
+
+    """
+
     def __init__(
         self,
         schema: BaseDatasetSchema,
@@ -33,22 +70,7 @@ class SkipLogicCheck(BaseValidator):
         parent_sheet: str = "clean_data",
         child_sheets: list[str] | None = None,
     ) -> None:
-        """
 
-        Args:
-            schema (BaseDatasetSchema): dataset schema
-            survey_sheet (str, optional): name of the kobo survey sheet.
-                Defaults to 'survey'.
-            survey_relevant_column (str, optional): name of the relevant column in the
-                kobo survey sheet. Defaults to 'relevant'.
-            survey_required_column: (str, optional):  name of the required column in the
-                kobo survey sheet. Defaults to 'required'.
-            survey_name_column (str, optional): name of the name column in the
-                kobo survey sheet. Defaults to 'name'.
-            parent_sheet (str): parent clean data sheet. Deffaults to 'clean_data'.
-            child_sheets (list[str] | None): list of child clean data sheets to check, if any
-
-        """
         self.schema: BaseDatasetSchema = schema
         self.survey_sheet: str = survey_sheet
         self.survey_relevant_column: str = survey_relevant_column
@@ -64,22 +86,14 @@ class SkipLogicCheck(BaseValidator):
 
     @override
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
-        """Checks that clean_data columns/questions from the survey that contain skip logic
-        contain:
-        - no value when the question was skipped
-        - a value when the question was not skipped and marked as required.
-
-        This is done through converting kobo skip logic into polars expressions.
-
-        Limitations:
-        Support for cross sheet references is limited.
-        This process only supports column references that are on
-        a parent sheet (child referencing parent). If the reference is on a child sheet
-        (parent reference to child) or between child sheets then
-        any affected columns will produce a warning.
+        """Run the validation against the loaded data.
 
         Returns:
-            list[ValidationResult]: a list of validation results, if any
+            List[ValidatorResponse]: List of validation errors.
+
+        Parameters
+        ----------
+        data (ExcelLoaderData): data to be validated
         """
         with self._validation() as response:
             results: list[ValidationResult] = []

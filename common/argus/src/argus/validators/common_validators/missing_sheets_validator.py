@@ -14,6 +14,20 @@ from ..base import (
 
 
 class MissingSheetsCheck(BaseValidator):
+    """Checks to see if any expected sheets are missing
+    across a dataset.
+
+    Docs Site Reference
+    ----------
+    Individual validator checks and severities:
+        `/Argus/Validators/Common/MissingSheetsCheck.md`
+
+    Args
+    ----------
+    schema (BaseDatasetSchema):
+        Dataset schema for the target dataset.
+    """
+
     @property
     @override
     def name(self) -> str:
@@ -24,14 +38,15 @@ class MissingSheetsCheck(BaseValidator):
 
     @override
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
-        """Checks to see if any expected sheets are missing
-        across a dataset.
-
-        Args:
-            data (ExcelLoaderData): data to be validated
+        """Run the validation against the loaded data.
 
         Returns:
-            List[ValidationResult]: List of validation errors.
+            List[ValidatorResponse]: List of validation errors.
+
+        Parameters
+        ----------
+        data (ExcelLoaderData): data to be validated
+
         """
         with self._validation() as response:
             results: list[ValidationResult] = []

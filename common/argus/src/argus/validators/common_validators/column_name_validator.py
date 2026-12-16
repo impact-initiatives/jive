@@ -14,14 +14,29 @@ from ..helpers.options import COLUMN_NAME_VALIDATOR_PATTERN
 
 
 class ColumnNameCheck(BaseValidator):
-    """Check column names are variables instead of labels."""
+    """Check column names are variables instead of labels.
+
+    This is done through regex matching that checks if there
+    are any characters other than:
+    - A-Z
+    - a-z
+    - 0-9
+    - . or _ or - or / or \\
+
+    Docs Site Reference
+    ----------
+    Individual validator checks and severities:
+        `/Argus/Validators/Common/ColumnNameCheck.md`
+
+    Args
+    ----------
+    ignore_sheets (list[str] | None, optional): 
+        List of schema sheets to ignore. Defaults to "choices" and "survey" if None is specefied.
+
+    """
 
     def __init__(self, ignore_sheets: list[str] | None = None):
-        """
-        Args:
-            ignore_sheets (list[str] | None, optional): List of schema sheets to ignore during.
-                Defaults to "choices" and "survey" if None is specefied.
-        """
+
         self.ignore_sheets: list[str] = (
             ignore_sheets
             if ignore_sheets is not None
@@ -35,20 +50,15 @@ class ColumnNameCheck(BaseValidator):
 
     @override
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
-        """Check column names are variables instead of labels.
-
-        This is done through regex matching that checks if there
-        are any characters other than:
-        - A-Z
-        - a-z
-        - 0-9
-        - . or _ or - or / or \\
-
-        Args:
-            data (ExcelLoaderData): data to be validated
+        """Run the validation against the loaded data.
 
         Returns:
-            List[ValidationResult]: list of validation errors
+            List[ValidatorResponse]: List of validation errors.
+
+        Parameters
+        ----------
+        data (ExcelLoaderData): data to be validated
+
         """
         with self._validation() as response:
             results: list[ValidationResult] = []

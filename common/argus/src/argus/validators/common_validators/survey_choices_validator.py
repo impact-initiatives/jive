@@ -24,6 +24,45 @@ from ..helpers.expression_builder import normalise_list
 class SurveyChoicesCheck(BaseValidator):
     """Checks that clean_data values are valid when they come from
     kobo select_one or select_multiple quesitons.
+
+    This process:
+    -performs prevalidation to make sure expected sheets, columns etc
+        are present
+    - performs some transformations on the kobo questions and choices
+    - for each check_sheet, gets the relevant questions, builds an
+        expression to check for valid values and records invalid values.
+    - the process to build an expression is slightly different for
+        select_one and select_multiple as they have to handle
+        spaces in values differntly. see comments in the code for details.
+
+
+    Docs Site Reference
+    ----------
+    Individual validator checks and severities:
+        `/Argus/Validators/Common/SurveyChoicesCheck.md`
+
+    Args
+    ----------
+    schema (BaseDatasetSchema):
+        schema for the dataset
+    survey_sheet (str, optional):
+        name of the kobo survey sheet in excel. Defaults to 'survey'.
+    survey_type_column (str, optional):
+        name of the type column in the kobo survey sheet. Defaults to 'type'.
+    survey_name_column (str, optional):
+        name of the name column in the kobo survey sheet. Defaults to 'name'.
+    choices_sheet (str, optional):
+        name of the kobo choices sheet in excel. Defaults to 'choices'.
+    choices_name_column (str, optional):
+        name of the name column in the kobo choices sheet. Defaults to 'name'.
+    choices_list_name_column (str, optional):
+        name of the list_name column in the kobo choices sheet. Defaults to 'list_name'.
+    check_sheets (List, optional):
+        schema sheet names to check. Defaults to ['clean_data'].
+    select_multiple_value_separator (str, optional):
+        select_multiple value separator. Defaults to ' '.
+
+
     """
 
     def __init__(
@@ -38,27 +77,7 @@ class SurveyChoicesCheck(BaseValidator):
         check_sheets: list[str] | None = None,
         select_multiple_value_separator: str = " ",
     ) -> None:
-        """
 
-        Args:
-            schema (BaseDatasetSchema): dataset schema
-            survey_sheet (str, optional): name of the kobo survey sheet in excel.
-                Defaults to 'survey'.
-            survey_type_column (str, optional): name of the type column in the
-                kobo survey sheet. Defaults to 'type'.
-            survey_name_column (str, optional): name of the name column in the
-                kobo survey sheet. Defaults to 'name'.
-            choices_sheet (str, optional): name of the kobo choices sheet in excel.
-                Defaults to 'choices'.
-            choices_name_column (str, optional): name of the name column in the
-                kobo choices sheet. Defaults to 'name'.
-            choices_list_name_column (str, optional): name of the list_name column in
-                the kobo choices sheet. Defaults to 'list_name'.
-            check_sheets (List, optional): schema sheet names to check.
-                Defaults to ['clean_data'].
-            select_multiple_value_separator (str, optional): select_multiple value
-                separator. Defaults to ' '.
-        """
         self.schema: BaseDatasetSchema = schema
         self.survey_sheet: str = survey_sheet
         self.check_sheets: list[str] = check_sheets if check_sheets is not None else ["clean_data"]
@@ -77,24 +96,14 @@ class SurveyChoicesCheck(BaseValidator):
 
     @override
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
-        """Checks that clean_data values are valid when they come from
-        kobo select_one or select_multiple questions.
+        """Run the validation against the loaded data.
 
-            This process:
-                -performs prevalidation to make sure expected sheets, columns etc
-                    are present
-                - performs some transformations on the kobo questions and choices
-                - for each check_sheet, gets the relevant questions, builds an
-                    expression to check for valid values and records invalid values.
-                - the process to build an expression is slightly different for
-                    select_one and select_multiple as they have to handle
-                    spaces in values differntly. see comments in the code for details.
+        Returns:
+            List[ValidatorResponse]: List of validation errors.
 
-            Args:
-                data (ExcelLoaderData): excel data to validate
-
-            Returns:
-                List[ValidationResult]: list of validation errors
+        Parameters
+        ----------
+        data (ExcelLoaderData): data to be validated
         """
 
         # add issue text

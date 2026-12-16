@@ -33,12 +33,62 @@ class ColumnParts:
 
 
 class JMMIColumnNameCheck(BaseValidator):
+    """Validates column names for jmmi datasets.
+
+    JMMI datasets have standardised naming conventions.
+
+    This process attempts to spit a column into its respective parts. Eg:
+
+    bean_wholesale_stock_duration_days_item
+    item: bean_wholesale > column_variable_prefix
+    column name: stock_duration_days_item > column_variable
+
+    SSD_groundnut_stock_duration_unit_so
+    prefix: SSD > country_code
+    suffix: so > suffix
+    item: bean_wholesale > column_variable_prefix
+    column name: stock_duration_days_item > column_variable
+
+    shop_availability_item.maize_grain
+    column name: shop_availability_item > column_variable
+    item: maize_grain > post_suffix > column_variable_prefix
+
+    Using these parts the follwoing rules are checked:
+    - country specific variables  have an appropriate prefix (country_code)
+    - country specific variables have an appropriate suffix (suffix)
+    - items should be in the goods dictionary (column_variable_prefix)
+    - non country specific variables should be in the column name dictionary (column_variable)
+    - country specific variables are not standardisable
+        (column_variable_prefix + column_variable)
+
+    All of these checks assume the word "item" is in the column name.
+
+    also checking:
+    - certain columns are removed from the dataset (columns_to_remove)
+
+    Docs Site Reference
+    ----------
+    Individual validator checks and severities:
+        `/Argus/Validators/JMMI/JMMIColumnNameCheck.md`
+
+    Args
+    ----------
+    clean_data_sheet (str, optional):
+        Defaults to "clean_data".
+    raw_data_sheet (str, optional):
+        Defaults to "raw_data".
+    country_column (str, optional):
+        Defaults to "country".
+
+    """
+
     def __init__(
         self,
         clean_data_sheet: str = "clean_data",
         raw_data_sheet: str = "raw_data",
         country_column: str = "country",
     ):
+
         self.clean_data_sheet: str = clean_data_sheet
         self.raw_data_sheet: str = raw_data_sheet
         self.country_column: str = country_column
@@ -58,44 +108,14 @@ class JMMIColumnNameCheck(BaseValidator):
     def validate(
         self, data: ExcelLoaderData, **kwargs: str | int | float | Path
     ) -> ValidatorResponse:
-        """Validates column names for jmmi datasets.
-
-        JMMI datasets have standardised naming conventions.
-
-        This process attempts to spit a column into its respective parts. Eg:
-
-        bean_wholesale_stock_duration_days_item
-        item: bean_wholesale > column_variable_prefix
-        column name: stock_duration_days_item > column_variable
-
-        SSD_groundnut_stock_duration_unit_so
-        prefix: SSD > country_code
-        suffix: so > suffix
-        item: bean_wholesale > column_variable_prefix
-        column name: stock_duration_days_item > column_variable
-
-        shop_availability_item.maize_grain
-        column name: shop_availability_item > column_variable
-        item: maize_grain > post_suffix > column_variable_prefix
-
-        Using these parts the follwoing rules are checked:
-        - country specific variables  have an appropriate prefix (country_code)
-        - country specific variables have an appropriate suffix (suffix)
-        - items should be in the goods dictionary (column_variable_prefix)
-        - non country specific variables should be in the column name dictionary (column_variable)
-        - country specific variables are not standardisable
-            (column_variable_prefix + column_variable)
-
-        All of these checks assume the word "item" is in the column name.
-
-        also checking:
-        - certain columns are removed from the dataset (columns_to_remove)
-
-        Args:
-            data (ExcelLoaderData): data (ExcelLoaderData): data to be validated
+        """Run the validation against the loaded data.
 
         Returns:
-            list[ValidationResult]: a list of validation results
+            List[ValidatorResponse]: List of validation errors.
+
+        Parameters
+        ----------
+        data (ExcelLoaderData): data to be validated
         """
         with self._validation() as response:
             results: list[ValidationResult] = []

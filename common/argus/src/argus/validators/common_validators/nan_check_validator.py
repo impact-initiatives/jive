@@ -20,15 +20,21 @@ class NaNDataCheck(BaseValidator):
     """Checks columns for invalid numeric values like NaN and -999.
     Invalid values are stored in the config file.
 
+    Docs Site Reference
+    ----------
+    Individual validator checks and severities:
+        `/Argus/Validators/Common/NaNDataCheck.md`
+
+    Args
+    ----------
+    schema (BaseDatasetSchema):
+        schema for the dataset
+    sheets (List[str], optional):
+        list of sheets to be checked. Defaults to ['clean_data'].
+
     """
 
     def __init__(self, schema: BaseDatasetSchema, check_sheets: list[str] | None = None) -> None:
-        """
-        Args:
-            schema (BaseDatasetSchema): schema for the dataset
-            sheets (List[str], optional): list of sheets to be checked.
-                Defaults to ['clean_data'].
-        """
         self.check_sheets: list[str] = check_sheets if check_sheets is not None else ["clean_data"]
         self.schema: BaseDatasetSchema = schema
 
@@ -39,13 +45,14 @@ class NaNDataCheck(BaseValidator):
 
     @override
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
-        """Checks columns for invalid numeric values like NaN and -999.
-
-        Args:
-            data (ExcelLoaderData): data to be validated
+        """Run the validation against the loaded data.
 
         Returns:
-            List[ValidationResult]: List of validation errors.
+            List[ValidatorResponse]: List of validation errors.
+
+        Parameters
+        ----------
+        data (ExcelLoaderData): data to be validated
         """
         with self._validation() as response:
             results: list[ValidationResult] = []

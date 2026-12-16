@@ -17,6 +17,20 @@ from ..helpers.data_helpers import get_data_loaded_columns, get_data_loaded_shee
 
 
 class MandatoryColumnsCheck(BaseValidator):
+    """Checks to see if any expected mandatory columns are missing
+    across relevant sheets. Also checks if unique columns are missing.
+
+    Docs Site Reference
+    ----------
+    Individual validator checks and severities:
+        `/Argus/Validators/Common/MandatoryColumnsCheck.md`
+
+    Args
+    ----------
+    schema (BaseDatasetSchema):
+        Dataset schema for the target dataset.
+    """
+
     @property
     @override
     def name(self) -> str:
@@ -27,16 +41,15 @@ class MandatoryColumnsCheck(BaseValidator):
 
     @override
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
-        """Checks to see if any expected mandatory columns are missing
-        across relevant sheets.
-
-        Also checks if unique columns are missing.
-
-        Args:
-            data (ExcelLoaderData): data to be validated
+        """Run the validation against the loaded data.
 
         Returns:
-            List[ValidationResult]: List of validation errors.
+            List[ValidatorResponse]: List of validation errors.
+
+        Parameters
+        ----------
+        data (ExcelLoaderData): data to be validated
+
         """
 
         def _get_loaded_columns(schema_columns: list[SchemaColumnMap], loaded_sheet: DataSheetMap):

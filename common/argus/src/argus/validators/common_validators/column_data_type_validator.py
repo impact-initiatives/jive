@@ -27,6 +27,29 @@ from ..helpers.schema_helpers import (
 class DataTypeCheck(BaseValidator):
     """Checks that columns and column values are the correct datatype
     based on the kobo survey.
+
+    Currently checking numeric and temporal columns.
+
+    Expects process_values to be present for the `survey` schema sheet
+    in the `type` column to store both the numeric and temporal datatype names
+    found in the `survey` type column
+
+    Docs Site Reference
+    ----------
+    Individual validator checks and severities:
+        `/Argus/Validators/Common/DataTypeCheck.md`
+
+    Args
+    ----------
+    schema (BaseDatasetSchema): dataset schema
+    survey_sheet (str, optional):
+        name of the kobo survey sheet in excel. Defaults to 'survey'.
+    survey_type_column (str, optional):
+        name of the type column in the kobo survey sheet. Defaults to 'type'.
+    survey_name_column (str, optional):
+        name of the name column in the kobo survey sheet. Defaults to 'name'.
+    check_sheets (list[str] | None, optional):
+        schema sheet names to check. Defaults to None.
     """
 
     def __init__(
@@ -37,19 +60,7 @@ class DataTypeCheck(BaseValidator):
         survey_name_column: str = "name",
         check_sheets: list[str] | None = None,
     ) -> None:
-        """
 
-        Args:
-            schema (BaseDatasetSchema): dataset schema
-            survey_sheet (str, optional): name of the kobo survey sheet in excel.
-                Defaults to 'survey'.
-            survey_type_column (str, optional): name of the type column in the
-                kobo survey sheet. Defaults to 'type'.
-            survey_name_column (str, optional): name of the name column in the
-                kobo survey sheet. Defaults to 'name'.
-            check_sheets (List, optional): schema sheet names to check.
-                Defaults to ['clean_data'].
-        """
         self.survey_sheet: str = survey_sheet
         self.check_sheets: list[str] = check_sheets if check_sheets is not None else ["clean_data"]
         self.survey_type_column: str = survey_type_column
@@ -65,25 +76,15 @@ class DataTypeCheck(BaseValidator):
 
     @override
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
-        """Checks that columns and column values are the correct datatype
-        based on the kobo survey.
-
-        Currently checking numeric and temporal columns.
-
-        Expects process_values to be present for the kobo_survey schema sheet
-        in the type column to store both the numeric and temporal datatype names
-        found in the kobo_survey type column
-
-        if a column is the correct data type then its safe to assume that
-        all the values are the correct datatype
-
-        if the column is the incorrect data type then the values are checked.
-
-        Args:
-            data (ExcelLoaderData): excel data to validate
+        """Run the validation against the loaded data.
 
         Returns:
-            List[ValidationResult]: list of validation errors
+            List[ValidatorResponse]: List of validation errors.
+
+        Parameters
+        ----------
+        data (ExcelLoaderData): data to be validated
+
         """
         with self._validation() as response:
             results: list[ValidationResult] = []
