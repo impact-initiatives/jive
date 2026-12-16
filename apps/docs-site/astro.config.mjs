@@ -4,8 +4,6 @@ import rehypeMermaid from 'rehype-mermaid';
 import { unified } from '@astrojs/markdown-remark';
 import starlightLinksValidator from 'starlight-links-validator'
 
-const version = process.env.JIVE_VERSION?.trim();
-
 export default defineConfig({
 	site: 'https://impact-initiatives.github.io/',
 	base: '/jive',
