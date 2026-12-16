@@ -1,9 +1,11 @@
 ---
 title: "About Argus"
 description: "Argus is a Python framework for reviewing and validating Excel-based datasets against defined schemas and validation rules."
+sidebar:
+  order: 1
 ---
 
-Argus is a python framework reviewing and validating different Excel based datasets. This is performed through the construction of a dataset schema and specifying a list of validation rules that are required to be run against the data.
+Argus is a python framework for reviewing and validating different Excel based datasets. This is performed through the construction of a dataset schema and specifying a list of validation rules that are required to be run against the data.
 
 It provides a standardised and rapid data validation pipeline. Datasets are automatically assessed against strict organisational minimum standards (schemas) 
 when they are uploaded, delivering feedback to the user without any manual intervention.
@@ -21,7 +23,7 @@ It defines:
 - Which **sheets** must be present, which are optional, and which should exist but don't need to be analysed
 - Which **columns** are required in each sheet
 - Accepted **alternative names** for sheets and columns (to handle naming variations across countries or teams)
-- Whether a column should contain **unique values**
+- Whether a column should contain **unique values** or allow **empty values**
 - Special values used by certain checks — for example, which values in the consent column count as "consent given"
 
 
@@ -50,4 +52,4 @@ This separation is intentional. It means:
 
 ## Contributing and Deployment
 For build, deployment, and contribution instructions, see the [project readme](https://github.com/impact-initiatives/jive/blob/main/common/argus/),
-or browse the `Guides` section for a higher-level overview.
+or browse the `Guides` section for a higher-level component overview.

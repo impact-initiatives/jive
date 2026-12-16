@@ -5,11 +5,11 @@ description: "Documentation for JIVE, the tooling for RQA dataset review and val
 
 JIVE provides tools used to review and validate datasets against RQA minimum standards.
 
-**To validate a dataset**, open `Hermes`: upload your Excel file, run the validation, and review the results. Start with [How to validate a dataset](./hermes/guides/how-to-validate-a-dataset/).
+**To validate a dataset**, open `Hermes`: upload your Excel file, run the validation and review the results. Start with [How to validate a dataset](./hermes/guides/how-to-validate-a-dataset/).
 
 ## Hermes
 
-A multilingual web application for running Argus validations on an ad-hoc basis, before submitting a dataset to RQA for formal review. → [Hermes](./hermes/)
+A multilingual web application for running Argus validations on an ad-hoc basis before submitting a dataset to RQA for formal review. → [Hermes](./hermes/)
 
 ## Argus
 
@@ -17,7 +17,7 @@ A Python framework that reviews and validates Excel-based datasets against RQA m
 
 ## About this project
 
-JIVE is a monorepo holding a collection of components for automating the RQA dataset review and validation process. This documentation covers only the components users interact with directly; the full collection is on the [GitHub project page](https://github.com/impact-initiatives/jive).
+JIVE is a monorepo holding a collection of components for automating parts of the RQA dataset review and validation process. This documentation covers only the components users interact with directly; for more details see the [GitHub project page](https://github.com/impact-initiatives/jive).
 
 ## Issues and Feedback
 

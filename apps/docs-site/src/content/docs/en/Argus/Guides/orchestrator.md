@@ -1,6 +1,8 @@
 ---
 title: "Orchestrator"
 description: "This provides an overview of how the Orchestrator processes an excel file and performs the required validation rules as part of a validation pipeline."
+sidebar:
+  order: 3
 ---
 
 This provides an overview of how the Orchestrator processes an excel file and performs the required validation rules as part of a validation pipeline.

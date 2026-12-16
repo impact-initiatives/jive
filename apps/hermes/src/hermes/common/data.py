@@ -170,11 +170,20 @@ def get_result_items(
             yield result.severity, validator, result
 
 
-def get_validator_messages(validator: ValidatorResponse) -> list[str]:
+def get_validator_messages(
+    validator: ValidatorResponse, severity_filter: list[SeverityLevel] | None = None
+) -> list[str]:
     """Gets all validator response messages from details."""
     messages: list[str] = []
     for result in validator.details:
-        if result.message and result.message not in messages:
+        if (
+            result.message
+            and result.message not in messages
+            and (
+                (severity_filter is not None and result.severity in severity_filter)
+                or severity_filter is None
+            )
+        ):
             messages.append(result.message)
     return messages
 

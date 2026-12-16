@@ -62,7 +62,9 @@ def render_critical_issues(results: PipelineResponse) -> None:
         result_name = validator.result
         if result_name not in entry.results:
             entry.results.append(result_name)
-        for message in get_validator_messages(validator):
+        for message in get_validator_messages(
+            validator, [SeverityLevel.ADMIN_ERROR, SeverityLevel.ERROR]
+        ):
             if message not in entry.messages:
                 entry.messages.append(message)
 

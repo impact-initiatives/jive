@@ -1,6 +1,8 @@
 ---
 title: "Datasets and Schemas"
 description: "This guide provides an overview on how to create and manage datasets and schemas used as part of the Argus data validation process."
+sidebar:
+  order: 1
 ---
 
 This guide provides an overview on how to create and manage datasets and schemas used as part of the Argus data validation process.

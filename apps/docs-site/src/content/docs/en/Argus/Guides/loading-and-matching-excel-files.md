@@ -1,6 +1,8 @@
 ---
 title: "Loading and Matching Excel Files"
 description: "This is an overview of how excel files are loaded and matched to a dataset schema in Argus."
+sidebar:
+  order: 2
 ---
 
 This is an overview of how excel files are loaded and matched to a dataset schema in Argus.

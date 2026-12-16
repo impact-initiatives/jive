@@ -1,6 +1,8 @@
 ---
 title: "Requirements for \"Other\" Datasets"
-description: "When Argus does not have a schema for a particular programme, it attempts to build one dynamically. For this to work the dataset must stil follow a set…"
+description: "When Argus does not have a schema for a particular programme, it attempts to build one dynamically."
+sidebar:
+  order: 5 
 ---
 
 When `Argus` does not have a schema for a particular programme, it attempts to build one dynamically. For this to work the dataset must stil follow a set of requirements around sheet and column names and what sheets and columns are required.
