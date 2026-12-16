@@ -91,11 +91,7 @@ class CleaningLogToCleanCheck(BaseValidator):
         """Run the validation against the loaded data.
 
         Returns:
-            List[ValidatorResponse]: List of validation errors.
-
-        Parameters
-        ----------
-        data (ExcelLoaderData): data to be validated
+            List[ValidationResult]: List of validation errors.
         """
         with self._validation() as response:
             results: list[ValidationResult] = []

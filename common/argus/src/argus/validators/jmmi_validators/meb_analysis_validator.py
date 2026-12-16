@@ -72,7 +72,7 @@ class JMMIMebAnalysisCheck(BaseValidator):
         Returns:
             List[ValidatorResponse]: List of validation errors.
 
-        Parameters
+        Args
         ----------
         data (ExcelLoaderData): data to be validated
         """
