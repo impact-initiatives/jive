@@ -1,3 +1,5 @@
+"""Functions for interacting with the loaded excel data."""
+
 import polars as pl
 
 from argus.i18n import localise

@@ -38,6 +38,7 @@ class DynamicDataset(BaseDataset):
     - possible parent/child clean_data sheets
     - possible parent/child raw_data sheets
     - possible parent/child cleaning_log sheets
+    - possible parent/child deletion_log sheets
     - other non standardised datasets
 
     Some sheets/columns that are always expected are still specified
@@ -54,12 +55,9 @@ class DynamicDataset(BaseDataset):
 
     Docs Site Reference:
         Process overview and requirements:
-            `/Argus/Guides/dynamic-schema-generation.md`
-            `/Argus/Guides/other-datasets-requirements.md`
+        - `/Argus/Guides/dynamic-schema-generation.md`
+        - `/Argus/Guides/other-datasets-requirements.md`
 
-    TODO
-        - produce warning/error when there are clean and raw data sheets
-        that are not matched (when clean AND raw data sheets are found)
 
     Args:
             schema_path (Path | str): Path of the schema yaml file
@@ -232,6 +230,7 @@ class DynamicDataset(BaseDataset):
         - identify the type of sheet based on simple name matching. eg log, raw, clean
         - find a unique id column for the sheet, except cleaning log sheets
         - trys to link cleaning log sheets to clean data sheets
+        - trys to link deletion log sheets to raw data sheets
         - link parent and child sheets if there are loops
         - link raw data sheets to clean data sheets
 

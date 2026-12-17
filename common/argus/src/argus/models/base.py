@@ -2,12 +2,12 @@
 Class config for schema objects.
 
 Docs Site Reference:
-    Process overview :
-        `/Argus/Guides/datasets-and-schemas.md`
+    `/Argus/Guides/datasets-and-schemas.md`
 """
 
 from dataclasses import dataclass, field
 from enum import StrEnum, auto
+from typing import Self
 
 import polars as pl
 from pydantic import BaseModel, Field, model_validator
@@ -30,14 +30,16 @@ class DynamicSheetMatching:
     sheets during dynamic schema generation.
 
     parent_sheet, parent_linking_column for linking:
-        - deletion log to raw
-        - cleaning log to clean
-        - repeat group to parent
+    - deletion log to raw
+    - cleaning log to clean
+    - repeat group to parent
+
     linked_sheet for linking:
-        - raw and clean sheets
+    - raw and clean sheets
+
     linked_log for linking:
-        - raw to deletion log
-        - clean to cleaning log
+    - raw to deletion log
+    - clean to cleaning log
     """
 
     data: pl.DataFrame
@@ -87,7 +89,8 @@ class SchemaColumnMap(BaseModel):
         """returns a unique list of column names and alternate names"""
         return add_to_list(self.standard_name, self.alternate_names)
 
-    def get_process_values(self, process_name: str):
+    def get_process_values(self, process_name: str) -> ProcessValueMap | None:
+        """Gets process values for a process name"""
         for item in self.process_values:
             if item.process_name == process_name:
                 return item
@@ -123,7 +126,8 @@ class SchemaSheetMap(BaseModel):
     linked_log: str | None = None
 
     @model_validator(mode="after")
-    def lowercase_all(self):
+    def lowercase_all(self) -> Self:
+        """Converts all the names and terms to lowercase"""
         self.standard_name = self.standard_name.lower()
         self.alternate_names = [name.lower() for name in self.alternate_names]
         self.matching_term = self.matching_term.lower() if self.matching_term is not None else None

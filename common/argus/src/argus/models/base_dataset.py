@@ -24,6 +24,12 @@ from .resolver import ResolveDataset
 
 
 class BaseDataset:
+    """Base dataset used to hold all information required to process a dataset.
+    This includes:
+    - The dataset schema
+    - The validation rules to be run against the data
+    - The loaded excel data"""
+
     def __init__(self, schema_path: Path | str, validator_path: Path | str) -> None:
         self.schema_path: Path | str = schema_path
         self.validator_path: Path | str = validator_path
@@ -43,7 +49,7 @@ class BaseDataset:
     def process_data(self, **kwargs: int | str | float | Path) -> list[ValidationResult]:
         return []
 
-    def build_validators(self):
+    def build_validators(self) -> None:
         """
         Build all the sheet specific common validators.
         This assumes all the relationships are properly defined
@@ -203,7 +209,7 @@ class BaseDataset:
             elif sheet.classification == SheetClassification.UNKNOWN:
                 self.sorted_sheets.unknown_sheets.append(sheet.standard_name)
 
-    def validate_schema_links(self):
+    def validate_schema_links(self) -> list[ValidationResult]:
         """Checks all the sheet linkages in the schema to make
         sure they are all defined properly. It currently only checks
         that there is a link when there should be one.
@@ -217,7 +223,8 @@ class BaseDataset:
         Note: build_validators should be called before this is used
         as this step assumes that _sort_sheets has already been run.
 
-        Returns any unexpected/missing links as errors.
+        Returns:
+            Any unexpected/missing links as errors.
         """
         results: list[ValidationResult] = []
 

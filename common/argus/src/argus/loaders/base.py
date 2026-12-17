@@ -5,12 +5,16 @@ import polars as pl
 
 @dataclass(slots=True)
 class DataColumnMap:
+    """Maps a schema column to an excel column"""
+
     schema_column_name: str
     data_column_name: str
 
 
 @dataclass(slots=True)
 class DataSheetMap:
+    """Maps a schema sheet to an excel sheet"""
+
     schema_sheet_name: str
     data_sheet_name: str
     data: pl.DataFrame = field(default_factory=pl.DataFrame)

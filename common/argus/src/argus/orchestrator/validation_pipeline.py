@@ -109,8 +109,8 @@ class ValidationPipeline:
         """Run the validation process
 
         Docs Site Reference:
-        Process overview :
-            `/Argus/Guides/orchestrator.md`
+            Process overview:
+            - `/Argus/Guides/orchestrator.md`
 
         Args:
             filepath (ExcelSource): The excel file source.

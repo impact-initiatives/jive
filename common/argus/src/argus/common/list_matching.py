@@ -1,3 +1,5 @@
+"""Common list functions"""
+
 from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any
@@ -160,7 +162,8 @@ def add_to_list(item: str | None, target: list[str] | None) -> list[str]:
     return unique_list(combined_list)
 
 
-def combine_lists(source: list[str] | set[str], target: list[str] | set[str]):
+def combine_lists(source: list[str] | set[str], target: list[str] | set[str]) -> set[str]:
+    """Combines two lists to create a combined unique list"""
     return set(source).union(target)
 
 

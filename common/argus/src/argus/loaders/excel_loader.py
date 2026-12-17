@@ -13,6 +13,7 @@ from .base import (
 from .base_excel_loader import BaseExcelLoader
 
 ExcelSource = Path | str | BinaryIO | bytes
+"""Types of sources allowed for excel files."""
 
 
 class ExcelLoader(BaseExcelLoader):
@@ -64,8 +65,8 @@ class ExcelLoader(BaseExcelLoader):
             filepath (ExcelSource): Source for the excel data.
             load_all_sheets (bool): loaded all unmapped sheets. used for dynamic
                 schema generation. Defaults to 'False'
+
         Returns:
-            tuple[ExcelLoaderData,  List[ValidationResult]]:
             class that contains the loaded and mapped data, sheets, columns.
             list of validation warnings
 

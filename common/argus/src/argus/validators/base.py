@@ -10,6 +10,8 @@ from argus.i18n import localise
 
 
 class SeverityLevel(StrEnum):
+    """Severity levels returned by a validation process check"""
+
     INFO = auto()
     WARNING = auto()
     ERROR = auto()
@@ -19,15 +21,24 @@ class SeverityLevel(StrEnum):
 
 
 class ValidatorResult(StrEnum):
+    """Overall result of a validation process"""
+
     MISSING_COMPONENTS = auto()
+    """Validation rule could not find components required to run the rule"""
     RUN_SUCCESSFULLY = auto()
+    """Validation rule completed with warnings/errors"""
     PASSED = auto()
+    """Validation rule completed without warnings/errors"""
     PENDING = auto()
+    """Initial default value. Should not be returned"""
     ORCHESTRATOR_ERROR = auto()
+    """If there was a critical error with the overall validation process"""
 
 
 @dataclass(slots=True)
 class ValidationResult:
+    """Result of an individual check within a validation rule"""
+
     message: str
     severity: SeverityLevel
     sheet_name: str | None = None
@@ -49,6 +60,9 @@ class ValidationResult:
 
 @dataclass(slots=True)
 class ValidatorResponse:
+    """Response of a validation rule that contains the results of the
+    individual checks"""
+
     name: str
     details: list[ValidationResult] = field(default_factory=list)
     result: ValidatorResult = ValidatorResult.PENDING

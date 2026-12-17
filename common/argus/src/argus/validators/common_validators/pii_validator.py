@@ -38,7 +38,7 @@ class PiiDataCheck(BaseValidator):
         schema (BaseDatasetSchema):
             schema for the dataset
         ignore_sheets (list[str] | None, optional):
-            List of schema sheets to ignore during. Defaults to "choices"
+            List of schema sheets to ignore. Defaults to "choices"
             and "survey" if None is specefied.
     """
 
