@@ -68,7 +68,7 @@ class ValidationPipeline:
             ValueError: if dataset type not found.
 
         Returns:
-            DynamicDefinedDataset | DynamicDataset: The dataset schema
+            The dataset schema
         """
         schema_file_name = "schema.yaml"
         validator_file_name = "validators.yaml"
@@ -120,7 +120,7 @@ class ValidationPipeline:
                 Defaults to "en".
 
         Returns:
-            PipelineResponse: Responses from the pipeline components and validation rules
+            Responses from the pipeline components and validation rules
         """
         locale = locale.lower()
         token = i18n.set_locale(locale)
@@ -159,8 +159,7 @@ class ValidationPipeline:
                 Defaults to "en".
 
         Returns:
-            list[ValidatorResponse]: validation responses from the validation rules or orchestrator
-            components.
+            validation responses from the validation rules or orchestrator components.
 
         """
         all_responses: list[ValidatorResponse] = []

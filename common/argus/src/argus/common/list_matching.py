@@ -36,8 +36,8 @@ def match_list_to_list(
             Defaults to 2.
 
     Returns:
-        tuple[list[str], List[FuzzMatch]: a list of literal matches,
-                                            a list of fuzzy matches.
+        a list of literal matches,
+        a list of fuzzy matches.
     """
 
     if lower_values:
@@ -74,11 +74,13 @@ def match_list_to_list(
     return literal_matches, fuzzy_matched_values
 
 
-def lower_list_items(source: list[str]):
+def lower_list_items(source: list[str]) -> list[str]:
+    """lowers all items in a list"""
     return list(map(str.lower, source))
 
 
-def upper_list_items(source: list[str]):
+def upper_list_items(source: list[str]) -> list[str]:
+    """Uppers all items in a list"""
     return list(map(str.upper, source))
 
 
@@ -143,7 +145,7 @@ def duplicate_list_items(source: list[str]) -> list[str]:
         source (List): list of items to check
 
     Returns:
-        list[Any]: list of duplicated items. should be unique list.
+        list of duplicated items. should be unique list.
     """
     item_counts = Counter(source)
     return [item for item in set(source) if item_counts[item] > 1]
@@ -180,7 +182,7 @@ def match_sheet_columns(
         wont be matchable
 
     Returns:
-        List[tuple[DataColumnMap, DataColumnMap]]:matched columns from source and target
+        matched columns from source and target
     """
 
     target_names: dict[Any, DataColumnMap] = {
@@ -212,8 +214,8 @@ def match_sheet_columns_ids(
         target (List[DataColumnMap]): list of columns from a target dataset
 
     Returns:
-        tuple[list[DataColumnMap], list[DataColumnMap]]: filtered source and
-        target datasets
+        filtered source columns
+        filterd target columns
     """
     source_len = len(source)
     target_len = len(target)
@@ -246,7 +248,7 @@ def filter_loaded_sheets(
         loaded_sheets (dict[str, DataSheetMap]): data loaded sheets
 
     Returns:
-        Dict[str, DataSheetMap]: filtered dict of loaded data sheets
+        filtered dict of loaded data sheets
     """
     return {key: loaded_sheets[key] for key in sheets}
 
@@ -260,7 +262,7 @@ def get_set_overlap(source_data: set[Any], target_data: set[Any]) -> float:
         target_data (set): set of target data
 
     Returns:
-        float: overlap 
+        overlap 
     """
     intersection = source_data.intersection(target_data)
 

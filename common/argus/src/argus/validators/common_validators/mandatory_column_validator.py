@@ -45,7 +45,7 @@ class MandatoryColumnsCheck(BaseValidator):
             data (ExcelLoaderData): data to be validated
 
         Returns:
-            List[ValidationResult]: List of validation errors.
+            List of validation errors.
         """
 
         def _get_loaded_columns(schema_columns: list[SchemaColumnMap], loaded_sheet: DataSheetMap):

@@ -162,7 +162,7 @@ class SchemaSheetMap(BaseModel):
               Defaults to True.
 
         Returns:
-            List[str]: returns a list of column names and alternate names for a sheet
+            returns a list of column names and alternate names for a sheet
         """
         column_list: list[str] = []
         for column in self.columns:
@@ -179,7 +179,7 @@ class SchemaSheetMap(BaseModel):
         standard_name is not in alternate_names list
 
         Returns:
-            List[str]: combined list of unique items
+            combined list of unique items
         """
         return add_to_list(self.standard_name, self.alternate_names)
 
@@ -193,7 +193,7 @@ class SchemaSheetMap(BaseModel):
         Returns None if a column with the same standard_name already exists
 
         Returns:
-            ColumnMapping | None: the new column or None
+            the new column or None
         """
 
         if self.get_column(column.standard_name) is None:

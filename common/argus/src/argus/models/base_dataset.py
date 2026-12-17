@@ -392,7 +392,7 @@ class BaseDataset:
         in mandatory columns and only one unique column can be set
 
         Returns:
-            List[ValidationResult]: validation errors
+            validation errors
         """
         sheet_names: list[str] = []
         results: list[ValidationResult] = []

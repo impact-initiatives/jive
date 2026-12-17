@@ -37,8 +37,8 @@ class BaseExcelLoader:
             schema_sheet (SchemaSheetMap): schema sheet to search against
 
         Returns:
-            tuple[List[ValidationResult], List[DataColumnMap]]:
-                validation results if any, mapped columns
+            validation results if any
+            mapped columns
         """
         results: list[ValidationResult] = []
         matches: list[DataColumnMap] = []
@@ -139,8 +139,8 @@ class BaseExcelLoader:
             schema_sheets (List[SheetMapping]): schema sheets to match to.
 
         Returns:
-            tuple[str, List[ValidationResult]]: the schema sheet standard name
-            if matched, a list of any validation warnings if relevant.
+            the schema sheet standard name if matched
+            a list of any validation warnings if any.
         """
         results: list[ValidationResult] = []
         fuzzy_matched_values_schema: dict[str, list[FuzzMatch]] = {}
@@ -231,7 +231,7 @@ class BaseExcelLoader:
             sheet_name (str): name of excel sheet
 
         Returns:
-            ValidationResult | None: validation error if duplicates are found.
+            validation error if duplicates are found.
         """
         duplicate_columns = duplicate_list_items(lower_list_items(columns))
         if duplicate_columns:
@@ -270,7 +270,7 @@ class ExcelLoaderData:
         """Gets all the standard names for the loaded excel sheets
 
         Returns:
-            List[str]: List of sheet names.
+            List of sheet names.
         """
         return [sheet.schema_sheet_name for sheet in self.loaded_sheets]
 
@@ -281,7 +281,7 @@ class ExcelLoaderData:
         This is related to dynamic model creation process.
 
         Returns:
-            List[str]: List of sheet names.
+            List of sheet names.
         """
         return [sheet.data_sheet_name for sheet in self.loaded_sheets if not sheet.auto_loaded]
 
@@ -289,7 +289,7 @@ class ExcelLoaderData:
         """Gets all the standard names for the loaded excel sheets
 
         Returns:
-            List[str]: List of sheet names.
+            List of sheet names.
         """
         return [sheet.schema_sheet_name for sheet in self.unloaded_sheets]
 
@@ -300,7 +300,7 @@ class ExcelLoaderData:
             sheet_name (str): Excel sheets to be searched for
 
         Returns:
-            SheetMap | None: Loaded sheet details if found
+            Loaded sheet details if found
         """
         for sheet in self.loaded_sheets:
             if sheet.schema_sheet_name == sheet_name:
@@ -324,7 +324,7 @@ class ExcelLoaderData:
             sheet_name (str): Excel sheets to be searched for
 
         Returns:
-            List[SheetMap] | None: Loaded sheet details if found
+            Loaded sheet details if found
         """
         sheets: list[DataSheetMap] = []
         for sheet in self.loaded_sheets:

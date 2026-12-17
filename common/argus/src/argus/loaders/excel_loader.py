@@ -43,7 +43,7 @@ class ExcelLoader(BaseExcelLoader):
             ValueError: If no data was read in the source
 
         Returns:
-            Path | str | bytes: The excel data in a fastexcel accepted format
+            The excel data in a fastexcel accepted format
         """
         if isinstance(source, (Path, str)):
             # on local disk
@@ -95,7 +95,7 @@ class ExcelLoader(BaseExcelLoader):
                     excel sheet. Defaults to None.
 
             Returns:
-                bool: False if any issues/errors were found, otherwise true
+                False if any issues/errors were found, otherwise true
             """
             excel_sheet = excel_file.load_sheet(
                 sheet_name, whitespace_as_null=True, skip_whitespace_tail_rows=True

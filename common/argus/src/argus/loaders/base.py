@@ -30,8 +30,7 @@ class DataSheetMap:
             search_column (str): schema column to search for
 
         Returns:
-            ColumnMap | None: a column map between scheema column and
-            excel sheet column
+            a column map between scheema column and excel sheet column
         """
         for column in self.column_map:
             if column.schema_column_name == search_column:

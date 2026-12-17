@@ -95,7 +95,7 @@ class RawToCleanToLogCheck(BaseValidator):
             data (ExcelLoaderData): data to be validated
 
         Returns:
-            List[ValidationResult]: List of validation errors.
+            List of validation errors.
         """
         with self._validation() as response:
             results: list[ValidationResult] = []

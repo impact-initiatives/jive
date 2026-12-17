@@ -21,8 +21,8 @@ def get_schema_process_value(
 
 
     Returns:
-        tuple[ValidationResult | None, ProcessValueMap | None]: validation errors if any
-            , process values if found
+        validation errors if any
+        process values if found
     """
 
     result = None
@@ -58,8 +58,8 @@ def get_schema_process_values(
 
 
     Returns:
-        tuple[List[ValidationResult], dict[str, ProcessValueMap]]: validation errors if
-             any, process value name, process values if found
+        validation errors if any
+        process value name, process values if found
     """
     results: list[ValidationResult] = []
     process_values: dict[str, ProcessValueMap] = {}
@@ -88,8 +88,8 @@ def get_schema_loaded_column(
 
 
     Returns:
-        tuple[ValidationResult | None, ColumnMapping | None]: validation errors if any,
-          loaded column
+        validation errors if any,
+        loaded column
     """
     result = None
 
@@ -121,8 +121,8 @@ def get_schema_loaded_columns(
 
 
     Returns:
-        tuple[List[ValidationResult], dict[str, ColumnMapping]]: list of validation
-             errors if any, column and schema column map
+        list of validation errors if any
+        column and schema column map
     """
 
     results: list[ValidationResult] = []
@@ -152,8 +152,8 @@ def get_schema_loaded_sheet(
 
 
     Returns:
-        tuple[ValidationResult | None, SheetMapping | None]: validation error if any,
-             loaded sheet if found
+        validation error if any,
+        loaded sheet if found
     """
     result = None
     schema_sheet = schema.get_schema_loaded_sheet(sheet_name=sheet_name)
@@ -179,8 +179,8 @@ def get_schema_loaded_sheets(
 
 
     Returns:
-        tuple[List[ValidationResult], dict[str, SheetMapping]]: list of validation
-             errors if any,  dictionary of sheet names and loaded sheets if found
+        list of validation errors if any
+        dictionary of sheet names and loaded sheets if found
     """
     results: list[ValidationResult] = []
     loaded_sheets: dict[str, SchemaSheetMap] = {}
@@ -212,7 +212,7 @@ def consolidate_messages(
         rule (str): calling validation rule
 
     Returns:
-        ValidationResult | None: returns a consolidated result or None if no results
+        returns a consolidated result or None if no results
     """
     items: list[str] = []
     # column_items: dict[str, list[str]] = {}

@@ -13,7 +13,7 @@ def normalise_list(items: list[str], dtype: DataType) -> list[str]:
         dtype (DataType): datatype to check against
 
     Returns:
-        list[str]: returns the normalised list
+        the normalised list
     """
     if dtype.is_numeric():
         normalized: list[str] = []
@@ -57,7 +57,7 @@ def create_column_difference_expression(
         datetime_precision (str): truncates datetimes to the provided level
 
     Returns:
-        Expr: A polars expression that compares the two columns.
+        A polars expression that compares the two columns.
     """
 
     def normalize_to_null_if_empty(expression: Expr, data_type: DataType) -> Expr:

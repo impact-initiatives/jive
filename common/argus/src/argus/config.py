@@ -1,3 +1,5 @@
+"""Base configuration options for the project"""
+
 from collections.abc import Iterator
 from pathlib import Path
 

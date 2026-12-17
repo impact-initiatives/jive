@@ -30,7 +30,7 @@ class BaseDatasetSchema(BaseModel):
             sheet_name (str): Schema sheets to be searched for
 
         Returns:
-            LoadedSheet | None: Loaded sheet details if found
+            Loaded sheet details if found
         """
         for sheet in self.loaded_sheets:
             if sheet.standard_name == sheet_name:
@@ -45,7 +45,7 @@ class BaseDatasetSchema(BaseModel):
             sheet_name (str): Schema sheets to be searched for
 
         Returns:
-            LoadedSheet | None: Loaded sheet details if found
+            Loaded sheet details if found
         """
         sheet = self.get_schema_loaded_sheet(sheet_name)
         if sheet is None:
@@ -74,7 +74,7 @@ class BaseDatasetSchema(BaseModel):
         """Gets all sheet names, including alternate names
 
         Returns:
-            List[List[str]]: list of all sheet names
+            list of all sheet names
         """
         sheet_names = [item.combine_sheet_names() for item in self.loaded_sheets]
         sheet_names.extend([item.combine_sheet_names() for item in self.unloaded_sheets])
@@ -88,7 +88,7 @@ class BaseDatasetSchema(BaseModel):
             sheet_name (str): Name of the sheet to get the column names from.
 
         Returns:
-            list[str] | None: The standard names of the columns
+            The standard names of the columns
         """
         sheet = self.get_schema_loaded_sheet(sheet_name)
         if sheet is not None:
@@ -101,7 +101,7 @@ class BaseDatasetSchema(BaseModel):
             sheet_name (str): Schema sheets to be searched for
 
         Returns:
-            LoadedSheet | None: Loaded sheet details if found
+            Loaded sheet details if found
         """
         for sheet in self.unloaded_sheets:
             if sheet.standard_name == sheet_name:
@@ -119,7 +119,7 @@ class BaseDatasetSchema(BaseModel):
             sheet (SheetMapping): sheet to be added
 
         Returns:
-            SchemaSheetMap : the new sheet
+            the new sheet
         """
 
         loaded_sheet = self.get_schema_loaded_sheet(sheet.standard_name)
@@ -138,7 +138,7 @@ class BaseDatasetSchema(BaseModel):
             sheet (SheetMapping): sheet to be added
 
         Returns:
-            SchemaSheetMap | None: the new sheet or None if a sheet with the name already exists
+            The new sheet or None if a sheet with the name already exists
 
         """
         if self.get_schema_unloaded_sheet(sheet.standard_name) is None:
@@ -161,7 +161,7 @@ class BaseDatasetSchema(BaseModel):
             column (ColumnMapping): column to be added
 
         Returns:
-            SheetMapping | None: the sheet with the new column added or None
+            the sheet with the new column added or None
         """
         sheet = self.get_schema_loaded_sheet(sheet_standard_name)
         if sheet is not None:

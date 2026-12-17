@@ -26,8 +26,8 @@ def get_data_loaded_sheet(
         check_data (bool): check to see if the dataframe actually contains data
 
     Returns:
-        tuple[ValidationResult | None, SheetMap | None]: validation error if any,
-             loaded sheet if found
+        validation error if any,
+        loaded sheet if found
     """
     result = None
     loaded_sheet = data.get_loaded_sheet(sheet_name=sheet_name)
@@ -56,8 +56,8 @@ def get_data_loaded_sheets(
         check_data (bool): check to see if the dataframe actually contains data
 
     Returns:
-        tuple[List[ValidationResult], dict[str, SheetMap]]:  list of validation errors
-             if any, dictionary of sheet names and loaded sheets if found
+        list of validation errors if any,
+        dictionary of sheet names and loaded sheets if found
     """
     results: list[ValidationResult] = []
     loaded_sheets: dict[str, DataSheetMap] = {}
@@ -87,8 +87,8 @@ def get_data_loaded_column(
 
 
     Returns:
-        tuple[ValidationResult | None, ColumnMap | None]: validation error if any,
-             loaded column if found
+        validation error if any,
+        loaded column if found
     """
     result = None
 
@@ -119,8 +119,8 @@ def get_data_loaded_columns(
 
 
     Returns:
-        tuple[List[ValidationResult], dict[str, ColumnMap]]: list of validation errors
-             if any, column name and loaded column if found
+        list of validation errors if any
+        column name and loaded column if found
 
     """
     results: list[ValidationResult] = []
@@ -156,8 +156,8 @@ def get_data_sheet_id(
         expected (int, optional): how many matches are expected. Defaults to 1.
 
     Returns:
-        tuple[ValidationResult | None, List[ColumnMap]]: validation error if any,
-             list of column matches if found
+        validation error if any,
+        list of column matches if found
     """
     result = None
     ids = get_matching_unique_columns(schema, loaded_sheet, sheet_name)
@@ -198,7 +198,8 @@ def get_data_sheet_ids(
         expected (int, optional): how many matches are expected. Defaults to 1.
 
     Returns:
-        tuple[List[ValidationResult], dict[str, List[ColumnMap]]]: _description_
+        validation error if any,
+        list of column matches if found
     """
     results: list[ValidationResult] = []
     loaded_columns: dict[str, list[DataColumnMap]] = {}
@@ -231,8 +232,8 @@ def get_matching_columns(
 
 
     Returns:
-        tuple[ValidationResult | None, list[ColumnMap]]: validation errors if any,
-            list of matched columns if found
+        validation errors if any,
+        list of matched columns if found
     """
 
     result = None
@@ -277,8 +278,8 @@ def get_matching_columns_alt(
 
 
     Returns:
-        tuple[ValidationResult | None, list[DataColumnMap], list[DataColumnMap]]:
-            validation results, matching id columns from source and target
+        validation results if any
+        matching id columns from source and target
     """
     result = None
 
@@ -348,8 +349,8 @@ def get_id_linking_columns(
             from cleaning_log
 
     Returns:
-        tuple[list[ValidationResult], None, None] |
-            tuple[list[ValidationResult], DataColumnMap, DataColumnMap]: _description_
+        validation results, if any
+        linking columns if found
     """
     results: list[ValidationResult] = []
     exclude_id_values = [] if exclude_id_values is None else exclude_id_values
@@ -504,7 +505,7 @@ def check_id_column_overlap(
             from cleaning_log
 
     Returns:
-        ValidationResult | None: validation error if overlap is too low. otherwise None
+        validation error if overlap is too low. otherwise None
     """
     exclude_id_values = [] if exclude_id_values is None else exclude_id_values
     result = None
@@ -552,7 +553,7 @@ def check_data_exists(data: pl.DataFrame, sheet: str) -> ValidationResult | None
 
 
     Returns:
-        ValidationResult | None: error if no data in dataframe, else None
+        validation error if no data in dataframe, else None
     """
     if data.height < 1:
         return ValidationResult(

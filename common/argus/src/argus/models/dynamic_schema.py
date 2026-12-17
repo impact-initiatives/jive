@@ -442,7 +442,7 @@ class DynamicDataset(BaseDataset):
             overlap_scaler (float, optional): weight applied to overlap. Defaults to 0.6.
 
         Returns:
-            float: similarity score.
+            similarity score.
         """
         name_similarity = SequenceMatcher(None, source_name, target_name).ratio()
         overlap = get_set_overlap(source_data, target_data)
@@ -463,7 +463,7 @@ class DynamicDataset(BaseDataset):
                 Defaults to False.
 
         Returns:
-            list[str] : returns possible name matches if found
+            possible name matches if found
         """
         possible_columns: list[str] = []
 
@@ -695,7 +695,7 @@ class DynamicDataset(BaseDataset):
             data (pl.DataFrame): dataframe to check
 
         Returns:
-            list[str] : returns unique columns if found
+            returns unique columns if found
         """
         unique_columns: list[str] = []
 

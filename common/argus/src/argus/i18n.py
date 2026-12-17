@@ -1,3 +1,5 @@
+"""Shared link to i18n localisation"""
+
 from pathlib import Path
 
 from jive_i18n.i18n import I18nService
