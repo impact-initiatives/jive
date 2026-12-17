@@ -6,6 +6,15 @@ from argus.models.base import SchemaColumnMap, SchemaSheetMap
 
 
 class BaseDatasetSchema(BaseModel):
+    """Class for storing a dataset schema configuration
+    for a programme and output type
+
+    Docs Site Reference:
+    Process overview :
+        `/Argus/Guides/datasets-and-schemas.md`
+
+    """
+
     programme_type: str
     output_type: str
     # sheets that have to be loaded and used for further validation

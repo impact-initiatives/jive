@@ -33,8 +33,11 @@ class DataSheetMap:
             if column.schema_column_name == search_column:
                 return column
 
-    def add_column_map(self, column_map: DataColumnMap):
-        self.column_map.append(column_map)
+    def set_column_map(self, column_maps: list[DataColumnMap]) -> None:
+        """Sets the column map for the data sheet map
 
-    def set_column_map(self, column_maps: list[DataColumnMap]):
+        Args:
+            column_maps (list[DataColumnMap]): Column map to set
+        """
+
         self.column_map = column_maps

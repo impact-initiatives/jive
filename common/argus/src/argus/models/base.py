@@ -1,3 +1,11 @@
+"""
+Class config for schema objects.
+
+Docs Site Reference:
+    Process overview :
+        `/Argus/Guides/datasets-and-schemas.md`
+"""
+
 from dataclasses import dataclass, field
 from enum import StrEnum, auto
 
@@ -18,7 +26,9 @@ class SheetClassification(StrEnum):
 
 @dataclass(slots=True)
 class DynamicSheetMatching:
-    """
+    """For storing classification and linking data for
+    sheets during dynamic schema generation.
+
     parent_sheet, parent_linking_column for linking:
         - deletion log to raw
         - cleaning log to clean
@@ -57,6 +67,8 @@ class ProcessValueMap(BaseModel):
 
 
 class SchemaColumnMap(BaseModel):
+    """Class for schema sheet column."""
+
     standard_name: str
     alternate_names: list[str] = Field(default=[])
     is_unique: bool = False
@@ -82,7 +94,8 @@ class SchemaColumnMap(BaseModel):
 
 
 class SchemaSheetMap(BaseModel):
-    """
+    """Class for schema sheet.
+
     parent_sheet, parent_linking_column for linking:
         - deletion log to raw
         - cleaning log to clean

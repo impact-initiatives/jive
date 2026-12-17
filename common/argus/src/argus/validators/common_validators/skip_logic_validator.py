@@ -37,26 +37,24 @@ class SkipLogicCheck(BaseValidator):
     (parent reference to child) or between child sheets then
     any affected columns will produce a warning.
 
-    Docs Site Reference
-    ----------
-    Individual validator checks and severities:
-        `/Argus/Validators/Common/SkipLogicCheck.md`
+    Docs Site Reference:
+        Individual validator checks and severities:
+            `/Argus/Validators/Common/SkipLogicCheck.md`
 
-    Args
-    ----------
-    schema (BaseDatasetSchema): schema for the dataset
-    survey_sheet (str, optional):
-        name of the kobo survey sheet. Defaults to 'survey'.
-    survey_relevant_column (str, optional):
-        name of the relevant column in the kobo survey sheet. Defaults to 'relevant'.
-    survey_required_column: (str, optional):
-        name of the required column in the kobo survey sheet. Defaults to 'required'.
-    survey_name_column (str, optional):
-        name of the name column in the kobo survey sheet. Defaults to 'name'.
-    parent_sheet (str):
-        parent clean data sheet. Deffaults to 'clean_data'.
-    child_sheets (list[str] | None):
-        list of child clean data sheets to check, if any
+    Args:
+        schema (BaseDatasetSchema): schema for the dataset
+        survey_sheet (str, optional):
+            name of the kobo survey sheet. Defaults to 'survey'.
+        survey_relevant_column (str, optional):
+            name of the relevant column in the kobo survey sheet. Defaults to 'relevant'.
+        survey_required_column: (str, optional):
+            name of the required column in the kobo survey sheet. Defaults to 'required'.
+        survey_name_column (str, optional):
+            name of the name column in the kobo survey sheet. Defaults to 'name'.
+        parent_sheet (str):
+            parent clean data sheet. Deffaults to 'clean_data'.
+        child_sheets (list[str] | None):
+            list of child clean data sheets to check, if any
 
     """
 
@@ -88,12 +86,11 @@ class SkipLogicCheck(BaseValidator):
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
         """Run the validation against the loaded data.
 
-        Returns:
-            List[ValidatorResponse]: List of validation errors.
+        Args:
+            data (ExcelLoaderData): data to be validated
 
-        Args
-        ----------
-        data (ExcelLoaderData): data to be validated
+        Returns:
+            List[ValidationResult]: List of validation errors.
         """
         with self._validation() as response:
             results: list[ValidationResult] = []

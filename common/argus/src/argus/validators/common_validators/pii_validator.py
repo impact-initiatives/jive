@@ -30,18 +30,16 @@ class PiiDataCheck(BaseValidator):
     - possible phone numbers: must start with a 0 or +
         and not be a decimal. This is a limited implementaion.
 
-    Docs Site Reference
-    ----------
-    Individual validator checks and severities:
-        `/Argus/Validators/Common/PiiDataCheck.md`
+    Docs Site Reference:
+        Individual validator checks and severities:
+            `/Argus/Validators/Common/PiiDataCheck.md`
 
-    Args
-    ----------
-    schema (BaseDatasetSchema):
-        schema for the dataset
-    ignore_sheets (list[str] | None, optional):
-        List of schema sheets to ignore during. Defaults to "choices"
-        and "survey" if None is specefied.
+    Args:
+        schema (BaseDatasetSchema):
+            schema for the dataset
+        ignore_sheets (list[str] | None, optional):
+            List of schema sheets to ignore during. Defaults to "choices"
+            and "survey" if None is specefied.
     """
 
     def __init__(self, schema: BaseDatasetSchema, ignore_sheets: list[str] | None = None):
@@ -62,12 +60,11 @@ class PiiDataCheck(BaseValidator):
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
         """Run the validation against the loaded data.
 
-        Returns:
-            List[ValidatorResponse]: List of validation errors.
+        Args:
+            data (ExcelLoaderData): data to be validated
 
-        Args
-        ----------
-        data (ExcelLoaderData): data to be validated
+        Returns:
+            List[ValidationResult]: List of validation errors.
         """
         with self._validation() as response:
             results: list[ValidationResult] = []

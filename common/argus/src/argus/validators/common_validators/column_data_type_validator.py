@@ -34,22 +34,20 @@ class DataTypeCheck(BaseValidator):
     in the `type` column to store both the numeric and temporal datatype names
     found in the `survey` type column
 
-    Docs Site Reference
-    ----------
-    Individual validator checks and severities:
-        `/Argus/Validators/Common/DataTypeCheck.md`
+    Docs Site Reference:
+        Individual validator checks and severities:
+            `/Argus/Validators/Common/DataTypeCheck.md`
 
-    Args
-    ----------
-    schema (BaseDatasetSchema): dataset schema
-    survey_sheet (str, optional):
-        name of the kobo survey sheet in excel. Defaults to 'survey'.
-    survey_type_column (str, optional):
-        name of the type column in the kobo survey sheet. Defaults to 'type'.
-    survey_name_column (str, optional):
-        name of the name column in the kobo survey sheet. Defaults to 'name'.
-    check_sheets (list[str] | None, optional):
-        schema sheet names to check. Defaults to None.
+    Args:
+        schema (BaseDatasetSchema): dataset schema
+        survey_sheet (str, optional):
+            name of the kobo survey sheet in excel. Defaults to 'survey'.
+        survey_type_column (str, optional):
+            name of the type column in the kobo survey sheet. Defaults to 'type'.
+        survey_name_column (str, optional):
+            name of the name column in the kobo survey sheet. Defaults to 'name'.
+        check_sheets (list[str] | None, optional):
+            schema sheet names to check. Defaults to None.
     """
 
     def __init__(
@@ -78,12 +76,11 @@ class DataTypeCheck(BaseValidator):
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
         """Run the validation against the loaded data.
 
-        Returns:
-            List[ValidatorResponse]: List of validation errors.
+        Args:
+            data (ExcelLoaderData): data to be validated
 
-        Args
-        ----------
-        data (ExcelLoaderData): data to be validated
+        Returns:
+            List[ValidationResult]: List of validation errors.
 
         """
         with self._validation() as response:

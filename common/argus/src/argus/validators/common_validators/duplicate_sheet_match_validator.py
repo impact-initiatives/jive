@@ -16,15 +16,13 @@ from ..base import (
 class DuplicateSheetMatchCheck(BaseValidator):
     """Checks to see if a schema sheet was matched to multiple excel sheets.
 
-    Docs Site Reference
-    ----------
-    Individual validator checks and severities:
-        `/Argus/Validators/Common/DuplicateSheetMatchCheck.md`
+    Docs Site Reference:
+        Individual validator checks and severities:
+            `/Argus/Validators/Common/DuplicateSheetMatchCheck.md`
 
-    Args
-    ----------
-    schema (BaseDatasetSchema):
-        Dataset schema for the target dataset.
+    Args:
+        schema (BaseDatasetSchema):
+            Dataset schema for the target dataset.
     """
 
     def __init__(self, schema: BaseDatasetSchema):
@@ -40,12 +38,11 @@ class DuplicateSheetMatchCheck(BaseValidator):
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
         """Run the validation against the loaded data.
 
-        Returns:
-            List[ValidatorResponse]: List of validation errors.
+        Args:
+            data (ExcelLoaderData): data to be validated
 
-        Args
-        ----------
-        data (ExcelLoaderData): data to be validated
+        Returns:
+            List[ValidationResult]: List of validation errors.
 
         """
         with self._validation() as response:

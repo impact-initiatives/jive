@@ -27,19 +27,18 @@ class JMMIMebAnalysisCheck(BaseValidator):
     "exchange_rate_sell_usd_" in clean_data then meb should have columns with
     usd_xrate_official and usd_xrate_parallel
 
-    Docs Site Reference
-    ----------
-    Individual validator checks and severities:
-        `/Argus/Validators/JMMI/JMMIMebAnalysisCheck.md`
+    Docs Site Reference:
+        Individual validator checks and severities:
+            `/Argus/Validators/JMMI/JMMIMebAnalysisCheck.md`
 
-    Args
-    ----------
-    meb_analysis_sheet (str, optional):
-        Defaults to "meb_analysis".
-    clean_data_sheet (str, optional):
-        Defaults to "clean_data".
-    numeric_column_suffix_check_list (list[str] | None, optional):
-        Suffix used for numeric columns. Defaults to ["currency", "official", "parallel", "year"].
+    Args:
+        meb_analysis_sheet (str, optional):
+            Defaults to "meb_analysis".
+        clean_data_sheet (str, optional):
+            Defaults to "clean_data".
+        numeric_column_suffix_check_list (list[str] | None, optional):
+            Suffix used for numeric columns.
+            Defaults to ["currency", "official", "parallel", "year"].
 
     """
 
@@ -69,12 +68,11 @@ class JMMIMebAnalysisCheck(BaseValidator):
     ) -> ValidatorResponse:
         """Run the validation against the loaded data.
 
-        Returns:
-            List[ValidatorResponse]: List of validation errors.
+        Args:
+            data (ExcelLoaderData): data to be validated
 
-        Args
-        ----------
-        data (ExcelLoaderData): data to be validated
+        Returns:
+            List[ValidationResult]: List of validation errors.
         """
         with self._validation() as response:
             results: list[ValidationResult] = []

@@ -28,30 +28,30 @@ class CleaningLogToCleanCheck(BaseValidator):
     the process validates that all the items in a cleaning log are reflected in
     the clean data.
 
-    Docs Site Reference
-    ----------
-    Individual validator checks and severities:
-        `/Argus/Validators/Common/CleaningLogToCleanCheck.md`
+    Docs Site Reference:
+        Individual validator checks and severities:
+            `/Argus/Validators/Common/CleaningLogToCleanCheck.md`
 
-    Args
-    ----------
-    schema (BaseDatasetSchema):
-        Dataset schema for the target dataset.
-    clean_data_sheet (str, optional):
-        Name of the clean data sheet. Defaults to "clean_data"
-    cleaning_log_sheet (str, optional):
-        Name of the cleaning log sheet. Defaults to "cleaning_log".
-    cleaning_log_new_value_column (str, optional):
-        Name of the cleaning log column holding the new (cleaned) value. Defaults to "new_value".
-    cleaning_log_old_value_column (str, optional):
-        Name of the cleaning log column holding the original value. Defaults to "old_value".
-    cleaning_log_question_column (str, optional):
-        Name of the cleaning log column identifying the question (variable). Defaults to "variable".
-    cleaning_log_change_type_column (str, optional):
-        Name of the cleaning log column describing the change type; validated against the
-        ``cleaning_log_validation`` process value map. Defaults to "change_type".
-    exclude_id_values (list[str] | None, optional):
-        ID values filtered out of this check, e.g. ``["all"]``. Defaults to None.
+    Args:
+        schema (BaseDatasetSchema):
+            Dataset schema for the target dataset.
+        clean_data_sheet (str, optional):
+            Name of the clean data sheet. Defaults to "clean_data"
+        cleaning_log_sheet (str, optional):
+            Name of the cleaning log sheet. Defaults to "cleaning_log".
+        cleaning_log_new_value_column (str, optional):
+            Name of the cleaning log column holding the new (cleaned) value.
+            Defaults to "new_value".
+        cleaning_log_old_value_column (str, optional):
+            Name of the cleaning log column holding the original value. Defaults to "old_value".
+        cleaning_log_question_column (str, optional):
+            Name of the cleaning log column identifying the question (variable).
+            Defaults to "variable".
+        cleaning_log_change_type_column (str, optional):
+            Name of the cleaning log column describing the change type; validated against the
+            ``cleaning_log_validation`` process value map. Defaults to "change_type".
+        exclude_id_values (list[str] | None, optional):
+            ID values filtered out of this check, e.g. ``["all"]``. Defaults to None.
 
     """
 
@@ -89,6 +89,9 @@ class CleaningLogToCleanCheck(BaseValidator):
     @override
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
         """Run the validation against the loaded data.
+
+        Args:
+            data (ExcelLoaderData): data to be validated
 
         Returns:
             List[ValidationResult]: List of validation errors.

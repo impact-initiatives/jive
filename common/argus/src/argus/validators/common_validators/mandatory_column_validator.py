@@ -20,15 +20,13 @@ class MandatoryColumnsCheck(BaseValidator):
     """Checks to see if any expected mandatory columns are missing
     across relevant sheets. Also checks if unique columns are missing.
 
-    Docs Site Reference
-    ----------
-    Individual validator checks and severities:
-        `/Argus/Validators/Common/MandatoryColumnsCheck.md`
+    Docs Site Reference:
+        Individual validator checks and severities:
+            `/Argus/Validators/Common/MandatoryColumnsCheck.md`
 
-    Args
-    ----------
-    schema (BaseDatasetSchema):
-        Dataset schema for the target dataset.
+    Args:
+        schema (BaseDatasetSchema):
+            Dataset schema for the target dataset.
     """
 
     @property
@@ -43,13 +41,11 @@ class MandatoryColumnsCheck(BaseValidator):
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
         """Run the validation against the loaded data.
 
+        Args:
+            data (ExcelLoaderData): data to be validated
+
         Returns:
-            List[ValidatorResponse]: List of validation errors.
-
-        Args
-        ----------
-        data (ExcelLoaderData): data to be validated
-
+            List[ValidationResult]: List of validation errors.
         """
 
         def _get_loaded_columns(schema_columns: list[SchemaColumnMap], loaded_sheet: DataSheetMap):

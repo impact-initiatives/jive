@@ -36,31 +36,29 @@ class SurveyChoicesCheck(BaseValidator):
         spaces in values differntly. see comments in the code for details.
 
 
-    Docs Site Reference
-    ----------
-    Individual validator checks and severities:
-        `/Argus/Validators/Common/SurveyChoicesCheck.md`
+    Docs Site Reference:
+        Individual validator checks and severities:
+            `/Argus/Validators/Common/SurveyChoicesCheck.md`
 
-    Args
-    ----------
-    schema (BaseDatasetSchema):
-        schema for the dataset
-    survey_sheet (str, optional):
-        name of the kobo survey sheet in excel. Defaults to 'survey'.
-    survey_type_column (str, optional):
-        name of the type column in the kobo survey sheet. Defaults to 'type'.
-    survey_name_column (str, optional):
-        name of the name column in the kobo survey sheet. Defaults to 'name'.
-    choices_sheet (str, optional):
-        name of the kobo choices sheet in excel. Defaults to 'choices'.
-    choices_name_column (str, optional):
-        name of the name column in the kobo choices sheet. Defaults to 'name'.
-    choices_list_name_column (str, optional):
-        name of the list_name column in the kobo choices sheet. Defaults to 'list_name'.
-    check_sheets (List, optional):
-        schema sheet names to check. Defaults to ['clean_data'].
-    select_multiple_value_separator (str, optional):
-        select_multiple value separator. Defaults to ' '.
+    Args:
+        schema (BaseDatasetSchema):
+            schema for the dataset
+        survey_sheet (str, optional):
+            name of the kobo survey sheet in excel. Defaults to 'survey'.
+        survey_type_column (str, optional):
+            name of the type column in the kobo survey sheet. Defaults to 'type'.
+        survey_name_column (str, optional):
+            name of the name column in the kobo survey sheet. Defaults to 'name'.
+        choices_sheet (str, optional):
+            name of the kobo choices sheet in excel. Defaults to 'choices'.
+        choices_name_column (str, optional):
+            name of the name column in the kobo choices sheet. Defaults to 'name'.
+        choices_list_name_column (str, optional):
+            name of the list_name column in the kobo choices sheet. Defaults to 'list_name'.
+        check_sheets (List, optional):
+            schema sheet names to check. Defaults to ['clean_data'].
+        select_multiple_value_separator (str, optional):
+            select_multiple value separator. Defaults to ' '.
 
 
     """
@@ -98,12 +96,11 @@ class SurveyChoicesCheck(BaseValidator):
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
         """Run the validation against the loaded data.
 
-        Returns:
-            List[ValidatorResponse]: List of validation errors.
+        Args:
+            data (ExcelLoaderData): data to be validated
 
-        Args
-        ----------
-        data (ExcelLoaderData): data to be validated
+        Returns:
+            List[ValidationResult]: List of validation errors.
         """
 
         # add issue text

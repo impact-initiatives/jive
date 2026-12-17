@@ -1,3 +1,11 @@
+"""
+This is used to convert kobo skip logic into a polars expression.
+
+Not all possible functions are currently supported. Any unsupported
+functions will raise an error.
+
+"""
+
 from __future__ import annotations
 
 import re
@@ -6,14 +14,6 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 import polars as pl
-
-"""
-This is used to convert kobo skip logic into a polars expression.
-
-Not all possible functions are currently supported. Any unsupported
-functions will raise an error.
-
-"""
 
 # AST node types
 

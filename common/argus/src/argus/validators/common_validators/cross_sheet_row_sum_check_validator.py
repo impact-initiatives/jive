@@ -28,21 +28,19 @@ class CrossSheetRowSumCheck(BaseValidator):
 
     Ideally, each clean/raw data sheet will have its own deletion log.
 
-    Docs Site Reference
-    ----------
-    Individual validator checks and severities:
-        `/Argus/Validators/Common/CrossSheetRowSumCheck.md`
+    Docs Site Reference:
+        Individual validator checks and severities:
+            `/Argus/Validators/Common/CrossSheetRowSumCheck.md`
 
-    Args
-    ----------
-    master_sheet (str, optional):
-        Sheet to make sure that child ids are in. Defaults to 'raw_data'.
-    child_sheets (List, optional):
-        Sheet/s to make sure that ids are in master_sheet. Dont pass deletion log
-        here if processing loops. Defaults to ['clean_data', 'deletion_log'].
-    master_deletion_log (str, optional):
-        if loops are being processed, specify the deletion log here to make sure the
-        correct deletion count is used. Dont pass it as a child sheet in this case.
+    Args:
+        master_sheet (str, optional):
+            Sheet to make sure that child ids are in. Defaults to 'raw_data'.
+        child_sheets (List, optional):
+            Sheet/s to make sure that ids are in master_sheet. Dont pass deletion log
+            here if processing loops. Defaults to ['clean_data', 'deletion_log'].
+        master_deletion_log (str, optional):
+            if loops are being processed, specify the deletion log here to make sure the
+            correct deletion count is used. Dont pass it as a child sheet in this case.
     """
 
     def __init__(
@@ -69,12 +67,11 @@ class CrossSheetRowSumCheck(BaseValidator):
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
         """Run the validation against the loaded data.
 
-        Returns:
-            List[ValidatorResponse]: List of validation errors.
+        Args:
+            data (ExcelLoaderData): data to be validated
 
-        Args
-        ----------
-        data (ExcelLoaderData): data to be validated
+        Returns:
+            List[ValidationResult]: List of validation errors.
 
         """
         with self._validation() as response:

@@ -59,8 +59,16 @@ class ValidationPipeline:
     ) -> DynamicDefinedDataset | DynamicDataset:
         """Initialise schema and validators based on dataset type.
 
+        Args:
+            programme_type (str): Programme type of the dataset
+            output_type (str): Output type of the dataset
+            locale (str): locale of the scheema (currently irrelevant)
+
         Raises:
             ValueError: if dataset type not found.
+
+        Returns:
+            DynamicDefinedDataset | DynamicDataset: The dataset schema
         """
         schema_file_name = "schema.yaml"
         validator_file_name = "validators.yaml"
@@ -98,10 +106,14 @@ class ValidationPipeline:
         output_type: str,
         locale: str = settings.FALLBACK_LOCALE,
     ) -> PipelineResponse:
-        """_summary_
+        """Run the validation process
+
+        Docs Site Reference:
+        Process overview :
+            `/Argus/Guides/orchestrator.md`
 
         Args:
-            filepath (Path): The excel filepath.
+            filepath (ExcelSource): The excel file source.
             programme_type (str): programme type: jmmi, other
             output_type (str): type of output: dataset, analysis
             locale (str, optional): language to use for validation messages, if supported.
@@ -140,7 +152,11 @@ class ValidationPipeline:
         """Orchestrator for the dataset validation pipeline.
 
         Args:
-            filepath (Path): The excel filepath.
+            filepath (ExcelSource): The excel file source.
+            programme_type (str): programme type: jmmi, other
+            output_type (str): type of output: dataset, analysis
+            locale (str, optional): language to use for validation messages, if supported.
+                Defaults to "en".
 
         Returns:
             list[ValidatorResponse]: validation responses from the validation rules or orchestrator
@@ -153,6 +169,7 @@ class ValidationPipeline:
         orchestrator_results: list[ValidationResult] = []
 
         # load the initial schema and validator list
+        # -------------------------------------------------
         try:
             dataset = self._setup_schema(
                 programme_type=programme_type,
@@ -196,8 +213,8 @@ class ValidationPipeline:
             orchestrator_response.details.extend(orchestrator_results)
             return [orchestrator_response]
 
-        # pre-validate the schema. checks for duplicate sheet/column
-        # names etc
+        # pre-validate the schema. checks for duplicate sheet/column names etc in the schema
+        # -------------------------------------------------
 
         try:
             logger.info(
@@ -240,6 +257,7 @@ class ValidationPipeline:
             return [orchestrator_response]
 
         # load the excel data
+        # -------------------------------------------------
         try:
             logger.info("Loading and matching Excel data.", extra={"file": self.filename})
             loader = ExcelLoader(dataset.schema)
@@ -319,6 +337,7 @@ class ValidationPipeline:
         )
 
         # run each of the validators for the dataset.
+        # -------------------------------------------------
         logger.info(
             "Running validation rules.",
             extra={
@@ -365,7 +384,7 @@ class ValidationPipeline:
     ):
         return any(result.severity in errors for result in response.details)
 
-    def _bucket_for_response(self, response: ValidatorResponse) -> str:
+    def _check_response(self, response: ValidatorResponse) -> str:
 
         severities = {detail.severity for detail in response.details}
         for bucket, levels in _BUCKET_PRECEDENCE:
@@ -386,7 +405,7 @@ class ValidationPipeline:
 
         for response in results:
             self._truncate_details(response.details)
-            buckets[self._bucket_for_response(response)].append(response)
+            buckets[self._check_response(response)].append(response)
 
         severity_counts = Counter(d.severity for response in results for d in response.details)
 

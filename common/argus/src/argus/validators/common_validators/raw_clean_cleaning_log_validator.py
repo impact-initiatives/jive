@@ -27,31 +27,29 @@ class RawToCleanToLogCheck(BaseValidator):
     and then checks that all these differences are reflected in the cleaning log
     if provided.
 
-    Docs Site Reference
-    ----------
-    Individual validator checks and severities:
-        `/Argus/Validators/Common/RawToCleanToLogCheck.md`
+    Docs Site Reference:
+        Individual validator checks and severities:
+            `/Argus/Validators/Common/RawToCleanToLogCheck.md`
 
-    Args
-    ----------
-    schema (BaseDatasetSchema):
-        dataset schema for the dataset
-    clean_data_sheet (str, optional):
-        name of the clean data sheet. Defaults to 'clean_data'.
-    raw_data_sheet (str, optional):
-        name of the raw data sheet.Defaults to 'raw_data'.
-    cleaning_log_sheet (str, optional):
-        name of the cleaning log sheet. Defaults to 'cleaning_log'.
-    cleaning_log_new_value_column (str, optional):
-        name of the cleaning log new value column. Defaults to 'new_value'.
-    cleaning_log_old_value_column (str, optional):
-        name of the cleaning log old value column. Defaults to 'old_value'.
-    cleaning_log_question_column (str, optional):
-        name of the cleaning log quesitons column. Defaults to 'question'.
-    cleaning_log_change_type_column (str, optional):
-        name of the cleaning log change_type column. Defaults to 'change_type'
-    exclude_id_values (list[str] | None):
-        used to filter out questions from this check. ie, when uuid == 'all'
+    Args:
+        schema (BaseDatasetSchema):
+            dataset schema for the dataset
+        clean_data_sheet (str, optional):
+            name of the clean data sheet. Defaults to 'clean_data'.
+        raw_data_sheet (str, optional):
+            name of the raw data sheet.Defaults to 'raw_data'.
+        cleaning_log_sheet (str, optional):
+            name of the cleaning log sheet. Defaults to 'cleaning_log'.
+        cleaning_log_new_value_column (str, optional):
+            name of the cleaning log new value column. Defaults to 'new_value'.
+        cleaning_log_old_value_column (str, optional):
+            name of the cleaning log old value column. Defaults to 'old_value'.
+        cleaning_log_question_column (str, optional):
+            name of the cleaning log quesitons column. Defaults to 'question'.
+        cleaning_log_change_type_column (str, optional):
+            name of the cleaning log change_type column. Defaults to 'change_type'
+        exclude_id_values (list[str] | None):
+            used to filter out questions from this check. ie, when uuid == 'all'
 
 
     """
@@ -93,12 +91,11 @@ class RawToCleanToLogCheck(BaseValidator):
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
         """Run the validation against the loaded data.
 
-        Returns:
-            List[ValidatorResponse]: List of validation errors.
+        Args:
+            data (ExcelLoaderData): data to be validated
 
-        Args
-        ----------
-        data (ExcelLoaderData): data to be validated
+        Returns:
+            List[ValidationResult]: List of validation errors.
         """
         with self._validation() as response:
             results: list[ValidationResult] = []

@@ -30,27 +30,25 @@ class JMMIColumnDataCheck(BaseValidator):
         "month" and end with "year".
         eg: "SSD_JMMI_March_2026"
 
-    Docs Site Reference
-    ----------
-    Individual validator checks and severities:
-        `/Argus/Validators/JMMI/JMMIColumnDataCheck.md`
+    Docs Site Reference:
+        Individual validator checks and severities:
+            `/Argus/Validators/JMMI/JMMIColumnDataCheck.md`
 
-    Args
-    ----------
-    meb_analysis_sheet (str, optional):
-        Defaults to "meb_analysis".
-    mfs_analysis_sheet (str, optional):
-        Defaults to "mfs_analysis".
-    clean_data_sheet (str, optional):
-        Defaults to "clean_data".
-    country_column (str, optional):
-        Defaults to "country".
-    round_column (str, optional):
-        Defaults to "round".
-    month_column (str, optional):
-        Defaults to "month".
-    year_column (str, optional):
-        Defaults to "year".
+    Args:
+        meb_analysis_sheet (str, optional):
+            Defaults to "meb_analysis".
+        mfs_analysis_sheet (str, optional):
+            Defaults to "mfs_analysis".
+        clean_data_sheet (str, optional):
+            Defaults to "clean_data".
+        country_column (str, optional):
+            Defaults to "country".
+        round_column (str, optional):
+            Defaults to "round".
+        month_column (str, optional):
+            Defaults to "month".
+        year_column (str, optional):
+            Defaults to "year".
     """
 
     def __init__(
@@ -83,12 +81,11 @@ class JMMIColumnDataCheck(BaseValidator):
     ) -> ValidatorResponse:
         """Run the validation against the loaded data.
 
-        Returns:
-            List[ValidatorResponse]: List of validation errors.
+        Args:
+            data (ExcelLoaderData): data to be validated
 
-        Args
-        ----------
-        data (ExcelLoaderData): data to be validated
+        Returns:
+            List[ValidationResult]: List of validation errors.
         """
         with self._validation() as response:
             results: list[ValidationResult] = []

@@ -13,15 +13,13 @@ class UnexpectedSheetsCheck(BaseValidator):
     """Checks to see if there are any unexpected sheets
     across a dataset.
 
-    Docs Site Reference
-    ----------
-    Individual validator checks and severities:
-        `/Argus/Validators/Common/UnexpectedSheetsCheck.md`
+    Docs Site Reference:
+        Individual validator checks and severities:
+            `/Argus/Validators/Common/UnexpectedSheetsCheck.md`
 
-    Args
-    ----------
-    schema (BaseDatasetSchema):
-        schema for the dataset
+    Args:
+        schema (BaseDatasetSchema):
+            schema for the dataset
 
     """
 
@@ -34,12 +32,11 @@ class UnexpectedSheetsCheck(BaseValidator):
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
         """Run the validation against the loaded data.
 
-        Returns:
-            List[ValidatorResponse]: List of validation errors.
+        Args:
+            data (ExcelLoaderData): data to be validated
 
-        Args
-        ----------
-        data (ExcelLoaderData): data to be validated
+        Returns:
+            List[ValidationResult]: List of validation errors.
         """
         with self._validation() as response:
             results: list[ValidationResult] = []

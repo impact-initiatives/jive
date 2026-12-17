@@ -16,12 +16,34 @@ ExcelSource = Path | str | BinaryIO | bytes
 
 
 class ExcelLoader(BaseExcelLoader):
+    """Used to load an excel file and match its sheets and columns
+    to a schema. Performs some initial checks on the sheets and columns.
+
+    Docs Site Reference:
+        Process overview :
+            `/Argus/Guides/loading-and-matching-excel-files.md`
+
+    Args:
+        schema_config (BaseDatasetSchema): Expected schema configuration for the
+        loaded excel dataset
+    """
+
     def __init__(self, schema_config: BaseDatasetSchema):
         self.schema: BaseDatasetSchema = schema_config
 
     @staticmethod
     def _to_source(source: ExcelSource) -> Path | str | bytes:
-        """Normalise any supported input to something fastexcel accepts."""
+        """Normalise any supported input to something fastexcel accepts.
+
+        Args:
+            source (ExcelSource): Source of the excel data.
+
+        Raises:
+            ValueError: If no data was read in the source
+
+        Returns:
+            Path | str | bytes: The excel data in a fastexcel accepted format
+        """
         if isinstance(source, (Path, str)):
             # on local disk
             return source
@@ -39,12 +61,12 @@ class ExcelLoader(BaseExcelLoader):
         """Loads an excel file, does some checking and sorting of the sheets.
 
         Args:
-            filepath (Path): Filepath of excel file. Might change for api call.
+            filepath (ExcelSource): Source for the excel data.
             load_all_sheets (bool): loaded all unmapped sheets. used for dynamic
                 schema generation. Defaults to 'False'
         Returns:
             tuple[ExcelLoaderData,  List[ValidationResult]]:
-            class that contains the loaded data, sheets etc,
+            class that contains the loaded and mapped data, sheets, columns.
             list of validation warnings
 
         """
@@ -60,6 +82,20 @@ class ExcelLoader(BaseExcelLoader):
         def _load_excel_sheet(
             excel_file: fastexcel.ExcelReader, sheet_name: str, schema_sheet_name: str | None = None
         ) -> bool:
+            """Loads the excel sheet as a dataframe. Checks for:
+            - hidden sheets
+            - un-named columns that contain data
+            - duplicate column names (as column names are all lowered)
+
+            Args:
+                excel_file (fastexcel.ExcelReader): Excel file to load from
+                sheet_name (str): Name of the excel sheet to load
+                schema_sheet_name (str | None, optional): Name of the schema sheet matched to the
+                    excel sheet. Defaults to None.
+
+            Returns:
+                bool: False if any issues/errors were found, otherwise true
+            """
             excel_sheet = excel_file.load_sheet(
                 sheet_name, whitespace_as_null=True, skip_whitespace_tail_rows=True
             )

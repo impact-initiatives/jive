@@ -55,6 +55,9 @@ def create_column_difference_expression(
         data_type_2 (DataType): data type of second column
         float_precision_dp (int): rounds float values to n decimal places
         datetime_precision (str): truncates datetimes to the provided level
+
+    Returns:
+        Expr: A polars expression that compares the two columns.
     """
 
     def normalize_to_null_if_empty(expression: Expr, data_type: DataType) -> Expr:
@@ -75,8 +78,8 @@ def create_column_difference_expression(
         """Handle null/empty string equivalence in comparison results.
 
         When expr_result is null (meaning at least one input was null/empty):
-        - If both are null/empty → they are equal → return False (not different)
-        - If only one is null/empty → they are different → return True
+        - If both are null/empty they are equal return False (not different)
+        - If only one is null/empty they are different return True
         """
         return (
             pl.when(expression_result.is_null())

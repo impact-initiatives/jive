@@ -30,20 +30,18 @@ class ConsentCheck(BaseValidator):
     Expects process_values to be present for the `raw_data_sheet` schema sheet
     in the `consent` column to store the values considered to be giving consent.
 
-    Docs Site Reference
-    ----------
-    Individual validator checks and severities:
-        `/Argus/Validators/Common/ConsentCheck.md`
+    Docs Site Reference:
+        Individual validator checks and severities:
+            `/Argus/Validators/Common/ConsentCheck.md`
 
-    Args
-    ----------
-    schema (BaseDatasetSchema): dataset schema
-    raw_data_sheet (str, optional):
-        schema raw_data sheet name. Defaults to 'raw_data'.
-    clean_data_sheet (str, optional):
-        shema clean_data sheet name. Defaults to 'clean_data'.
-    schema_consent_column (str, optional):
-        column in raw_data that gives consent value. Defaults to 'consent'.
+    Args:
+        schema (BaseDatasetSchema): dataset schema
+        raw_data_sheet (str, optional):
+            schema raw_data sheet name. Defaults to 'raw_data'.
+        clean_data_sheet (str, optional):
+            shema clean_data sheet name. Defaults to 'clean_data'.
+        schema_consent_column (str, optional):
+            column in raw_data that gives consent value. Defaults to 'consent'.
     """
 
     def __init__(
@@ -68,12 +66,11 @@ class ConsentCheck(BaseValidator):
     def validate(self, data: ExcelLoaderData, **kwargs: str | int | float) -> ValidatorResponse:
         """Run the validation against the loaded data.
 
-        Returns:
-            List[ValidatorResponse]: List of validation errors.
+        Args:
+            data (ExcelLoaderData): data to be validated
 
-        Args
-        ----------
-        data (ExcelLoaderData): data to be validated
+        Returns:
+            List[ValidationResult]: List of validation errors.
 
         """
         with self._validation() as response:

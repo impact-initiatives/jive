@@ -35,7 +35,8 @@ class BaseExcelLoader:
             schema_sheet (SchemaSheetMap): schema sheet to search against
 
         Returns:
-            tuple[List[ValidationResult], List[DataColumnMap]]: _description_
+            tuple[List[ValidationResult], List[DataColumnMap]]:
+                validation results if any, mapped columns
         """
         results: list[ValidationResult] = []
         matches: list[DataColumnMap] = []
@@ -301,6 +302,11 @@ class ExcelLoaderData:
         return None
 
     def remove_loaded_sheet(self, sheet_name: str):
+        """Removes a sheet from the list of loaded sheets
+
+        Args:
+            sheet_name (str): sheet to remove.
+        """
         for idx, sheet in enumerate(self.loaded_sheets):
             if sheet.schema_sheet_name == sheet_name:
                 _ = self.loaded_sheets.pop(idx)

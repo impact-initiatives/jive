@@ -52,13 +52,23 @@ class DynamicDataset(BaseDataset):
     Limitations:
     - loops within loops are currently not supported.
 
+    Docs Site Reference:
+        Process overview and requirements:
+            `/Argus/Guides/dynamic-schema-generation.md`
+            `/Argus/Guides/other-datasets-requirements.md`
+
     TODO
         - produce warning/error when there are clean and raw data sheets
         that are not matched (when clean AND raw data sheets are found)
 
+    Args:
+            schema_path (Path | str): Path of the schema yaml file
+            validator_path (Path | str): Path of the validator yaml file
+
     """
 
     def __init__(self, schema_path: Path | str, validator_path: Path | str) -> None:
+
         super().__init__(schema_path, validator_path)
         self.schema: BaseDatasetSchema = self.get_schema()
         self.sheet_matching: dict[str, DynamicSheetMatching] = {}

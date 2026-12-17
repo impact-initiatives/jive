@@ -66,19 +66,17 @@ class JMMIColumnNameCheck(BaseValidator):
     also checking:
     - certain columns are removed from the dataset (columns_to_remove)
 
-    Docs Site Reference
-    ----------
-    Individual validator checks and severities:
-        `/Argus/Validators/JMMI/JMMIColumnNameCheck.md`
+    Docs Site Reference:
+        Individual validator checks and severities:
+            `/Argus/Validators/JMMI/JMMIColumnNameCheck.md`
 
-    Args
-    ----------
-    clean_data_sheet (str, optional):
-        Defaults to "clean_data".
-    raw_data_sheet (str, optional):
-        Defaults to "raw_data".
-    country_column (str, optional):
-        Defaults to "country".
+    Args:
+        clean_data_sheet (str, optional):
+            Defaults to "clean_data".
+        raw_data_sheet (str, optional):
+            Defaults to "raw_data".
+        country_column (str, optional):
+            Defaults to "country".
 
     """
 
@@ -110,12 +108,11 @@ class JMMIColumnNameCheck(BaseValidator):
     ) -> ValidatorResponse:
         """Run the validation against the loaded data.
 
-        Returns:
-            List[ValidatorResponse]: List of validation errors.
+        Args:
+            data (ExcelLoaderData): data to be validated
 
-        Args
-        ----------
-        data (ExcelLoaderData): data to be validated
+        Returns:
+            List[ValidationResult]: List of validation errors.
         """
         with self._validation() as response:
             results: list[ValidationResult] = []
