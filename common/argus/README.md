@@ -7,12 +7,10 @@ Argus is designed to allow for the review and validation of different excel base
 
 **Kobo support**: Many of the validation rules are designed to validate Kobo survey specific components.
 
-**Flexible workflow**: Argus can be run as a standalone tool or incorporated into other workflows like [Jive workers](../../workers/validator/).
+**Flexible workflow**: Argus can be run as a standalone tool, incorporated into other workflows like [Jive workers](../../workers/validator/) or incorporated into web applications like [Hermes](../../apps/hermes/).
 
 ### Supported Datasets
-To run the process a programme type and dataset type must be specidifed. These are stored as yaml files. The current supported datasets and their schemas are stored in the [Argus schemas](../argus_schemas/) directory.
-
-When Argus is run, the latest release from the schemas repository is downloaded by default.
+To run the process a programme type and dataset type must be specidifed. These are stored as yaml files. The current supported datasets and their schemas are stored in the [Argus Schemas](../argus_schemas/) directory.
 
 ## Setup 
 1. Clone the repository
@@ -34,7 +32,7 @@ uv run main.py --programme-type other --output_type dataset "path/to/excel/file.
 ```
 
 ### Add to an existing project
-If adding to an existing project argus will need to be cloned and installed using pip.
+If adding to an existing project outside of the Jive repository Argus will need to be cloned and installed using pip.
 ```bash
 uv pip install -e ../../argus # set to relevant directory
 ```
@@ -56,7 +54,7 @@ except Exception as e:
 # process results
 ```
 ## Validation results 
-Results and errors will be returned in JSON format
+Results and errors will be returned as a `PipelineResponse` object which contains
 ```json
 {
    "success": bool,
@@ -69,7 +67,7 @@ Results and errors will be returned in JSON format
       "admin_error": int,
       "admin_info": int,
    },
-   // details of all the validation results
+   // details of all the validator responses (ValidatorResponse)
    "error":       [...],  
    "warning":     [...],  
    "info":        [...],
@@ -85,10 +83,17 @@ Results and errors will be returned in JSON format
 }
 
 ```
-The individual validation results have the structure:
+The individual validation results contain the responses of the particular validation rule and have the structure:
 ```json
 {
-   "rule": str,
+   "name": str,
+   "result": str,
+   "details": dict
+}
+```
+where details contains the results of the validation rules individual checks
+```json
+{
    "message": str,
    "severity": str,
    "sheet_name": str,
@@ -97,7 +102,7 @@ The individual validation results have the structure:
 }
 ```
 
-### Validation Message Types
+### Validation Message Severities
 There are several error types that can be returned:
 - **Admin errors**: these are likely either Python errors or schema design errors.
 - **Admin info**: Information about dynamic schema generation or other information that could be useful for debugging.
@@ -109,7 +114,7 @@ There are several error types that can be returned:
 ### Validation Message Translations
 Most user messages (Error, Warnings, Info, Passed) support translations into other languages. This is a work in progress. If a message is not available for a specific language, the message will default to English. 
 
-See [translations](locales/README.md) for details on managing/expanding these.
+See [translations](../jive_i18n/README.md) for details on managing/expanding these.
 
 ## Contributing and Reporting Issues
 If you are interested in expanding the list of supported languages for the validation messages get in touch. 

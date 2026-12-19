@@ -12,7 +12,7 @@ def get_matching_unique_columns(
         sheet_name (str): the schema sheet to match with
 
     Returns:
-        list[Any] | list[str]: a list of matched columns
+        a list of matched columns
     """
 
     sheet = schema.get_schema_loaded_sheet(sheet_name)

@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 
-from argus.locales.il8n import _
+from argus.i18n import localise
 
 from ..common.list_matching import (
     FuzzMatch,
@@ -17,25 +17,28 @@ from ..validators.base import SeverityLevel, ValidationResult
 
 
 class BaseExcelLoader:
+    """Matches excel sheets and columns to schema sheets and columns."""
+
     def match_excel_columns_to_schema(
         self, excel_columns: list[str], schema_sheet: SchemaSheetMap
     ) -> tuple[list[ValidationResult], list[DataColumnMap]]:
         """trys to match an excel column to a schema column.
 
-            First, a literal match is attempted. If one is found this
-            is returned
+        First, a literal match is attempted. If one is found this
+        is returned
 
-            If there is no literal match and fuzzy matching is enabled
-            then a fuzzy match is attempted. If a match is made to only
-            one column then this is returned. If a match is made to more than
-            one column then no match is returned.
+        If there is no literal match and fuzzy matching is enabled
+        then a fuzzy match is attempted. If a match is made to only
+        one column then this is returned. If a match is made to more than
+        one column then no match is returned.
 
         Args:
             excel_columns (List): list of escel columns
             schema_sheet (SchemaSheetMap): schema sheet to search against
 
         Returns:
-            tuple[List[ValidationResult], List[DataColumnMap]]: _description_
+            validation results if any
+            mapped columns
         """
         results: list[ValidationResult] = []
         matches: list[DataColumnMap] = []
@@ -63,8 +66,7 @@ class BaseExcelLoader:
                     # ideally this should not happen
                     results.append(
                         ValidationResult(
-                            rule="Match excel column to schema",
-                            message=self._(
+                            message=self.localise(
                                 "base_excel_loader.match_excel_columns_to_schema.multiple_literal_matches",
                                 sheet=schema_sheet.standard_name,
                                 column=column.standard_name,
@@ -91,8 +93,7 @@ class BaseExcelLoader:
 
                     results.append(
                         ValidationResult(
-                            rule="Match excel column to schema",
-                            message=self._(
+                            message=self.localise(
                                 "base_excel_loader.match_excel_columns_to_schema.fuzzy_match",
                                 sheet=schema_sheet.standard_name,
                                 column=column.standard_name,
@@ -106,8 +107,7 @@ class BaseExcelLoader:
                 else:
                     results.append(
                         ValidationResult(
-                            rule="Match excel column to schema",
-                            message=self._(
+                            message=self.localise(
                                 "base_excel_loader.match_excel_columns_to_schema.fuzzy_match_miltiple",
                                 sheet=schema_sheet.standard_name,
                                 column=column.standard_name,
@@ -126,20 +126,21 @@ class BaseExcelLoader:
     ) -> tuple[str, list[ValidationResult]]:
         """Trys to match an excel sheet name to a schema sheet name.
 
-            First, a literal match is attempted. If one is found this
-            is returned
+        First, a literal match is attempted. If one is found this
+        is returned
 
-            If there is no literal match and fuzzy matching is enabled
-            then a fuzzy match is attempted. If a match is made to only
-            one sheet then this is returned. If a match is made to more than
-            one sheet then no match is returned.
+        If there is no literal match and fuzzy matching is enabled
+        then a fuzzy match is attempted. If a match is made to only
+        one sheet then this is returned. If a match is made to more than
+        one sheet then no match is returned.
+
         Args:
             sheet_name (str): excel sheet to be matched
             schema_sheets (List[SheetMapping]): schema sheets to match to.
 
         Returns:
-            tuple[str, List[ValidationResult]]: the schema sheet standard name
-            if matched, a list of any validation warnings if relevant.
+            the schema sheet standard name if matched
+            a list of any validation warnings if any.
         """
         results: list[ValidationResult] = []
         fuzzy_matched_values_schema: dict[str, list[FuzzMatch]] = {}
@@ -167,8 +168,7 @@ class BaseExcelLoader:
             ):
                 results.append(
                     ValidationResult(
-                        rule="Match excel sheeet to schema",
-                        message=self._(
+                        message=self.localise(
                             "base_excel_loader.match_excel_sheet_to_schema.matching_term",
                             excel_sheet=excel_sheet_name,
                             schema_sheet=sheet_config.standard_name,
@@ -188,8 +188,7 @@ class BaseExcelLoader:
                 sheet_name = list(fuzzy_matched_values_schema.keys())[0]
                 results.append(
                     ValidationResult(
-                        rule="Match excel sheeet to schema",
-                        message=self._(
+                        message=self.localise(
                             "base_excel_loader.match_excel_sheet_to_schema.fuzzy_match",
                             excel_sheet=excel_sheet_name,
                             schema_sheet=sheet_name,
@@ -204,8 +203,7 @@ class BaseExcelLoader:
                 # fuzzy match to multiple schema sheets
                 results.append(
                     ValidationResult(
-                        rule="Match excel sheeet to schema",
-                        message=self._(
+                        message=self.localise(
                             "base_excel_loader.match_excel_sheet_to_schema.fuzzy_match_multiple",
                             excel_sheet=excel_sheet_name,
                             count=len(fuzzy_matched_values_schema.keys()),
@@ -233,13 +231,12 @@ class BaseExcelLoader:
             sheet_name (str): name of excel sheet
 
         Returns:
-            ValidationResult | None: validation error if duplicates are found.
+            validation error if duplicates are found.
         """
         duplicate_columns = duplicate_list_items(lower_list_items(columns))
         if duplicate_columns:
             result = ValidationResult(
-                rule="Excel Sheet Loading",
-                message=self._(
+                message=self.localise(
                     "base_excel_loader.check_duplicate_columns",
                     excel_sheet=sheet_name,
                     count=len(duplicate_columns),
@@ -250,18 +247,21 @@ class BaseExcelLoader:
             )
             return result
 
-    def _(self, key: str, **kwargs: str | int | float):
-        return _(key, **kwargs)
+    def localise(self, key: str, **kwargs: str | int | float):
+        return localise(key, **kwargs)
 
 
 @dataclass(slots=True)
 class ExcelLoaderData:
+    """Stores the classified excel data"""
+
     loaded_sheets: list[DataSheetMap] = field(default_factory=list)
     unloaded_sheets: list[DataSheetMap] = field(default_factory=list)
     unexpected_sheets: list[str] = field(default_factory=list)
     hidden_sheets: list[str] = field(default_factory=list)
 
-    def set_column_map_for_loaded_sheet(self, sheet: str, column_maps: list[DataColumnMap]):
+    def set_column_map_for_loaded_sheet(self, sheet: str, column_maps: list[DataColumnMap]) -> None:
+        """Sets a column map for a loaded sheet"""
         loaded_sheet = self.get_loaded_sheet(sheet)
         if loaded_sheet is not None:
             loaded_sheet.set_column_map(column_maps)
@@ -270,7 +270,7 @@ class ExcelLoaderData:
         """Gets all the standard names for the loaded excel sheets
 
         Returns:
-            List[str]: List of sheet names.
+            List of sheet names.
         """
         return [sheet.schema_sheet_name for sheet in self.loaded_sheets]
 
@@ -281,7 +281,7 @@ class ExcelLoaderData:
         This is related to dynamic model creation process.
 
         Returns:
-            List[str]: List of sheet names.
+            List of sheet names.
         """
         return [sheet.data_sheet_name for sheet in self.loaded_sheets if not sheet.auto_loaded]
 
@@ -289,7 +289,7 @@ class ExcelLoaderData:
         """Gets all the standard names for the loaded excel sheets
 
         Returns:
-            List[str]: List of sheet names.
+            List of sheet names.
         """
         return [sheet.schema_sheet_name for sheet in self.unloaded_sheets]
 
@@ -300,7 +300,7 @@ class ExcelLoaderData:
             sheet_name (str): Excel sheets to be searched for
 
         Returns:
-            SheetMap | None: Loaded sheet details if found
+            Loaded sheet details if found
         """
         for sheet in self.loaded_sheets:
             if sheet.schema_sheet_name == sheet_name:
@@ -308,6 +308,11 @@ class ExcelLoaderData:
         return None
 
     def remove_loaded_sheet(self, sheet_name: str):
+        """Removes a sheet from the list of loaded sheets
+
+        Args:
+            sheet_name (str): sheet to remove.
+        """
         for idx, sheet in enumerate(self.loaded_sheets):
             if sheet.schema_sheet_name == sheet_name:
                 _ = self.loaded_sheets.pop(idx)
@@ -319,7 +324,7 @@ class ExcelLoaderData:
             sheet_name (str): Excel sheets to be searched for
 
         Returns:
-            List[SheetMap] | None: Loaded sheet details if found
+            Loaded sheet details if found
         """
         sheets: list[DataSheetMap] = []
         for sheet in self.loaded_sheets:

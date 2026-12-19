@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import BinaryIO
 
 import fastexcel
 import polars as pl
@@ -11,29 +12,68 @@ from .base import (
 )
 from .base_excel_loader import BaseExcelLoader
 
+ExcelSource = Path | str | BinaryIO | bytes
+"""Types of sources allowed for excel files."""
+
 
 class ExcelLoader(BaseExcelLoader):
+    """Used to load an excel file and match its sheets and columns
+    to a schema. Performs some initial checks on the sheets and columns.
+
+    Docs Site Reference:
+        Process overview :
+            `/Argus/Guides/loading-and-matching-excel-files.md`
+
+    Args:
+        schema_config (BaseDatasetSchema): Expected schema configuration for the
+        loaded excel dataset
+    """
+
     def __init__(self, schema_config: BaseDatasetSchema):
         self.schema: BaseDatasetSchema = schema_config
 
+    @staticmethod
+    def _to_source(source: ExcelSource) -> Path | str | bytes:
+        """Normalise any supported input to something fastexcel accepts.
+
+        Args:
+            source (ExcelSource): Source of the excel data.
+
+        Raises:
+            ValueError: If no data was read in the source
+
+        Returns:
+            The excel data in a fastexcel accepted format
+        """
+        if isinstance(source, (Path, str)):
+            # on local disk
+            return source
+        if isinstance(source, bytes):
+            # HTTP response body, bytes
+            return source
+        data = source.read()
+        if not data:
+            raise ValueError("Empty file-like object passed to ExcelLoader.load()")
+        return data
+
     def load(
-        self, filepath: Path, load_all_sheets: bool = False
+        self, filepath: ExcelSource, load_all_sheets: bool = False
     ) -> tuple[ExcelLoaderData, list[ValidationResult]]:
         """Loads an excel file, does some checking and sorting of the sheets.
 
         Args:
-            filepath (Path): Filepath of excel file. Might change for api call.
+            filepath (ExcelSource): Source for the excel data.
             load_all_sheets (bool): loaded all unmapped sheets. used for dynamic
                 schema generation. Defaults to 'False'
+
         Returns:
-            tuple[ExcelLoaderData,  List[ValidationResult]]:
-            class that contains the loaded data, sheets etc,
+            class that contains the loaded and mapped data, sheets, columns.
             list of validation warnings
 
         """
         results: list[ValidationResult] = []
         # get a list of excel sheet names
-        excel_file = fastexcel.read_excel(filepath)
+        excel_file = fastexcel.read_excel(self._to_source(filepath))
         all_sheets = excel_file.sheet_names
         # lower sheet names for easier comparison later
         # all_sheets = list(map(str.lower, all_sheets))
@@ -43,6 +83,20 @@ class ExcelLoader(BaseExcelLoader):
         def _load_excel_sheet(
             excel_file: fastexcel.ExcelReader, sheet_name: str, schema_sheet_name: str | None = None
         ) -> bool:
+            """Loads the excel sheet as a dataframe. Checks for:
+            - hidden sheets
+            - un-named columns that contain data
+            - duplicate column names (as column names are all lowered)
+
+            Args:
+                excel_file (fastexcel.ExcelReader): Excel file to load from
+                sheet_name (str): Name of the excel sheet to load
+                schema_sheet_name (str | None, optional): Name of the schema sheet matched to the
+                    excel sheet. Defaults to None.
+
+            Returns:
+                False if any issues/errors were found, otherwise true
+            """
             excel_sheet = excel_file.load_sheet(
                 sheet_name, whitespace_as_null=True, skip_whitespace_tail_rows=True
             )
@@ -64,8 +118,7 @@ class ExcelLoader(BaseExcelLoader):
                 data_df = data_df.drop([str(column["name"]) for column in unnamed_columns])
                 results.append(
                     ValidationResult(
-                        rule="Unnamed sheet columns",
-                        message=self._(
+                        message=self.localise(
                             "excel_loader._load_excel_sheet.unnamed_columns",
                             sheet=sheet_name,
                             count=len(unnamed_columns),
@@ -108,8 +161,7 @@ class ExcelLoader(BaseExcelLoader):
                 else:
                     results.append(
                         ValidationResult(
-                            rule="Getting Schema Sheet",
-                            message=self._(
+                            message=self.localise(
                                 "helpers.get_loaded_sheet", sheet=l_mapped_name, sheet_type="excel"
                             ),
                             severity=SeverityLevel.ERROR,
@@ -161,8 +213,7 @@ class ExcelLoader(BaseExcelLoader):
             if l_mapped_name and l_results and u_mapped_name and u_results:
                 results.append(
                     ValidationResult(
-                        rule="Match excel sheeet to schema",
-                        message=self._(
+                        message=self.localise(
                             "excel_loader.load.multiple_matches", sheet=excel_sheet_name
                         ),
                         severity=SeverityLevel.INFO,

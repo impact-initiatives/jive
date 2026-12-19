@@ -1,5 +1,6 @@
 import json
 from datetime import UTC, datetime
+from logging import Logger
 
 from azure.core.exceptions import ResourceExistsError, ResourceNotFoundError
 from azure.core.paging import ItemPaged
@@ -15,11 +16,11 @@ settings = get_settings()
 
 class BaseWorker:
     def __init__(self, logger_name: str, description: str, queue_name: str) -> None:
-        self.logger = get_logger(f"jive.{logger_name}")
-        self.description = description
+        self.logger: Logger = get_logger(f"jive.{logger_name}")
+        self.description: str = description
         self.queue_name: str = queue_name
-        self.POISON_QUEUE_NAME = f"{queue_name}-poison"
-        self.jira_client = JiraClient()
+        self.POISON_QUEUE_NAME: str = f"{queue_name}-poison"
+        self.jira_client: JiraClient = JiraClient()
 
     def get_queue_client(self, queue_name: str) -> QueueClient:
         return QueueClient.from_connection_string(

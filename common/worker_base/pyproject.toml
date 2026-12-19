@@ -20,6 +20,9 @@ jive_logging = { path = "../../common/jive_logging" , editable = true }
 [project.scripts]
 worker-base = "worker_base:main"
 
+[tool.uv.build-backend]
+module-name = "worker_base"
+
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"

@@ -1,0 +1,7 @@
+---
+import Default from '@astrojs/starlight/components/SiteTitle.astro';
+
+declare const __DOC_VERSION__: string;
+---
+<Default><slot /></Default>
+<span class="sl-text-sm sl-opacity-70">v{__DOC_VERSION__}</span>

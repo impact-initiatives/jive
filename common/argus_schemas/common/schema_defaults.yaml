@@ -136,7 +136,7 @@ definitions:
     alternate_names: ["consentement"]
     process_values:
       - process_name: "consent_check_validation"
-        values: ["yes", "oui"]
+        values: ["yes", "oui", "si"]
 
   _id_column:
     standard_name: "_id"
