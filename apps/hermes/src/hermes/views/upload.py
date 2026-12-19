@@ -24,6 +24,8 @@ with programme_column:
         index=None,
         placeholder=localise("upload.programme_dropdown.placeholder"),
         help=localise("upload.programme_dropdown.help"),
+        persist_state="session",
+        key="programme_type_key",
     )
 
 
@@ -33,6 +35,8 @@ with output_column:
         ("Dataset", "Analysis"),
         index=None,
         placeholder=localise("upload.output_dropdown.placeholder"),
+        persist_state="session",
+        key="output_type_key",
     )
 uploaded_file = st.file_uploader(localise("upload.file_upload.title"), type=["xls", "xlsx"])
 run_validation = st.button(

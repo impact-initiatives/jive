@@ -22,9 +22,12 @@ if readme:
 build_severity_list()
 
 # --- search
-
-search_text = st.text_input(f"{localise('rules.search')}", placeholder="e.g. rule name…")
-
+search_text = st.text_input(
+    f"{localise('rules.search')}",
+    placeholder="rule name…",
+    key="rules_search_filter",
+    persist_state="session",
+)
 index = build_rules_index()
 if not index:
     _ = st.info(f"{localise('rules.not_found')}")

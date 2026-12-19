@@ -4,8 +4,7 @@ import re
 import polars as pl
 import streamlit as st
 import xlsxwriter
-from argus.orchestrator.output_models import ValidatorResponse
-from argus.validators.base import SeverityLevel, ValidationResult
+from argus.validators.base import SeverityLevel, ValidationResult, ValidatorResponse
 
 from hermes.common.data import (
     ValidationData,
@@ -14,7 +13,7 @@ from hermes.common.data import (
     load_session_results,
 )
 from hermes.common.docs import render_rule_help
-from hermes.common.severity import SEVERITY_ORDER, build_severity_badge
+from hermes.common.severity import SEVERITY_ORDER, build_severity_badge, build_severity_list
 from hermes.config import FOCUS_RULE_KEY
 from hermes.i18n import localise
 
@@ -68,40 +67,40 @@ for widget_key in FILTER_WIDGET_KEYS:
     if widget_key not in st.session_state and saved_key in st.session_state:
         st.session_state[widget_key] = st.session_state[saved_key]
 
-
-def _save_filter_state(widget_key: str) -> None:
-    """Copy the widget's current selection to a plain session-state key."""
-    st.session_state[f"{widget_key}_saved"] = st.session_state[widget_key]
-
-
 # rule selected from summary page
 pending_rule = st.session_state.pop(FOCUS_RULE_KEY, None)
 if pending_rule is not None and pending_rule in rule_options:
     st.session_state["rules_filter"] = [pending_rule]
 
 # page filters
-severities = st.multiselect(
-    f"{localise('results.severity_filter')}",
-    options=list(severity_rank),
-    default=default_severity,
-    key="severity_filter",
-    on_change=_save_filter_state,
-    args=("severity_filter",),
-)
+with st.container(horizontal=True, horizontal_alignment="right"):
+    filter_col, help_col = st.columns([8, 2], vertical_alignment="bottom")
+    with filter_col:
+        severities = st.multiselect(
+            f"{localise('results.severity_filter')}",
+            options=list(severity_rank),
+            default=default_severity,
+            key="severity_filter",
+            args=("severity_filter",),
+            persist_state="session",
+        )
+    with help_col, st.popover(f"ℹ️ {localise('results.severity_filter.info')}"):
+        build_severity_list(heading=False)
+
 rules = st.multiselect(
     f"{localise('results.rule_filter')}",
     options=rule_options,
     default=[],
     key="rules_filter",
-    on_change=_save_filter_state,
     args=("rules_filter",),
+    persist_state="session",
 )
 search = st.text_input(
     f"{localise('results.search_filter')}",
     placeholder="e.g. column name…",
     key="search_filter",
-    on_change=_save_filter_state,
     args=("search_filter",),
+    persist_state="session",
 )
 
 filtered_severities = set(severities)

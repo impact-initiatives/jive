@@ -124,6 +124,9 @@ msgstr "{count_responses} résultat(s), {total_rows} ligne(s) de détail au tota
 msgid "results.severity_filter"
 msgstr "Sévérités"
 
+msgid "results.severity_filter.info"
+msgstr "À propos des Sévérités"
+
 msgid "results.rule_filter"
 msgstr "Règles"
 

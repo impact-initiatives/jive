@@ -124,6 +124,9 @@ msgstr "{count_responses} result(s), {total_rows} detail row(s) in total. Each s
 msgid "results.severity_filter"
 msgstr "Severities"
 
+msgid "results.severity_filter.info"
+msgstr "About Severities"
+
 msgid "results.rule_filter"
 msgstr "Rules"
 
@@ -141,6 +144,8 @@ msgstr "This result has no further details."
 
 msgid "results.download"
 msgstr "Download filtered results (Excel)"
+
+
 
 ### programme documentation page
 
