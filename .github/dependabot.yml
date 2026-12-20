@@ -29,7 +29,7 @@ updates:
 
   - package-ecosystem: "npm" 
     directories: 
-      - "/apps/doc-site"
+      - "/apps/docs-site"
     schedule:
       interval: "weekly"
       day: "sunday"
