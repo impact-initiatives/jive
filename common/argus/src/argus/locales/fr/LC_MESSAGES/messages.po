@@ -147,7 +147,7 @@ msgstr "{count} valeurs de '{question_column}' dans la feuille '{sheet}' avaient
 
 #: src/argus/validators/data_validators/raw_clean_cleaning_log_validator.py:363
 msgid "raw_clean_cleaning_log_validator.diff_no_cleaning_log"
-msgstr "{count} différences ont été trouvées entre la feuille '{clean_sheet}' et '{raw_sheet}' mais aucun journal de nettoyage n'a été trouvé. Consultez la sortie pour plus de détails."
+msgstr "Il y a eu {count} différences entre la feuille '{clean_sheet}' et la feuille '{raw_sheet}', mais aucun journal de nettoyage n'a été trouvé ou celui-ci était vide. Consultez les résultats pour plus de détails."
 
 #: src/argus/validators/data_validators/survey_choices_validator.py:368
 msgid "survey_choices_validator.invalid_values"
@@ -222,6 +222,9 @@ msgstr "Trop de valeurs de la colonne '{source_column}' de la feuille '{source_s
 #: src/argus/validators/data_helpers.py:543
 msgid "data_helpers.check_data_exists"
 msgstr "La feuille {sheet} ne contenait aucune donnée, la règle de validation n'a donc pas pu être exécutée. Si cette feuille n'a légitimement aucune ligne, cette erreur peut être ignorée."
+
+msgid "sheet.empty"
+msgstr "La feuille '{sheet}' était vide, la règle de validation n'a donc pas été appliquée. "
 
 #: src/argus/orchestrator/validation_pipeline.py:131
 msgid "validation_pipeline.calamine_cell_error"

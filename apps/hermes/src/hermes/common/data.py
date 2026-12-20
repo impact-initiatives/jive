@@ -27,7 +27,7 @@ class ValidationData(NamedTuple):
     response: PipelineResponse
     validators_frame: pl.DataFrame
     #: (rule name, index within the validator's details), dataframe
-    item_frames: dict[tuple[str, int], pl.DataFrame | None]
+    item_frames: dict[tuple[int, int], pl.DataFrame | None]
 
 
 VALIDATOR_SCHEMA = {
@@ -140,24 +140,39 @@ def run_pipeline(
     response = ValidationPipeline().run_all(
         filepath=buffer, programme_type=programme_type, output_type=output_type, locale=locale
     )
-    item_frames: dict[tuple[str, int], pl.DataFrame | None] = {}
-    for _, validator in get_validator_items(response):
+    item_frames: dict[tuple[int, int], pl.DataFrame | None] = {}
+    for validator_index, (_severity, validator) in enumerate(get_validator_items(response)):
         for result_index, result in enumerate(validator.details):
-            item_frames[(validator.name, result_index)] = build_result_frame(result)
+            item_frames[(validator_index, result_index)] = build_result_frame(result)
     return ValidationData(response, build_validator_response_summary(response), item_frames)
 
 
+def get_validator_index(data: ValidationData, validator: ValidatorResponse) -> int | None:
+    """Position of ``validator`` in ``data.response``, matched by identity."""
+    for index, (_severity, candidate) in enumerate(get_validator_items(data.response)):
+        if candidate is validator:
+            return index
+    return None
+
+
 def get_item_frame(
-    data: ValidationData, validator: ValidatorResponse, result: ValidationResult
+    data: ValidationData,
+    validator: ValidatorResponse,
+    result: ValidationResult,
+    validator_index: int | None = None,
 ) -> pl.DataFrame | None:
     """The precomputed detail frame for one result, or None.
 
     Matches by identity: within a session the results page
     reads the objects stored under SESSION_KEY.
     """
-    for index, candidate in enumerate(validator.details):
+    if validator_index is None:
+        validator_index = get_validator_index(data, validator)
+        if validator_index is None:
+            return None
+    for result_index, candidate in enumerate(validator.details):
         if candidate is result:
-            return data.item_frames.get((validator.name, index))
+            return data.item_frames.get((validator_index, result_index))
     return None
 
 

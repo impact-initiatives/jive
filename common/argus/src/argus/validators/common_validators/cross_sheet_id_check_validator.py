@@ -92,11 +92,25 @@ class CrossSheetIdCheck(BaseValidator):
                 issue_message = self.localise("cross_sheet_id_check_validator.id_check_isin.issue")
 
             result, data_loaded_sheets = get_data_loaded_sheets(
-                data=data, sheet_names=[self.master_sheet]
+                data=data, sheet_names=[self.master_sheet], check_data=False
             )
 
             if result is not None:
                 raise MissingComponents([result])
+
+            if len(data_loaded_sheets[self.master_sheet].data) < 1:
+                # empty master sheet (most likely a cleaning log) so dont proceed further
+                response.details.append(
+                    ValidationResult(
+                        message=self.localise(
+                            "sheet.empty",
+                            sheet=self.master_sheet,
+                        ),
+                        sheet_name=self.master_sheet,
+                        severity=SeverityLevel.INFO,
+                    )
+                )
+                return response
 
             for sheet in self.child_sheets:
                 result, child_loaded_sheet = get_data_loaded_sheet(data, sheet, check_data=False)
