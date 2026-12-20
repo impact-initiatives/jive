@@ -21,6 +21,8 @@ Renvoie une `error` si des identifiants sont introuvables.
 
 Vérifie si les identifiants d'une feuille enfant ou traitée (`deletion_log`) sont présents dans une autre feuille (`cleaning_log`) alors qu'ils ne devraient PAS s'y trouver. Par exemple, les identifiants de `deletion_log` ne doivent PAS être dans `cleaning_log`.
 
+Note : si la feuille parente (`cleaning_log`, par exemple) est vide, le processus de validation est ignoré.
+
 Ce contrôle suppose que les identifiants ne doivent pas être trouvés.
 
 Renvoie une `error` si des identifiants sont trouvés.

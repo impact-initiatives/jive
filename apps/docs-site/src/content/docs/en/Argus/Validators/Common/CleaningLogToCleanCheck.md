@@ -9,6 +9,7 @@ Note:
 
 - The precision of `decimal` and `datetime` value checks is reduced to allow more flexible comparisons.
 - Any records in the `cleaning_log` with a `uuid` value of `'all'` are removed from this check.
+- If a `cleaning_log` has no records the validation process is skipped.
 
 **Implementation**: `common_validators/cleaning_log_to_clean_validator.py`
 

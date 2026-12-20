@@ -98,7 +98,7 @@ class CrossSheetIdCheck(BaseValidator):
             if result is not None:
                 raise MissingComponents([result])
 
-            if len(data_loaded_sheets[self.master_sheet].data) < 1:
+            if len(data_loaded_sheets[self.master_sheet].data) < 1 and not self.is_in:
                 # empty master sheet (most likely a cleaning log) so dont proceed further
                 response.details.append(
                     ValidationResult(
