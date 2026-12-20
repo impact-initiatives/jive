@@ -86,7 +86,7 @@ jobs:
       JIVE_API_KEY: ${{ secrets.JIVE_API_KEY }}
       JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
       JIRA_CLOUD_ID: ${{ secrets.JIRA_CLOUD_ID }}
-      JIVE_DOCUMENTATION: ${{ secrets.JIVE_DOCUMENTATION }}
+      JIVE_DOCUMENTATION: ${{ vars.JIVE_DOCUMENTATION }}
       ALLOWED_DOMAINS: ${{ secrets.ALLOWED_DOMAINS }}
       JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
       LOG_ANALYTICS_SHARED_KEY: ${{ secrets.LOG_ANALYTICS_SHARED_KEY }}

@@ -100,7 +100,7 @@ jobs:
           TF_VAR_jive_api_key: ${{ secrets.JIVE_API_KEY }}
           TF_VAR_jira_api_token: ${{ secrets.JIRA_API_TOKEN }}
           TF_VAR_jira_cloud_id: ${{ secrets.JIRA_CLOUD_ID }}
-          TF_VAR_jive_documentation: ${{ secrets.JIVE_DOCUMENTATION }}
+          TF_VAR_jive_documentation: ${{ vars.JIVE_DOCUMENTATION }}
           TF_VAR_jive_worker_validator_version: ${{ env.IMAGE_TAG_WORKER_VALIDATOR }}
         run: |
           set -euo pipefail
