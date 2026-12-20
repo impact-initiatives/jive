@@ -1,5 +1,6 @@
 import io
 import re
+from typing import Any
 
 import polars as pl
 import streamlit as st
@@ -61,16 +62,24 @@ default_severity = [
 
 FILTER_WIDGET_KEYS = ("severity_filter", "rules_filter", "search_filter")
 
+
+def _filter_default(key: str, fallback) -> dict[str, Any]:
+    """Supply ``default`` only when the key has not been seeded in session state."""
+    return {} if key in st.session_state else {"default": fallback}
+
+
 # gets saved filters to maintain filters when chaning pages
 for widget_key in FILTER_WIDGET_KEYS:
     saved_key = f"{widget_key}_saved"
     if widget_key not in st.session_state and saved_key in st.session_state:
         st.session_state[widget_key] = st.session_state[saved_key]
 
+
 # rule selected from summary page
 pending_rule = st.session_state.pop(FOCUS_RULE_KEY, None)
 if pending_rule is not None and pending_rule in rule_options:
     st.session_state["rules_filter"] = [pending_rule]
+    st.session_state["severity_filter"] = default_severity
 
 # page filters
 with st.container(horizontal=True, horizontal_alignment="right"):
@@ -79,10 +88,10 @@ with st.container(horizontal=True, horizontal_alignment="right"):
         severities = st.multiselect(
             f"{localise('results.severity_filter')}",
             options=list(severity_rank),
-            default=default_severity,
             key="severity_filter",
             args=("severity_filter",),
             persist_state="session",
+            **_filter_default("severity_filter", default_severity),
         )
     with help_col, st.popover(f"ℹ️ {localise('results.severity_filter.info')}"):
         build_severity_list(heading=False)
@@ -90,10 +99,10 @@ with st.container(horizontal=True, horizontal_alignment="right"):
 rules = st.multiselect(
     f"{localise('results.rule_filter')}",
     options=rule_options,
-    default=[],
     key="rules_filter",
     args=("rules_filter",),
     persist_state="session",
+    **_filter_default("rules_filter", []),
 )
 search = st.text_input(
     f"{localise('results.search_filter')}",
