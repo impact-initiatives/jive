@@ -53,8 +53,7 @@ services:
       - "8501:8501"
     env_file:
       - ../.env
-    environment:
-      - MAX_EXCEL_ERRORS=500000
+
 
 
   # jive-file-mover:

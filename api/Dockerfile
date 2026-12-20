@@ -1,6 +1,6 @@
 FROM python:3.14-slim-trixie AS builder 
 
-COPY --from=ghcr.io/astral-sh/uv:0.13.7 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
 
 ENV UV_NO_DEV=1
 COPY api/ /app/api
