@@ -156,3 +156,10 @@ VALIDATOR_REGISTRY = {
 Where `"NewValidator"` is the name that will be referenced in the `yaml` file.
 
 Validators can then be linked to any relevant dataset. This is covered in Argus: Datasets and Schemas in `Specfying Validation Rules.`
+
+### Add an Ovierview Document
+All validators have user focused documentation listing its purpose, checks and related severities. These are used by `Hermes` and the documenation site. Add a file in the project to `apps/docs-site/src/content/docs/{en/fr}/Guides/Validators` in the appropriate section. It must have the same name as the name property in the validator:
+```python
+def name(self) -> str:
+    return "NewValidator"  # file must have this name.
+```
