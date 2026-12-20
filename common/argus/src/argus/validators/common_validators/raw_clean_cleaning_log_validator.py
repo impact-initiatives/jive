@@ -135,20 +135,6 @@ class RawToCleanToLogCheck(BaseValidator):
                 if result is not None:
                     raise MissingComponents([result])
 
-                result, cleaning_log_id_columns, clean_data_id_columns = get_id_linking_columns(
-                    schema=self.schema,
-                    data_loaded_sheets=data_loaded_sheets,
-                    source_sheet=self.cleaning_log_sheet,
-                    target_sheet=self.clean_data_sheet,
-                    exclude_id_values=self.exclude_id_values,
-                )
-                results.extend(result)
-                if cleaning_log_id_columns is None or clean_data_id_columns is None:
-                    raise MissingComponents(result)
-
-                assert clean_data_id_columns is not None
-                assert cleaning_log_id_columns is not None
-
                 result, data_loaded_columns = get_data_loaded_columns(
                     data={
                         self.cleaning_log_new_value_column: data_loaded_sheets[
@@ -187,82 +173,101 @@ class RawToCleanToLogCheck(BaseValidator):
 
                 assert schema_change_type_values is not None
 
-                # TRANSFORMATION: transforms data in preparation for comparison
-                # dataframe of actual changes made
-                clean_log_id_columns_filter = (
-                    pl.col(cleaning_log_id_columns.data_column_name)
-                    .cast(pl.Utf8)
-                    .str.strip_chars(" ")
-                )
+                if len(data_loaded_sheets[self.cleaning_log_sheet].data) > 0:
+                    # only check linking columns if there is data
+                    result, cleaning_log_id_columns, clean_data_id_columns = get_id_linking_columns(
+                        schema=self.schema,
+                        data_loaded_sheets=data_loaded_sheets,
+                        source_sheet=self.cleaning_log_sheet,
+                        target_sheet=self.clean_data_sheet,
+                        exclude_id_values=self.exclude_id_values,
+                    )
+                    results.extend(result)
+                    if cleaning_log_id_columns is None or clean_data_id_columns is None:
+                        raise MissingComponents(result)
 
-                modified_rows_df = (
-                    data_loaded_sheets[self.cleaning_log_sheet]
-                    .data.filter(
-                        pl.col(
-                            data_loaded_columns[
-                                self.cleaning_log_change_type_column
-                            ].data_column_name
-                        )
-                        .str.to_lowercase()
-                        .is_in(schema_change_type_values.values)
-                    )
-                    .filter(
-                        (clean_log_id_columns_filter.is_not_null())
-                        & (clean_log_id_columns_filter != "")
-                    )
-                    .select(
-                        [
-                            cleaning_log_id_columns.data_column_name,
-                            data_loaded_columns[
-                                self.cleaning_log_new_value_column
-                            ].data_column_name,
-                            data_loaded_columns[
-                                self.cleaning_log_old_value_column
-                            ].data_column_name,
-                            data_loaded_columns[
-                                self.cleaning_log_change_type_column
-                            ].data_column_name,
-                            data_loaded_columns[self.cleaning_log_question_column].data_column_name,
-                        ]
-                    )
-                )
-
-                # variables/questions in cleaning log where uuid == "all"
-                all_column_variables = (
-                    data_loaded_sheets[self.cleaning_log_sheet]
-                    .data.filter(
+                    assert clean_data_id_columns is not None
+                    assert cleaning_log_id_columns is not None
+                    # TRANSFORMATION: transforms data in preparation for comparison
+                    # dataframe of actual changes made
+                    clean_log_id_columns_filter = (
                         pl.col(cleaning_log_id_columns.data_column_name)
-                        .cast(pl.String)
-                        .str.to_lowercase()
-                        .is_in(self.exclude_id_values)
+                        .cast(pl.Utf8)
+                        .str.strip_chars(" ")
                     )
-                    .select(
-                        pl.col(
-                            data_loaded_columns[self.cleaning_log_question_column].data_column_name
-                        )
-                    )
-                    .unique()
-                    .to_series()
-                    .to_list()
-                )
 
-                if all_column_variables:
-                    results.append(
-                        ValidationResult(
-                            message=self.localise(
-                                "cleaning_log.all_values",
-                                count=len(all_column_variables),
-                                sheet=self.cleaning_log_sheet,
-                                columns=", ".join(all_column_variables),
-                                uuid_column=cleaning_log_id_columns.data_column_name,
-                                question_column=data_loaded_columns[
+                    modified_rows_df = (
+                        data_loaded_sheets[self.cleaning_log_sheet]
+                        .data.filter(
+                            pl.col(
+                                data_loaded_columns[
+                                    self.cleaning_log_change_type_column
+                                ].data_column_name
+                            )
+                            .str.to_lowercase()
+                            .is_in(schema_change_type_values.values)
+                        )
+                        .filter(
+                            (clean_log_id_columns_filter.is_not_null())
+                            & (clean_log_id_columns_filter != "")
+                        )
+                        .select(
+                            [
+                                cleaning_log_id_columns.data_column_name,
+                                data_loaded_columns[
+                                    self.cleaning_log_new_value_column
+                                ].data_column_name,
+                                data_loaded_columns[
+                                    self.cleaning_log_old_value_column
+                                ].data_column_name,
+                                data_loaded_columns[
+                                    self.cleaning_log_change_type_column
+                                ].data_column_name,
+                                data_loaded_columns[
                                     self.cleaning_log_question_column
                                 ].data_column_name,
-                            ),
-                            severity=SeverityLevel.INFO,
-                            sheet_name=self.cleaning_log_sheet,
+                            ]
                         )
                     )
+
+                    # variables/questions in cleaning log where uuid == "all"
+                    all_column_variables = (
+                        data_loaded_sheets[self.cleaning_log_sheet]
+                        .data.filter(
+                            pl.col(cleaning_log_id_columns.data_column_name)
+                            .cast(pl.String)
+                            .str.to_lowercase()
+                            .is_in(self.exclude_id_values)
+                        )
+                        .select(
+                            pl.col(
+                                data_loaded_columns[
+                                    self.cleaning_log_question_column
+                                ].data_column_name
+                            )
+                        )
+                        .unique()
+                        .to_series()
+                        .to_list()
+                    )
+
+                    if all_column_variables:
+                        results.append(
+                            ValidationResult(
+                                message=self.localise(
+                                    "cleaning_log.all_values",
+                                    count=len(all_column_variables),
+                                    sheet=self.cleaning_log_sheet,
+                                    columns=", ".join(all_column_variables),
+                                    uuid_column=cleaning_log_id_columns.data_column_name,
+                                    question_column=data_loaded_columns[
+                                        self.cleaning_log_question_column
+                                    ].data_column_name,
+                                ),
+                                severity=SeverityLevel.INFO,
+                                sheet_name=self.cleaning_log_sheet,
+                            )
+                        )
 
             # Gets the difference between raw and clean sheets and compares
             # this to the cleaning log
@@ -424,7 +429,10 @@ class RawToCleanToLogCheck(BaseValidator):
                 # there is a cleaning log record when there should be one for a uuid and question
                 # if the actual values are incorrect that should be picked up
                 # by CleaningLogToCleanCheck
-                if self.cleaning_log_sheet is not None:
+                if (
+                    self.cleaning_log_sheet is not None
+                    and len(data_loaded_sheets[self.cleaning_log_sheet].data) > 0
+                ):
                     difference_issue_message = self.localise(
                         "raw_clean_cleaning_log_validator.cleaning_log_diff.issue",
                         sheet=self.cleaning_log_sheet,

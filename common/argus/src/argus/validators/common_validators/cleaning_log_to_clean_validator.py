@@ -117,19 +117,6 @@ class CleaningLogToCleanCheck(BaseValidator):
             if result is not None:
                 raise MissingComponents([result])
 
-            result, cleaning_log_id_columns, clean_data_id_columns = get_id_linking_columns(
-                schema=self.schema,
-                data_loaded_sheets=data_loaded_sheets,
-                source_sheet=self.cleaning_log_sheet,
-                target_sheet=self.clean_data_sheet,
-                exclude_id_values=self.exclude_id_values,
-            )
-            if clean_data_id_columns is None or cleaning_log_id_columns is None:
-                raise MissingComponents(result)
-
-            assert cleaning_log_id_columns is not None
-            assert clean_data_id_columns is not None
-
             result, data_loaded_columns = get_data_loaded_columns(
                 data={
                     self.cleaning_log_new_value_column: data_loaded_sheets[self.cleaning_log_sheet],
@@ -160,6 +147,33 @@ class CleaningLogToCleanCheck(BaseValidator):
                 raise MissingComponents([result])
 
             assert schema_change_type_values is not None
+
+            if len(data_loaded_sheets[self.cleaning_log_sheet].data) < 1:
+                # empty cleaning log so dont proceed further
+                response.details.append(
+                    ValidationResult(
+                        message=self.localise(
+                            "sheet.empty",
+                            sheet=self.cleaning_log_sheet,
+                        ),
+                        sheet_name=self.cleaning_log_sheet,
+                        severity=SeverityLevel.INFO,
+                    )
+                )
+                return response
+
+            result, cleaning_log_id_columns, clean_data_id_columns = get_id_linking_columns(
+                schema=self.schema,
+                data_loaded_sheets=data_loaded_sheets,
+                source_sheet=self.cleaning_log_sheet,
+                target_sheet=self.clean_data_sheet,
+                exclude_id_values=self.exclude_id_values,
+            )
+            if clean_data_id_columns is None or cleaning_log_id_columns is None:
+                raise MissingComponents(result)
+
+            assert cleaning_log_id_columns is not None
+            assert clean_data_id_columns is not None
 
             # TRANSFORMATION: transforms data in preparation for comparison
             # dataframe of actual changes made
@@ -211,7 +225,8 @@ class CleaningLogToCleanCheck(BaseValidator):
                             ].data_column_name,
                         ),
                         sheet_name=self.cleaning_log_sheet,
-                        severity=SeverityLevel.ERROR,
+                        # left as a warning incase the wrong values are being used.
+                        severity=SeverityLevel.WARNING,
                     )
                 )
                 response.details.extend(results)

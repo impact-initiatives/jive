@@ -52,6 +52,7 @@ if (
     and output_type is not None
     and programme_type is not None
 ):
+    run_pipeline.clear()
     with st.spinner(localise("upload.file_upload.spinner"), width="stretch", show_time=True):
         st.session_state[SESSION_KEY] = run_pipeline(
             uploaded_file.getvalue(),

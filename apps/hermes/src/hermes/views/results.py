@@ -125,7 +125,10 @@ def search_data(data: pl.DataFrame, regex: str) -> bool:
 
 
 def search_validation_result(
-    validator_response: ValidatorResponse, validation_result: ValidationResult, regex: str
+    validator_index: int,
+    validator_response: ValidatorResponse,
+    validation_result: ValidationResult,
+    regex: str,
 ) -> bool:
     """Searches the results message and data values of a validation result.
 
@@ -140,8 +143,9 @@ def search_validation_result(
     if re.search(regex, validation_result.message):
         return True
     if validation_data is not None:
-        # only have this to stop linting error as page wont load if stored is none at start of page
-        frame = get_item_frame(validation_data, validator_response, validation_result)
+        frame = get_item_frame(
+            validation_data, validator_response, validation_result, validator_index
+        )
         return frame is not None and search_data(frame, regex)
     else:
         return False
@@ -150,9 +154,13 @@ def search_validation_result(
 #  visible validators, in severity order
 
 visible_validator_responses: list[
-    tuple[ValidatorResponse, list[tuple[SeverityLevel, list[ValidationResult]]]]
+    tuple[
+        int,
+        ValidatorResponse,
+        list[tuple[SeverityLevel, list[ValidationResult]]],
+    ]
 ] = []
-for bucket_severity, validator_response in validator_responses:
+for validator_index, (bucket_severity, validator_response) in enumerate(validator_responses):
     if filtered_rules is not None and validator_response.name not in filtered_rules:
         continue
 
@@ -181,7 +189,9 @@ for bucket_severity, validator_response in validator_responses:
             filter_search_pattern
             and not name_match
             and not any(
-                search_validation_result(validator_response, result, filter_search_pattern)
+                search_validation_result(
+                    validator_index, validator_response, result, filter_search_pattern
+                )
                 for result in results
             )
         ):
@@ -191,22 +201,39 @@ for bucket_severity, validator_response in validator_responses:
     # sort the responses
     if filtered_validator_response_groups:
         filtered_validator_response_groups.sort(key=lambda group: SEVERITY_ORDER.index(group[0]))
-        visible_validator_responses.append((validator_response, filtered_validator_response_groups))
+        visible_validator_responses.append(
+            (validator_index, validator_response, filtered_validator_response_groups)
+        )
 
 _ = st.markdown(f"{localise('results.search_result', count=len(visible_validator_responses))}")
 
 # Display the results. one expander per validator, messages labelled with their severity
 
-for validator_response, filtered_validator_response_groups in visible_validator_responses:
-    # parent validator
+for (
+    validator_index,
+    validator_response,
+    filtered_validator_response_groups,
+) in visible_validator_responses:
     severity_summary = " ".join(
         build_severity_badge(severity, f"({len(results)})")
         if results
         else build_severity_badge(severity)
         for severity, results in filtered_validator_response_groups
     )
+    sheet_names = sorted(
+        {
+            result.sheet_name
+            for _severity, results in filtered_validator_response_groups
+            for result in results
+            if result.sheet_name
+        }
+    )
+    header_parts = [validator_response.name]
+    if sheet_names:
+        header_parts.append(", ".join(sheet_names))
+    header_parts.append(severity_summary)
     with st.expander(
-        f"{validator_response.name} -- {severity_summary}",
+        " -- ".join(header_parts),
         expanded=(validator_response.name == pending_rule),
     ):
         render_rule_help(validator_response.name)
@@ -221,7 +248,9 @@ for validator_response, filtered_validator_response_groups in visible_validator_
                 # for each result in the severity grouping
                 _ = st.markdown(f"{build_severity_badge(severity)} — {result.message}")
 
-                result_details_df = get_item_frame(validation_data, validator_response, result)
+                result_details_df = get_item_frame(
+                    validation_data, validator_response, result, validator_index
+                )
                 if result_details_df is None:
                     _ = st.caption(f"{localise('results.result_no_details')}")
                 else:
@@ -250,7 +279,11 @@ if visible_validator_responses:
         used_sheet_names.add(cleaned.lower())
         return cleaned
 
-    for validator_response, filtered_validator_response_groups in visible_validator_responses:
+    for (
+        validator_index,
+        validator_response,
+        filtered_validator_response_groups,
+    ) in visible_validator_responses:
         validator_frames: list[pl.DataFrame] = []
 
         if not any(results for _severity, results in filtered_validator_response_groups):
@@ -275,7 +308,9 @@ if visible_validator_responses:
                         pl.lit(result.sheet_name or "").alias("sheet_name"),
                         pl.lit(result.column_name or "").alias("column_name"),
                     )
-                    result_details_df = get_item_frame(validation_data, validator_response, result)
+                    result_details_df = get_item_frame(
+                        validation_data, validator_response, result, validator_index
+                    )
                     validator_frames.append(
                         identity.join(result_details_df, how="cross")
                         if result_details_df is not None

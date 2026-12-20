@@ -147,7 +147,7 @@ msgstr "{count} '{question_column}' values in the sheet '{sheet}' had a {uuid_co
 
 #: src/argus/validators/data_validators/raw_clean_cleaning_log_validator.py:363
 msgid "raw_clean_cleaning_log_validator.diff_no_cleaning_log"
-msgstr "There were {count} differences found between the '{clean_sheet}' sheet and the '{raw_sheet}' but no cleaning log was found. Check the output for details."
+msgstr "There were {count} differences found between the '{clean_sheet}' sheet and the '{raw_sheet}' but no cleaning log was found or the cleaning log was empty. Check the output for details."
 
 #: src/argus/validators/data_validators/survey_choices_validator.py:368
 msgid "survey_choices_validator.invalid_values"
@@ -221,6 +221,9 @@ msgstr "Too many values in sheet '{source_sheet}' Column '{source_column}' were 
 #: src/argus/validators/data_helpers.py:543
 msgid "data_helpers.check_data_exists"
 msgstr "The sheet {sheet} contained no data so the validation rule could not be completed. If this sheet legimately has no rows this error can be ignored."
+
+msgid "sheet.empty"
+msgstr "The '{sheet}' sheet was empty so the validation rule was skipped. "
 
 #: src/argus/orchestrator/validation_pipeline.py:131
 msgid "validation_pipeline.calamine_cell_error"
