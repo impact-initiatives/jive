@@ -3,6 +3,7 @@ from typing import override
 import polars as pl
 
 from ...common.list_matching import filter_list
+from ...common.schema_matching import get_matching_unique_columns
 from ...loaders.base_excel_loader import ExcelLoaderData
 from ...models.base_dataset_schemas import BaseDatasetSchema
 from ..base import (
@@ -117,19 +118,6 @@ class CleaningLogToCleanCheck(BaseValidator):
             if result is not None:
                 raise MissingComponents([result])
 
-            result, cleaning_log_id_columns, clean_data_id_columns = get_id_linking_columns(
-                schema=self.schema,
-                data_loaded_sheets=data_loaded_sheets,
-                source_sheet=self.cleaning_log_sheet,
-                target_sheet=self.clean_data_sheet,
-                exclude_id_values=self.exclude_id_values,
-            )
-            if clean_data_id_columns is None or cleaning_log_id_columns is None:
-                raise MissingComponents(result)
-
-            assert cleaning_log_id_columns is not None
-            assert clean_data_id_columns is not None
-
             result, data_loaded_columns = get_data_loaded_columns(
                 data={
                     self.cleaning_log_new_value_column: data_loaded_sheets[self.cleaning_log_sheet],
@@ -143,6 +131,48 @@ class CleaningLogToCleanCheck(BaseValidator):
 
             if result is not None:
                 raise MissingComponents([result])
+
+            # An empty log (or one with only the excluded dataset-wide rows) means
+            # no changes were needed; linking its ids cannot add anything.
+            cleaning_log = data_loaded_sheets[self.cleaning_log_sheet]
+            clean_data_ids = get_matching_unique_columns(
+                self.schema, data_loaded_sheets[self.clean_data_sheet], self.clean_data_sheet
+            )
+            clean_data_id_names = {column.schema_column_name for column in clean_data_ids}
+            id_columns = [
+                column
+                for column in get_matching_unique_columns(
+                    self.schema, cleaning_log, self.cleaning_log_sheet
+                )
+                if column.schema_column_name in clean_data_id_names
+            ]
+            if len(id_columns) == 1:
+                id_column = pl.col(id_columns[0].data_column_name)
+                id_text = id_column.cast(pl.Utf8).str.strip_chars(" ")
+                if (
+                    cleaning_log.data.filter(
+                        id_text.is_not_null()
+                        & (id_text != "")
+                        & ~id_column.cast(pl.String)
+                        .str.to_lowercase()
+                        .is_in(self.exclude_id_values)
+                    ).height
+                    == 0
+                ):
+                    return response
+
+            result, cleaning_log_id_columns, clean_data_id_columns = get_id_linking_columns(
+                schema=self.schema,
+                data_loaded_sheets=data_loaded_sheets,
+                source_sheet=self.cleaning_log_sheet,
+                target_sheet=self.clean_data_sheet,
+                exclude_id_values=self.exclude_id_values,
+            )
+            if clean_data_id_columns is None or cleaning_log_id_columns is None:
+                raise MissingComponents(result)
+
+            assert cleaning_log_id_columns is not None
+            assert clean_data_id_columns is not None
 
             schema_change_type_column = schema_loaded_sheets[self.cleaning_log_sheet].get_column(
                 self.cleaning_log_change_type_column
