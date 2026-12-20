@@ -11,8 +11,6 @@ on:
         default: 'unknown'
         type: string
 
-  pull_request: # remove this line
-
 concurrency:
   group: docs-pages
   cancel-in-progress: true
