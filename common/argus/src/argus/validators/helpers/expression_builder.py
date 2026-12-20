@@ -13,7 +13,7 @@ def normalise_list(items: list[str], dtype: DataType) -> list[str]:
         dtype (DataType): datatype to check against
 
     Returns:
-        list[str]: returns the normalised list
+        the normalised list
     """
     if dtype.is_numeric():
         normalized: list[str] = []
@@ -38,15 +38,15 @@ def create_column_difference_expression(
 ) -> Expr:
     """Builds an expression that compares the values between two dataframe columns.
 
-        If either of the columns is a numeric data type then a numeric comparison
-        is made by converting both values to floats
+    If either of the columns is a numeric data type then a numeric comparison
+    is made by converting both values to floats
 
-        If either of the columns is a temporal data type then a temporal comparison
-        is made by converting both to datetimes
+    If either of the columns is a temporal data type then a temporal comparison
+    is made by converting both to datetimes
 
-        Else a string comparison is done
+    Else a string comparison is done
 
-        If one of the values is null then a null comparison is made
+    If one of the values is null then a null comparison is made
 
     Args:
         column_1 (str): name of first column to compare
@@ -55,6 +55,9 @@ def create_column_difference_expression(
         data_type_2 (DataType): data type of second column
         float_precision_dp (int): rounds float values to n decimal places
         datetime_precision (str): truncates datetimes to the provided level
+
+    Returns:
+        A polars expression that compares the two columns.
     """
 
     def normalize_to_null_if_empty(expression: Expr, data_type: DataType) -> Expr:
@@ -75,8 +78,8 @@ def create_column_difference_expression(
         """Handle null/empty string equivalence in comparison results.
 
         When expr_result is null (meaning at least one input was null/empty):
-        - If both are null/empty → they are equal → return False (not different)
-        - If only one is null/empty → they are different → return True
+        - If both are null/empty they are equal return False (not different)
+        - If only one is null/empty they are different return True
         """
         return (
             pl.when(expression_result.is_null())

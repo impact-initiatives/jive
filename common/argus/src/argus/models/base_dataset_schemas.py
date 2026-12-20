@@ -6,12 +6,22 @@ from argus.models.base import SchemaColumnMap, SchemaSheetMap
 
 
 class BaseDatasetSchema(BaseModel):
+    """Class for storing a dataset schema configuration
+    for a programme and output type
+
+    Docs Site Reference:
+        `/Argus/Guides/datasets-and-schemas.md`
+
+    """
+
     programme_type: str
     output_type: str
-    # sheets that have to be loaded and used for further validation
+
     loaded_sheets: list[SchemaSheetMap] = Field(default=[])
-    # sheets that should exist but dont need to be loaded
+    """sheets that have to be loaded and used for further validation"""
+
     unloaded_sheets: list[SchemaSheetMap] = Field(default=[])
+    """sheets that should exist but dont need to be loaded"""
 
     def get_schema_loaded_sheet(self, sheet_name: str) -> SchemaSheetMap | None:
         """Gets the details and data for a loaded sheet if it exists.
@@ -20,7 +30,7 @@ class BaseDatasetSchema(BaseModel):
             sheet_name (str): Schema sheets to be searched for
 
         Returns:
-            LoadedSheet | None: Loaded sheet details if found
+            Loaded sheet details if found
         """
         for sheet in self.loaded_sheets:
             if sheet.standard_name == sheet_name:
@@ -35,7 +45,7 @@ class BaseDatasetSchema(BaseModel):
             sheet_name (str): Schema sheets to be searched for
 
         Returns:
-            LoadedSheet | None: Loaded sheet details if found
+            Loaded sheet details if found
         """
         sheet = self.get_schema_loaded_sheet(sheet_name)
         if sheet is None:
@@ -47,9 +57,12 @@ class BaseDatasetSchema(BaseModel):
 
         Args:
             required (bool): Determines which sheets to return.
-                True: only required sheets
-                False: only optional sheets
+                True: only required sheets,
+                False: only optional sheets,
                 None: all sheets
+
+        Returns:
+            All loaded sheets standard names
         """
         return [
             item.standard_name
@@ -61,7 +74,7 @@ class BaseDatasetSchema(BaseModel):
         """Gets all sheet names, including alternate names
 
         Returns:
-            List[List[str]]: list of all sheet names
+            list of all sheet names
         """
         sheet_names = [item.combine_sheet_names() for item in self.loaded_sheets]
         sheet_names.extend([item.combine_sheet_names() for item in self.unloaded_sheets])
@@ -69,7 +82,14 @@ class BaseDatasetSchema(BaseModel):
         return list(itertools.chain.from_iterable(sheet_names))
 
     def get_sheet_column_standard_names(self, sheet_name: str) -> list[str] | None:
-        """gets all the column standard names for a sheet."""
+        """gets all the column standard names for a sheet.
+
+        Args:
+            sheet_name (str): Name of the sheet to get the column names from.
+
+        Returns:
+            The standard names of the columns
+        """
         sheet = self.get_schema_loaded_sheet(sheet_name)
         if sheet is not None:
             return sheet.get_column_standard_names()
@@ -81,7 +101,7 @@ class BaseDatasetSchema(BaseModel):
             sheet_name (str): Schema sheets to be searched for
 
         Returns:
-            LoadedSheet | None: Loaded sheet details if found
+            Loaded sheet details if found
         """
         for sheet in self.unloaded_sheets:
             if sheet.standard_name == sheet_name:
@@ -95,14 +115,11 @@ class BaseDatasetSchema(BaseModel):
         If the name exists within alternate_names then the schema prevalidation
         process will detect it and report an error.
 
-        Returns None if a sheet with the same standard_name already exists
-
-
         Args:
             sheet (SheetMapping): sheet to be added
 
-         Returns:
-            SheetMapping | None: the new sheet or None
+        Returns:
+            the new sheet
         """
 
         loaded_sheet = self.get_schema_loaded_sheet(sheet.standard_name)
@@ -117,13 +134,11 @@ class BaseDatasetSchema(BaseModel):
         If the name exists within alternate_names then the schema prevalidation
         process will detect it and report an error.
 
-        Returns None if a sheet with the same standard_name already exists
-
         Args:
             sheet (SheetMapping): sheet to be added
 
-         Returns:
-            SheetMapping | None: the new sheet or None
+        Returns:
+            The new sheet or None if a sheet with the name already exists
 
         """
         if self.get_schema_unloaded_sheet(sheet.standard_name) is None:
@@ -134,10 +149,11 @@ class BaseDatasetSchema(BaseModel):
         self, sheet_standard_name: str, column: SchemaColumnMap
     ) -> SchemaSheetMap | None:
         """Adds a mandatory column to an existing sheet.
-           If:
-            - the sheet does not exist
-            - the column already exists (based on standard_name)
-            then None will be returned
+        If:
+        - the sheet does not exist
+        - the column already exists (based on standard_name)
+
+        then None will be returned
 
 
         Args:
@@ -145,7 +161,7 @@ class BaseDatasetSchema(BaseModel):
             column (ColumnMapping): column to be added
 
         Returns:
-            SheetMapping | None: the sheet with the new column added or None
+            the sheet with the new column added or None
         """
         sheet = self.get_schema_loaded_sheet(sheet_standard_name)
         if sheet is not None:
@@ -158,6 +174,9 @@ class BaseDatasetSchema(BaseModel):
 
         Args:
             sheet_standard_name (str): name of sheet to remove
+
+        Returns:
+            True if the sheet was found and removed. Else False
         """
         for index, sheet in enumerate(self.loaded_sheets):
             if sheet.standard_name == sheet_standard_name:

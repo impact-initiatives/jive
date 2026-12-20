@@ -1,9 +1,10 @@
 from typing import Any
 
+from argus.orchestrator.output_models import PipelineResponse
+from argus.validators.base import ValidatorResponse
 from pydantic import Json
 
 from .config import get_settings
-from .models import PipelineResponse, ResultItemModel
 
 settings = get_settings()
 
@@ -138,24 +139,51 @@ def format_comment_adf(
     )
 
     # 3. Validation Summary Table (for actionable issues)
-    actionable_issues: list[tuple[str, str, str, tuple[int, int]]] = []
+    actionable_issues: list[tuple[str, str, str, tuple[int, int], int]] = []
 
-    def extract_issues(items: list[ResultItemModel], severity: str, icon: str):
-        if not items:
+    SEVERITY_DISPLAY: dict[str, tuple[str, str, int]] = {
+        "ADMIN": ("Jive Error", "🔥", 0),
+        "ERROR": ("Error", "❌", 1),
+        "WARNING": ("Warning", "⚠️", 2),
+    }
+
+    def _severity_key(severity: Any) -> tuple[str, str, int] | None:
+        """Resolve a severity representation to (label, icon, priority), or None to skip."""
+        name = getattr(severity, "name", str(severity)).upper().rsplit(".", maxsplit=1)[-1]
+        return SEVERITY_DISPLAY.get(name)
+
+    def extract_issues(validators: list[ValidatorResponse]):
+        if not validators:
             return
-        rule_counts: dict[str, tuple[int, int]] = {}
-        for item in items:
-            rule_counts[item.rule] = (
-                rule_counts.get(item.rule, (0, 0))[0] + 1,
-                rule_counts.get(item.rule, (0, 0))[1] + item.get_details_length(),
-            )
+        for validator in validators:
+            buckets: dict[str, tuple[str, str, int, int, int]] = {}
+            for result in validator.details or []:
+                resolved = _severity_key(result.severity)
+                if resolved is None:  # e.g. INFO — not part of the actionable summary
+                    continue
+                label, icon, priority = resolved
+                entry = buckets.get(label)
+                if entry is None:
+                    buckets[label] = (label, icon, priority, 1, result.get_details_length())
+                else:
+                    _, _, prio, failed_checks, issues_found = entry
+                    buckets[label] = (
+                        label,
+                        icon,
+                        prio,
+                        failed_checks + 1,
+                        issues_found + result.get_details_length(),
+                    )
+            for entry in buckets.values():
+                actionable_issues.append(
+                    (validator.name, entry[0], entry[1], (entry[3], entry[4]), entry[2])
+                )
 
-        for rule, count in rule_counts.items():
-            actionable_issues.append((rule, severity, icon, count))
+    extract_issues(response.errors)
+    extract_issues(response.admin_errors)
+    extract_issues(response.warnings)
 
-    extract_issues(response.errors, "Error", "❌")
-    extract_issues(response.admin_errors, "Jive Error", "🔥")
-    extract_issues(response.warnings, "Warning", "⚠️")
+    actionable_issues.sort(key=lambda t: (t[4], t[0]))
 
     if actionable_issues:
         table_rows = [
@@ -226,7 +254,7 @@ def format_comment_adf(
             }
         ]
 
-        for rule, severity, icon, count in actionable_issues:
+        for rule, severity, icon, count, _ in actionable_issues:
             table_rows.append(
                 {
                     "type": "tableRow",
@@ -295,15 +323,13 @@ def format_comment_adf(
     # 4. Clear Actionable Portal Next-Steps
 
     # Collect all rules that had at least one error/warning
-    actionable_rule_names = {rule for rule, _, _, _ in actionable_issues}
+    actionable_rule_names = {rule for rule, _, _, _, _ in actionable_issues}
 
-    passed_items = response.passed
-    passed_rules: set[str] = set()
-    for item in passed_items:
-        rule = item.rule
-        # Only consider a rule "passed" if it never triggered an error/warning
-        if rule not in actionable_rule_names:
-            passed_rules.add(rule)
+    passed_rules = {
+        validator.name
+        for validator in response.passed
+        if validator.name not in actionable_rule_names
+    }
 
     num_passed = len(passed_rules)
     passed_list_str = ", ".join(sorted([str(r) for r in passed_rules]))
@@ -480,9 +506,7 @@ def format_comment_adf(
                                 "content": [
                                     {
                                         "type": "text",
-                                        "text": "No further action is required. The global data"
-                                        + " engineering pipelines will automatically sync this"
-                                        + " verified resource and proceed with routing shortly.",
+                                        "text": "No further action is required.",
                                     }
                                 ],
                             }

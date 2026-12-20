@@ -5,12 +5,16 @@ import polars as pl
 
 @dataclass(slots=True)
 class DataColumnMap:
+    """Maps a schema column to an excel column"""
+
     schema_column_name: str
     data_column_name: str
 
 
 @dataclass(slots=True)
 class DataSheetMap:
+    """Maps a schema sheet to an excel sheet"""
+
     schema_sheet_name: str
     data_sheet_name: str
     data: pl.DataFrame = field(default_factory=pl.DataFrame)
@@ -26,15 +30,17 @@ class DataSheetMap:
             search_column (str): schema column to search for
 
         Returns:
-            ColumnMap | None: a column map between scheema column and
-            excel sheet column
+            a column map between scheema column and excel sheet column
         """
         for column in self.column_map:
             if column.schema_column_name == search_column:
                 return column
 
-    def add_column_map(self, column_map: DataColumnMap):
-        self.column_map.append(column_map)
+    def set_column_map(self, column_maps: list[DataColumnMap]) -> None:
+        """Sets the column map for the data sheet map
 
-    def set_column_map(self, column_maps: list[DataColumnMap]):
+        Args:
+            column_maps (list[DataColumnMap]): Column map to set
+        """
+
         self.column_map = column_maps

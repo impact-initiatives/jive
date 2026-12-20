@@ -13,8 +13,8 @@ from ..common.list_matching import (
     unique_list,
 )
 from ..config import settings
+from ..i18n import localise
 from ..loaders.base_excel_loader import BaseExcelLoader
-from ..locales.il8n import _
 from ..models.base import (
     DynamicSheetMatching,
     SchemaColumnMap,
@@ -38,6 +38,7 @@ class DynamicDataset(BaseDataset):
     - possible parent/child clean_data sheets
     - possible parent/child raw_data sheets
     - possible parent/child cleaning_log sheets
+    - possible parent/child deletion_log sheets
     - other non standardised datasets
 
     Some sheets/columns that are always expected are still specified
@@ -52,13 +53,20 @@ class DynamicDataset(BaseDataset):
     Limitations:
     - loops within loops are currently not supported.
 
-    TODO
-        - produce warning/error when there are clean and raw data sheets
-        that are not matched (when clean AND raw data sheets are found)
+    Docs Site Reference:
+        Process overview and requirements:
+        - `/Argus/Guides/dynamic-schema-generation.md`
+        - `/Argus/Guides/other-datasets-requirements.md`
+
+
+    Args:
+            schema_path (Path | str): Path of the schema yaml file
+            validator_path (Path | str): Path of the validator yaml file
 
     """
 
     def __init__(self, schema_path: Path | str, validator_path: Path | str) -> None:
+
         super().__init__(schema_path, validator_path)
         self.schema: BaseDatasetSchema = self.get_schema()
         self.sheet_matching: dict[str, DynamicSheetMatching] = {}
@@ -222,15 +230,17 @@ class DynamicDataset(BaseDataset):
         - identify the type of sheet based on simple name matching. eg log, raw, clean
         - find a unique id column for the sheet, except cleaning log sheets
         - trys to link cleaning log sheets to clean data sheets
+        - trys to link deletion log sheets to raw data sheets
         - link parent and child sheets if there are loops
         - link raw data sheets to clean data sheets
 
 
         """
         results: list[ValidationResult] = []
-        rule = "DynamicSchemaCreation_match_data"
 
         min_matching_score: float = 0.8
+        name_scaler: float = 0.4
+        overlap_scaler: float = 0.6
         # get schema sheet names and already matched excel sheet names
         expected_names = self.schema.get_all_sheet_names()
         expected_names.extend(self.data.get_loaded_sheet_excel_names())
@@ -312,8 +322,7 @@ class DynamicDataset(BaseDataset):
                     )
                     results.append(
                         ValidationResult(
-                            rule=rule,
-                            message=_(
+                            message=localise(
                                 "helpers.number_unique_columns",
                                 sheet=sheet.data_sheet_name,
                                 count=len(unique_columns),
@@ -331,11 +340,15 @@ class DynamicDataset(BaseDataset):
             self.sorted_sheets.cleaning_log_sheets,
             self.sorted_sheets.clean_sheets,
             min_matching_score,
+            name_scaler,
+            overlap_scaler,
         )
         self._match_log(
             self.sorted_sheets.deletion_log_sheets,
             self.sorted_sheets.raw_sheets,
             min_matching_score,
+            name_scaler,
+            overlap_scaler,
         )
 
         self._match_child_parent(self.sorted_sheets.raw_sheets)
@@ -381,7 +394,6 @@ class DynamicDataset(BaseDataset):
 
         results.append(
             ValidationResult(
-                rule=rule,
                 message="Sheet matching results.",
                 severity=SeverityLevel.ADMIN_INFO,
                 details=pl.DataFrame(
@@ -430,7 +442,7 @@ class DynamicDataset(BaseDataset):
             overlap_scaler (float, optional): weight applied to overlap. Defaults to 0.6.
 
         Returns:
-            float: similarity score.
+            similarity score.
         """
         name_similarity = SequenceMatcher(None, source_name, target_name).ratio()
         overlap = get_set_overlap(source_data, target_data)
@@ -451,7 +463,7 @@ class DynamicDataset(BaseDataset):
                 Defaults to False.
 
         Returns:
-            list[str] : returns possible name matches if found
+            possible name matches if found
         """
         possible_columns: list[str] = []
 
@@ -493,6 +505,8 @@ class DynamicDataset(BaseDataset):
         log_sheets: list[str],
         match_sheets: list[str],
         min_matching_score: float,
+        name_scaler: float,
+        overlap_scaler: float,
     ):
         """Matches a log sheet to its respective data sheet.
 
@@ -553,12 +567,14 @@ class DynamicDataset(BaseDataset):
                         )
 
                         if len(log_sheets) == 1:
-                            # match column names when onle one log
+                            # match column names when only one log
                             combined_score = self._get_similarity_score(
                                 linking_log_column,
                                 log_set,
                                 match_sheet_data.id_column,
                                 match_sheet_data.id_column_set,
+                                name_scaler,
+                                overlap_scaler,
                             )
                         else:
                             # match sheet names when multiple logs
@@ -568,7 +584,13 @@ class DynamicDataset(BaseDataset):
                                 log_set,
                                 match_sheet_data.base_sheet_name,
                                 match_sheet_data.id_column_set,
+                                name_scaler,
+                                overlap_scaler,
                             )
+
+                        # if there are no log values, use name similarity only
+                        if not log_set:
+                            combined_score = combined_score / name_scaler
 
                         if combined_score > best_score:
                             best_score = combined_score
@@ -673,7 +695,7 @@ class DynamicDataset(BaseDataset):
             data (pl.DataFrame): dataframe to check
 
         Returns:
-            list[str] : returns unique columns if found
+            returns unique columns if found
         """
         unique_columns: list[str] = []
 

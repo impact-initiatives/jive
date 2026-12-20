@@ -203,7 +203,7 @@ class ResolveDataset:
             Errors if any issues loading the file or mapping the contents
 
         Returns:
-            BaseDatasetSchema: dataset schema based on the yaml file
+            dataset schema based on the yaml file
         """
         raw_data, definitions = load_file(schema_path)
 
@@ -234,7 +234,7 @@ class ResolveDataset:
             ValueError: if there are any issues with the yaml file
 
         Returns:
-            list[BaseValidator]: a list of validation objects
+            a list of validation objects
         """
         validators: list[BaseValidator] = []
         ignore_params = ["self", "args", "kwargs"]

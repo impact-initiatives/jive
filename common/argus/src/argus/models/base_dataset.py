@@ -4,8 +4,8 @@ import polars as pl
 
 from ..common.list_matching import duplicate_list_items, filter_list, unique_list
 from ..config import settings
+from ..i18n import localise
 from ..loaders.base_excel_loader import ExcelLoaderData
-from ..locales.il8n import _
 from ..models.base import SheetClassification
 from ..validators.base import BaseValidator, SeverityLevel, SortedSheets, ValidationResult
 from ..validators.common_validators import (
@@ -24,6 +24,12 @@ from .resolver import ResolveDataset
 
 
 class BaseDataset:
+    """Base dataset used to hold all information required to process a dataset.
+    This includes:
+    - The dataset schema
+    - The validation rules to be run against the data
+    - The loaded excel data"""
+
     def __init__(self, schema_path: Path | str, validator_path: Path | str) -> None:
         self.schema_path: Path | str = schema_path
         self.validator_path: Path | str = validator_path
@@ -43,7 +49,7 @@ class BaseDataset:
     def process_data(self, **kwargs: int | str | float | Path) -> list[ValidationResult]:
         return []
 
-    def build_validators(self):
+    def build_validators(self) -> None:
         """
         Build all the sheet specific common validators.
         This assumes all the relationships are properly defined
@@ -203,7 +209,7 @@ class BaseDataset:
             elif sheet.classification == SheetClassification.UNKNOWN:
                 self.sorted_sheets.unknown_sheets.append(sheet.standard_name)
 
-    def validate_schema_links(self):
+    def validate_schema_links(self) -> list[ValidationResult]:
         """Checks all the sheet linkages in the schema to make
         sure they are all defined properly. It currently only checks
         that there is a link when there should be one.
@@ -217,10 +223,10 @@ class BaseDataset:
         Note: build_validators should be called before this is used
         as this step assumes that _sort_sheets has already been run.
 
-        Returns any unexpected/missing links as errors.
+        Returns:
+            Any unexpected/missing links as errors.
         """
         results: list[ValidationResult] = []
-        rule = "SchemaValidation_SheetLinks"
 
         def _check_links(
             sheet_classification: SheetClassification,
@@ -241,8 +247,7 @@ class BaseDataset:
             if len(items) > min_items:
                 results.append(
                     ValidationResult(
-                        rule=rule,
-                        message=_(
+                        message=localise(
                             f"base_dataset.validate_schema.{issue_key}",
                             count=len(items),
                             sheet_type=sheet_type,
@@ -266,8 +271,7 @@ class BaseDataset:
             if len(unique_items) > 1:
                 results.append(
                     ValidationResult(
-                        rule=rule,
-                        message=_(
+                        message=localise(
                             "base_dataset.validate_schema.multiple_parents",
                             count=len(unique_items),
                             sheet_type=sheet_type,
@@ -284,7 +288,7 @@ class BaseDataset:
                 "parent_sheet",
                 "clean_data",
                 "",
-                _("base_dataset.validate_schema.no_parent.issue"),
+                localise("base_dataset.validate_schema.no_parent.issue"),
                 "no_parent",
                 1,
             )
@@ -299,7 +303,7 @@ class BaseDataset:
                     "linked_sheet",
                     "clean_data",
                     "raw_data",
-                    _("base_dataset.validate_schema.missing_links.issue", sheet="raw_data"),
+                    localise("base_dataset.validate_schema.missing_links.issue", sheet="raw_data"),
                     "missing_links",
                 )
 
@@ -310,7 +314,9 @@ class BaseDataset:
                     "linked_log",
                     "clean_data",
                     "cleaning_log",
-                    _("base_dataset.validate_schema.missing_links.issue", sheet="cleaning_log"),
+                    localise(
+                        "base_dataset.validate_schema.missing_links.issue", sheet="cleaning_log"
+                    ),
                     "missing_links",
                 )
 
@@ -321,7 +327,7 @@ class BaseDataset:
                 "parent_sheet",
                 "raw_data",
                 "",
-                _("base_dataset.validate_schema.no_parent.issue"),
+                localise("base_dataset.validate_schema.no_parent.issue"),
                 "no_parent",
                 1,
             )
@@ -336,7 +342,9 @@ class BaseDataset:
                     "linked_sheet",
                     "raw_data",
                     "clean_data",
-                    _("base_dataset.validate_schema.missing_links.issue", sheet="clean_data"),
+                    localise(
+                        "base_dataset.validate_schema.missing_links.issue", sheet="clean_data"
+                    ),
                     "missing_links",
                 )
 
@@ -347,7 +355,9 @@ class BaseDataset:
                     "linked_log",
                     "raw_data",
                     "deletion_log",
-                    _("base_dataset.validate_schema.missing_links.issue", sheet="deletion_log"),
+                    localise(
+                        "base_dataset.validate_schema.missing_links.issue", sheet="deletion_log"
+                    ),
                     "missing_links",
                 )
 
@@ -358,7 +368,7 @@ class BaseDataset:
                 "parent_sheet",
                 "deletion_log",
                 "raw_data",
-                _("base_dataset.validate_schema.missing_links.issue", sheet="raw_data"),
+                localise("base_dataset.validate_schema.missing_links.issue", sheet="raw_data"),
                 "missing_links",
             )
 
@@ -369,7 +379,7 @@ class BaseDataset:
                 "parent_sheet",
                 "cleaning_log",
                 "clean_data",
-                _("base_dataset.validate_schema.missing_links.issue", sheet="clean_data"),
+                localise("base_dataset.validate_schema.missing_links.issue", sheet="clean_data"),
                 "missing_links",
             )
         return results
@@ -382,7 +392,7 @@ class BaseDataset:
         in mandatory columns and only one unique column can be set
 
         Returns:
-            List[ValidationResult]: validation errors
+            validation errors
         """
         sheet_names: list[str] = []
         results: list[ValidationResult] = []
@@ -396,7 +406,6 @@ class BaseDataset:
             if duplicate_column_names:
                 results.append(
                     ValidationResult(
-                        rule="SchemaValidation_DuplicateColumnNames",
                         message=f" Sheet {sheet} for schema {self.schema.programme_type} "
                         + f"{self.schema.output_type} has mandatory column standard/altername names"
                         + " listed on more than one column. Column names should be unique per sheet"
@@ -413,7 +422,6 @@ class BaseDataset:
         if duplicate_sheet_names:
             results.append(
                 ValidationResult(
-                    rule="SchemaValidation_DuplicateSheetNames",
                     message=f"The schema for {self.schema.programme_type} {self.schema.output_type}"
                     + " contains sheet names that are listed for more than one sheet. Sheet names"
                     + " and alternate sheet names should be unique to each schema."
