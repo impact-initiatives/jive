@@ -175,7 +175,11 @@ class BaseDataset:
                     DataTypeCheck(schema=self.schema, check_sheets=self.sorted_sheets.clean_sheets)
                 )
 
-                if parent_clean_sheet is not None:
+                if (
+                    parent_clean_sheet is not None
+                    and self._check_parents(SheetClassification.CLEAN_DATA_SHEET, "clean_data")
+                    is None
+                ):
                     self.validators.append(
                         SkipLogicCheck(
                             schema=self.schema,
@@ -208,6 +212,25 @@ class BaseDataset:
                 self.sorted_sheets.raw_sheets.append(sheet.standard_name)
             elif sheet.classification == SheetClassification.UNKNOWN:
                 self.sorted_sheets.unknown_sheets.append(sheet.standard_name)
+
+    def _check_parents(self, sheet_classification: SheetClassification, sheet_type: str):
+        """Checks that clean or raw data sheets only have at most one parent"""
+        items = [
+            item.parent_sheet
+            for item in self.schema.loaded_sheets
+            if item.classification == sheet_classification and item.parent_sheet is not None
+        ]
+        unique_items = unique_list(items)
+        if len(unique_items) > 1:
+            return ValidationResult(
+                message=localise(
+                    "base_dataset.validate_schema.multiple_parents",
+                    count=len(unique_items),
+                    sheet_type=sheet_type,
+                    parents=", ".join(unique_items),
+                ),
+                severity=SeverityLevel.ERROR,
+            )
 
     def validate_schema_links(self) -> list[ValidationResult]:
         """Checks all the sheet linkages in the schema to make
@@ -260,27 +283,6 @@ class BaseDataset:
                     )
                 )
 
-        def _check_parents(sheet_classification: SheetClassification, sheet_type: str):
-            """Checks that clean or raw data sheets only have at most one parent"""
-            items = [
-                item.parent_sheet
-                for item in self.schema.loaded_sheets
-                if item.classification == sheet_classification and item.parent_sheet is not None
-            ]
-            unique_items = unique_list(items)
-            if len(unique_items) > 1:
-                results.append(
-                    ValidationResult(
-                        message=localise(
-                            "base_dataset.validate_schema.multiple_parents",
-                            count=len(unique_items),
-                            sheet_type=sheet_type,
-                            parents=", ".join(unique_items),
-                        ),
-                        severity=SeverityLevel.ERROR,
-                    )
-                )
-
         if self.sorted_sheets.clean_sheets:
             # should only be one sheet without a parent
             _check_links(
@@ -294,7 +296,9 @@ class BaseDataset:
             )
 
             # sheets should only link to one parent
-            _check_parents(SheetClassification.CLEAN_DATA_SHEET, "clean_data")
+            result = self._check_parents(SheetClassification.CLEAN_DATA_SHEET, "clean_data")
+            if result is not None:
+                results.append(result)
 
             if self.sorted_sheets.raw_sheets:
                 # clean sheets should link to a raw sheet
@@ -333,7 +337,9 @@ class BaseDataset:
             )
 
             # sheets should only link to one parent
-            _check_parents(SheetClassification.RAW_DATA_SHEET, "raw_data")
+            result = self._check_parents(SheetClassification.RAW_DATA_SHEET, "raw_data")
+            if result is not None:
+                results.append(result)
 
             if self.sorted_sheets.clean_sheets:
                 # clean sheets should link to a raw sheet
