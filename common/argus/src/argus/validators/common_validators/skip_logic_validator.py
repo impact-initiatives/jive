@@ -406,6 +406,9 @@ class SkipLogicCheck(BaseValidator):
                                 data_loaded_columns[self.survey_name_column].data_column_name
                             ).alias("question"),
                             "issue",
+                            pl.col(
+                                data_loaded_columns[self.survey_relevant_column].data_column_name
+                            ).alias("expression"),
                         )
                         .sort(["question"])
                     )
