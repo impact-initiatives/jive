@@ -165,8 +165,6 @@ class ValidationPipeline:
         all_responses: list[ValidatorResponse] = []
         orchestrator_response = ValidatorResponse(name="ArgusOrchestrator")
 
-        orchestrator_results: list[ValidationResult] = []
-
         # load the initial schema and validator list
         # -------------------------------------------------
         try:
@@ -177,7 +175,7 @@ class ValidationPipeline:
             )
 
             if dataset.schema.programme_type != programme_type:
-                orchestrator_results.append(
+                orchestrator_response.details.append(
                     ValidationResult(
                         message=f"No schema for '{programme_type}' '{output_type}' was"
                         + " found. Falling back to"
@@ -193,7 +191,7 @@ class ValidationPipeline:
                 )
 
         except Exception as e:
-            orchestrator_results.append(
+            orchestrator_response.details.append(
                 ValidationResult(
                     message=f"Error getting the YAML dataset config files: {str(e)}",
                     severity=SeverityLevel.ADMIN_ERROR,
@@ -209,7 +207,6 @@ class ValidationPipeline:
                 },
             )
             orchestrator_response.result = ValidatorResult.ORCHESTRATOR_ERROR
-            orchestrator_response.details.extend(orchestrator_results)
             return [orchestrator_response]
 
         # pre-validate the schema. checks for duplicate sheet/column names etc in the schema
@@ -227,16 +224,15 @@ class ValidationPipeline:
             validation_errors = dataset.validate_schema_item_names()
 
             if validation_errors:
-                orchestrator_results.extend(validation_errors)
+                orchestrator_response.details.extend(validation_errors)
                 logger.error(
                     f"Validating schema for '{programme_type}' '{output_type}' failed.",
                     extra={"validation errors": validation_errors, "file": self.filename},
                 )
                 orchestrator_response.result = ValidatorResult.ORCHESTRATOR_ERROR
-                orchestrator_response.details.extend(orchestrator_results)
                 return [orchestrator_response]
         except Exception as e:
-            orchestrator_results.append(
+            orchestrator_response.details.append(
                 ValidationResult(
                     message=f"Schema validation encountered an error: {str(e)}",
                     severity=SeverityLevel.ADMIN_ERROR,
@@ -252,7 +248,6 @@ class ValidationPipeline:
                 },
             )
             orchestrator_response.result = ValidatorResult.ORCHESTRATOR_ERROR
-            orchestrator_response.details.extend(orchestrator_results)
             return [orchestrator_response]
 
         # load the excel data
@@ -276,7 +271,7 @@ class ValidationPipeline:
                 )
             )
         except CalamineCellError as ce:
-            orchestrator_results.append(
+            orchestrator_response.details.append(
                 ValidationResult(
                     message=localise(
                         "validation_pipeline.calamine_cell_error", file=self.filename, error=str(ce)
@@ -289,10 +284,9 @@ class ValidationPipeline:
                 extra={"file": self.filename},
             )
             orchestrator_response.result = ValidatorResult.ORCHESTRATOR_ERROR
-            orchestrator_response.details.extend(orchestrator_results)
             return [orchestrator_response]
         except Exception as e:
-            orchestrator_results.append(
+            orchestrator_response.details.append(
                 ValidationResult(
                     message=f"Loading of the excel file '{self.filename}'"
                     + f" encountered an error: {str(e)}",
@@ -303,7 +297,6 @@ class ValidationPipeline:
                 "Loading of the excel file encountered an error.", extra={"file": self.filename}
             )
             orchestrator_response.result = ValidatorResult.ORCHESTRATOR_ERROR
-            orchestrator_response.details.extend(orchestrator_results)
             return [orchestrator_response]
 
         logger.info(
@@ -316,9 +309,9 @@ class ValidationPipeline:
         )
         results: list[ValidationResult] = dataset.process_data()
         if results:
-            orchestrator_results.extend(results)
+            orchestrator_response.details.extend(results)
 
-        orchestrator_results.append(
+        orchestrator_response.details.append(
             ValidationResult(
                 message="Data mapping after dynamic data matching.",
                 severity=SeverityLevel.ADMIN_INFO,
@@ -326,7 +319,7 @@ class ValidationPipeline:
             )
         )
 
-        orchestrator_results.append(
+        orchestrator_response.details.append(
             ValidationResult(
                 message=f"Schema for dataset '{programme_type}' '{output_type}' and"
                 + f" file '{filepath}'",

@@ -361,7 +361,14 @@ class BaseDataset:
                     "missing_links",
                 )
 
-        if self.sorted_sheets.deletion_log_sheets:
+        # not reliable when logs are linked to multiple sheets which currently only happens
+        # with "other" programe types (as it does not set parent sheet when one log for multiple
+        #  sheets) so skip these checks
+        if self.sorted_sheets.deletion_log_sheets and not (
+            self.schema.programme_type.lower() == "other"
+            and len(self.sorted_sheets.deletion_log_sheets) == 1
+            and len(self.sorted_sheets.raw_sheets) > 1
+        ):
             # deletion_log sheets should link to a raw data sheet
             _check_links(
                 SheetClassification.DELETION_LOG_SHEET,
@@ -372,7 +379,11 @@ class BaseDataset:
                 "missing_links",
             )
 
-        if self.sorted_sheets.cleaning_log_sheets:
+        if self.sorted_sheets.cleaning_log_sheets and not (
+            self.schema.programme_type.lower() == "other"
+            and len(self.sorted_sheets.cleaning_log_sheets) == 1
+            and len(self.sorted_sheets.clean_sheets) > 1
+        ):
             # cleaning_log sheets should link to a clean_data sheet
             _check_links(
                 SheetClassification.CLEANING_LOG_SHEET,
