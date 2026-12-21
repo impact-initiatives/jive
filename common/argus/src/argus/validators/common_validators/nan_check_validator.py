@@ -75,6 +75,12 @@ class NaNDataCheck(BaseValidator):
             if result:
                 raise MissingComponents(result)
 
+            sheet_ids_data_columns = [
+                data_column.data_column_name
+                for data_columns in sheet_ids.values()
+                for data_column in data_columns
+            ]
+
             for sheet in self.check_sheets:
                 nan_value_expressions = []
                 filtered_columns = filter_list(
@@ -82,18 +88,21 @@ class NaNDataCheck(BaseValidator):
                     settings.IGNORE_COLUMNS_FOR_VALIDATION,
                 )
 
-                # ignore columns with certain suffixs
+                # ignore columns with certain suffixs as long as they are not needed
                 filtered_columns = [
                     col
                     for col in filtered_columns
                     for suffix in ignore_suffix_options
-                    if col == col.removesuffix(suffix)
+                    if col == col.removesuffix(suffix) or col in sheet_ids_data_columns
                 ]
 
                 filtered_df = data_loaded_sheets[sheet].data.select(filtered_columns)
 
                 # build expression to find possible invalid values or NaNs
+                # ignore id columns
                 for column in filtered_columns:
+                    if column in sheet_ids_data_columns:
+                        continue
                     expression = pl.any_horizontal(
                         (
                             (
@@ -123,7 +132,11 @@ class NaNDataCheck(BaseValidator):
                     # get a df that has nan/invalid data in a row
                     nan_df = filtered_df.with_columns(nan_value_expressions)
                     has_nan = pl.any_horizontal(
-                        [pl.col(f"is_{column}_nan_value") for column in filtered_columns]
+                        [
+                            pl.col(f"is_{column}_nan_value")
+                            for column in filtered_columns
+                            if column not in sheet_ids_data_columns
+                        ]
                     )
                     nan_only_df = nan_df.filter(has_nan)
 
@@ -144,7 +157,11 @@ class NaNDataCheck(BaseValidator):
                         # unpivot flags. Extract question name from flag column name
                         flags_df = nan_only_df.unpivot(
                             index=[id_column],
-                            on=[f"is_{c}_nan_value" for c in filtered_columns],
+                            on=[
+                                f"is_{column}_nan_value"
+                                for column in filtered_columns
+                                if column not in sheet_ids_data_columns
+                            ],
                             variable_name="flag_column_name",
                             value_name="is_changed",
                         ).with_columns(

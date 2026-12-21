@@ -114,3 +114,14 @@ class TestNaNDataCheck:
         validator = get_validator(schema, sheets=["raw_data"])
         result = validator.validate(data)
         do_basic_checks(result, 0)
+
+    def test_ignore_suffix_unique_col(
+        self,
+    ):
+        data = build_excel_data(
+            {"raw_data": [("person_id", [1, 999, 3]), ("some_column", [12, 14, 13])]}
+        )
+        schema = build_schema("raw_data", [("person_id", True)])
+        validator = get_validator(schema, sheets=["raw_data"])
+        result = validator.validate(data)
+        do_basic_checks(result, 0)

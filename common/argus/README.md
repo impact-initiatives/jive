@@ -148,12 +148,12 @@ loader = ExcelLoader(dataset.schema)
 dataset.data, loader_results = loader.load("path/to/excel/file.xlsx")
 
 # run the required rule setting the appropriate parameters
-results = RawToCleanToLogCheck(schema=schema).validate(data=data)
+results = RawToCleanToLogCheck(schema=dataset.schema).validate(data=dataset.data)
 # review results
 ```
 or for other datasets:
 ```python
-from argus.models.dynamic_model import DynamicDataset
+from argus.models.dynamic_schema import DynamicDataset
 from argus.models.resolver import find_dataset_files
 from argus.config import settings
 from src.argus.loaders.excel_loader import ExcelLoader
