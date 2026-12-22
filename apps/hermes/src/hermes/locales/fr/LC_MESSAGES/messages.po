@@ -159,16 +159,16 @@ msgid "summary.critical_title"
 msgstr "Problèmes critiques"
 
 msgid "summary.critical_issues.orchestrator_errors"
-msgstr "Les règles de validation n'ont pas été exécutées. Corrigez d'abord les problèmes critiques, puis relancez le processus de validation."
+msgstr "Aucune règle de validation n'a été exécutée !"
 
 msgid "summary.critical_issues.validator_errors"
-msgstr "Ces résultats sont provisoires et probablement incomplets. Traitez d'abord les problèmes critiques, puis relancez le processus de validation."
+msgstr "Certaines règles de validation n'ont pas été exécutées ! Considérez ces résultats comme provisoires et probablement incomplets."
 
 msgid "summary.about"
 msgstr "À propos"
 
 msgid "summary.critical_description"
-msgstr "Ces **{count}** problèmes peuvent empêcher l'exécution des règles de validation. Corrigez ces problèmes puis relancez le processus de validation."
+msgstr "Corrigez ces **{count}** problème(s) et relancez le processus de validation."
 
 msgid "summary.validator_no_messages"
 msgstr "Aucun message au niveau du validateur n'a été enregistré."

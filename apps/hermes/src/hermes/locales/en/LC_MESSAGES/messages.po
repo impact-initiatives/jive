@@ -161,16 +161,16 @@ msgid "summary.critical_title"
 msgstr "Critical Issues"
 
 msgid "summary.critical_issues.orchestrator_errors"
-msgstr "Validation rules have not run. Address the critical issues first and re-run the validation process."
+msgstr "No validation rules have run!"
 
 msgid "summary.critical_issues.validator_errors"
-msgstr "These results are provisional and likely incomplete. Address the critical issues first and re-run the validation process."
+msgstr "Some validation rules have not run! Consider results as provisional and likely incomplete."
 
 msgid "summary.about"
 msgstr "About"
 
 msgid "summary.critical_description"
-msgstr "These **{count}** issues can prevent validation rules from running. Address these issues and re-run the validation process."
+msgstr "Address these **{count}** issue(s) and re-run the validation process."
 
 msgid "summary.validator_no_messages"
 msgstr "No validator-level messages were recorded."
