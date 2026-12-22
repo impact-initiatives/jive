@@ -22,6 +22,8 @@ from hermes.common.severity import (
     SEVERITY_HELP,
     SEVERITY_ICON,
     SEVERITY_ORDER,
+    SEVERITY_TINT,
+    SEVERITY_TINT_KEY,
     VALIDATOR_CRITICAL_ISSUES,
     VALIDATOR_CRITICAL_ISSUES_HIDE_SUMMARY,
     build_severity_badge,
@@ -46,20 +48,6 @@ class CriticalIssuesType(StrEnum):
 CRITICAL_MESSAGE_KEY = {
     CriticalIssuesType.ORCHESTRATOR_ERROR: "summary.critical_issues.orchestrator_errors",
     CriticalIssuesType.VALIDATOR_ERROR: "summary.critical_issues.validator_errors",
-}
-
-
-SEVERITY_TINT = {
-    SeverityLevel.ADMIN_ERROR: "109, 74, 255",  # violet
-    SeverityLevel.ERROR: "255, 75, 75",  # red
-    SeverityLevel.WARNING: "255, 165, 0",  # orange
-    SeverityLevel.PASSED: "33, 195, 84",  # green
-}
-TINT_KEY = {
-    SeverityLevel.ADMIN_ERROR: "kpi-admin-error",
-    SeverityLevel.ERROR: "kpi-error",
-    SeverityLevel.WARNING: "kpi-warning",
-    SeverityLevel.PASSED: "kpi-passed",
 }
 
 
@@ -169,7 +157,7 @@ def render_summary(data: ValidationData) -> None:
     validator-failure section, per-rule roll-up, and passed-checks paragraph."""
 
     css = "\n".join(
-        f".st-key-{TINT_KEY[sev]} {{ background: rgba({rgb}, 0.12); "
+        f".st-key-{SEVERITY_TINT_KEY[sev]} {{ background: rgba({rgb}, 0.12); "
         f"border-color: rgba({rgb}, 0.35); border-radius: 0.75rem; }}"
         for sev, rgb in SEVERITY_TINT.items()
     )
@@ -243,7 +231,7 @@ def render_summary(data: ValidationData) -> None:
     with st.container():
         metric_columns = st.columns(len(kpi_order))
         for column, severity in zip(metric_columns, kpi_order, strict=False):
-            with column.container(key=TINT_KEY[severity], border=True):
+            with column.container(key=SEVERITY_TINT_KEY[severity], border=True):
                 st.markdown(
                     f"{build_severity_badge(severity)}</div>",
                     unsafe_allow_html=True,

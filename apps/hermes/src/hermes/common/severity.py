@@ -68,6 +68,19 @@ SEVERITY_HELP: dict[SeverityLevel, str] = {
     SeverityLevel.PASSED: "severity.passed",
 }
 
+SEVERITY_TINT = {
+    SeverityLevel.ADMIN_ERROR: "109, 74, 255",  # violet
+    SeverityLevel.ERROR: "255, 75, 75",  # red
+    SeverityLevel.WARNING: "255, 165, 0",  # orange
+    SeverityLevel.PASSED: "33, 195, 84",  # green
+}
+SEVERITY_TINT_KEY = {
+    SeverityLevel.ADMIN_ERROR: "kpi-admin-error",
+    SeverityLevel.ERROR: "kpi-error",
+    SeverityLevel.WARNING: "kpi-warning",
+    SeverityLevel.PASSED: "kpi-passed",
+}
+
 
 def sort_severities(severities: Iterable[SeverityLevel]) -> list[SeverityLevel]:
     """Sort severities into SEVERITY_ORDER order."""
