@@ -13,6 +13,9 @@ from hermes.config import (
 )
 from hermes.i18n import current_locale, localise
 
+if not st.session_state.get("user_tz") and st.context.timezone:
+    st.session_state["user_tz"] = st.context.timezone
+
 # get validation input details
 with st.container(border=True):
     _ = st.title(localise("upload.title"), text_alignment="center")

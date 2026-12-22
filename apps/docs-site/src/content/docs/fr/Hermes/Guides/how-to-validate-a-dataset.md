@@ -47,7 +47,6 @@ Après avoir corrigé les lignes concernées dans votre jeu de données, importe
 Une bande en haut du résumé affiche le nombre de résultats pour chaque niveau de sévérité — `Admin Error`, `Error`, `Warning` et `Passed`. Utilisez-la pour évaluer d'un coup d'œil l'état général de votre jeu de données et déterminer le niveau de sévérité à traiter en premier. Chaque libellé comporte une fenêtre d'aide `?` qui explique la signification de la sévérité.
 
 **Remarque**:
-
 - Cette section peut ne pas s'afficher si certains problèmes critiques sont détectés.
 - Les sévérités listées peuvent varier selon les résultats. En cas de problèmes critiques, Passed ne sera pas affiché. S'il n'y a aucun résultat Admin Error, alors Admin Error ne sera pas affiché.
 

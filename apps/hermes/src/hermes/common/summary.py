@@ -1,7 +1,8 @@
 import contextlib
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import UTC, datetime
 from enum import StrEnum, auto
+from zoneinfo import ZoneInfo
 
 import polars as pl
 import streamlit as st
@@ -150,6 +151,19 @@ def render_critical_issues(results: PipelineResponse) -> CriticalIssuesType:
     return return_type
 
 
+def to_local(timestamp: str, format: str = "%Y-%m-%d %H:%M:%S") -> str:
+    dt = datetime.fromisoformat(timestamp)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=UTC)
+    tz_name = st.session_state.get("user_tz")
+    if tz_name:
+        try:
+            return dt.astimezone(ZoneInfo(tz_name)).strftime(format)
+        except Exception:
+            pass
+    return dt.strftime(format)
+
+
 def render_summary(data: ValidationData) -> None:
     """Render the full results summary: status banner, context line, KPI strip,
     validator-failure section, per-rule roll-up, and passed-checks paragraph."""
@@ -180,9 +194,7 @@ def render_summary(data: ValidationData) -> None:
     validated_at = ""
     if metadata.validation_date:
         with contextlib.suppress(ValueError):
-            validated_at = datetime.fromisoformat(metadata.validation_date).strftime(
-                "%Y-%m-%d %H:%M:%S"
-            )
+            validated_at = to_local(metadata.validation_date)
 
     _ = st.subheader(f"{localise('summary.summary_title')}", text_alignment="center", divider=False)
     _ = st.caption(
