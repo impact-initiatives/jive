@@ -192,32 +192,33 @@ def render_summary(data: ValidationData) -> None:
             icon="⚠️",
         )
 
-    #  KPI strip
-    kpi_order = [
-        SeverityLevel.ADMIN_ERROR,
-        SeverityLevel.ERROR,
-        SeverityLevel.WARNING,
-        SeverityLevel.PASSED,
-    ]
-    grouped = actionable_rows.group_by("severity").agg(pl.col("failed_checks").sum())
-    failed_counts = dict(zip(grouped["severity"], grouped["failed_checks"], strict=False))
+    if passed_rules and critical_issue_type == CriticalIssuesType.NONE:
+        #  KPI strip
+        kpi_order = [
+            SeverityLevel.ADMIN_ERROR,
+            SeverityLevel.ERROR,
+            SeverityLevel.WARNING,
+            SeverityLevel.PASSED,
+        ]
+        grouped = actionable_rows.group_by("severity").agg(pl.col("failed_checks").sum())
+        failed_counts = dict(zip(grouped["severity"], grouped["failed_checks"], strict=False))
 
-    metric_values = {**failed_counts, "passed": len(passed_rules)}
-    metric_columns = st.columns(len(kpi_order))
-    for column, severity in zip(metric_columns, kpi_order, strict=False):
-        # column.markdown(f"{SEVERITY_ICON_BADGE[severity]}")
-        _ = column.metric(
-            label=f"{build_severity_badge(severity)}",
-            value=f"{metric_values.get(severity.value, 0):,}",
-            help=localise(SEVERITY_HELP[severity]),
-        )
+        metric_values = {**failed_counts, "passed": len(passed_rules)}
+        metric_columns = st.columns(len(kpi_order))
+        for column, severity in zip(metric_columns, kpi_order, strict=False):
+            # column.markdown(f"{SEVERITY_ICON_BADGE[severity]}")
+            _ = column.metric(
+                label=f"{build_severity_badge(severity)}",
+                value=f"{metric_values.get(severity.value, 0):,}",
+                help=localise(SEVERITY_HELP[severity]),
+            )
 
     #  failing validators and issue roll-up
 
     render_issue_summary(frame, results)
 
     # show passed checks
-    if passed_rules and critical_issue_type != CriticalIssuesType.VALIDATOR_ERROR:
+    if passed_rules and critical_issue_type == CriticalIssuesType.NONE:
         _ = st.markdown(
             f"*{localise('summary.count_passed', count=len(passed_rules))} ✅"
             + f" ({', '.join(passed_rules)}).*"
