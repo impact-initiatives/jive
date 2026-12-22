@@ -110,7 +110,7 @@ class Settings(BaseSettings):
 
     # If there are any orchestration errors before the validation rules run
     # should the validation rules still be run
-    ALWAYS_RUN_VALIDATORS: bool = False
+    ALWAYS_RUN_VALIDATORS: bool = True
 
 
 settings = Settings()

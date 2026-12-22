@@ -109,4 +109,5 @@ jobs:
           --title "hermes" \
           --entrypoint src/hermes/streamlit_app.py . \
           -E "JIVE_VERSION=$JIVE_VERSION" 
+          -E "ALWAYS_RUN_VALIDATORS=False"
 
