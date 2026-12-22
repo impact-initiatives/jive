@@ -351,8 +351,8 @@ class DynamicDataset(BaseDataset):
             overlap_scaler,
         )
 
-        self._match_child_parent(self.sorted_sheets.raw_sheets)
-        self._match_child_parent(self.sorted_sheets.clean_sheets)
+        self._match_child_parent(self.sorted_sheets.raw_sheets, min_matching_score)
+        self._match_child_parent(self.sorted_sheets.clean_sheets, min_matching_score)
 
         # map raw data sheets to clean data sheets
         for clean_sheet in self.sorted_sheets.clean_sheets:
@@ -369,10 +369,11 @@ class DynamicDataset(BaseDataset):
                     continue
 
                 combined_score = self._get_similarity_score(
-                    match_clean_sheet.base_sheet_name,
-                    match_clean_sheet.id_column_set,
-                    match_raw_sheet.base_sheet_name,
-                    match_raw_sheet.id_column_set,
+                    source_name=match_clean_sheet.base_sheet_name,
+                    source_data=match_clean_sheet.id_column_set,
+                    target_name=match_raw_sheet.base_sheet_name,
+                    target_data=match_raw_sheet.id_column_set,
+                    min_matching_score=min_matching_score,
                 )
 
                 if combined_score > best_score:
@@ -425,6 +426,7 @@ class DynamicDataset(BaseDataset):
         target_data: set[int | float | str],
         name_scaler: float = 0.4,
         overlap_scaler: float = 0.6,
+        min_matching_score: float = 0.8,
     ) -> float:
         """Calculates the similarity between two objects. This could be either
         - two columns and their names or
@@ -445,6 +447,8 @@ class DynamicDataset(BaseDataset):
             similarity score.
         """
         name_similarity = SequenceMatcher(None, source_name, target_name).ratio()
+        if name_similarity < min_matching_score:
+            return 0
         overlap = get_set_overlap(source_data, target_data)
         return (name_similarity * name_scaler) + (overlap * overlap_scaler)
 
@@ -569,27 +573,29 @@ class DynamicDataset(BaseDataset):
                         if len(log_sheets) == 1:
                             # match column names when only one log
                             combined_score = self._get_similarity_score(
-                                linking_log_column,
-                                log_set,
-                                match_sheet_data.id_column,
-                                match_sheet_data.id_column_set,
-                                name_scaler,
-                                overlap_scaler,
+                                source_name=linking_log_column,
+                                source_data=log_set,
+                                target_name=match_sheet_data.id_column,
+                                target_data=match_sheet_data.id_column_set,
+                                name_scaler=name_scaler,
+                                overlap_scaler=overlap_scaler,
+                                min_matching_score=min_matching_score,
                             )
                         else:
                             # match sheet names when multiple logs
                             # remove search terms from sheet names to improve matching
                             combined_score = self._get_similarity_score(
-                                match_sheet_log.base_sheet_name,
-                                log_set,
-                                match_sheet_data.base_sheet_name,
-                                match_sheet_data.id_column_set,
-                                name_scaler,
-                                overlap_scaler,
+                                source_name=match_sheet_log.base_sheet_name,
+                                source_data=log_set,
+                                target_name=match_sheet_data.base_sheet_name,
+                                target_data=match_sheet_data.id_column_set,
+                                name_scaler=name_scaler,
+                                overlap_scaler=overlap_scaler,
+                                min_matching_score=min_matching_score,
                             )
 
                         # if there are no log values, use name similarity only
-                        if not log_set:
+                        if not log_set and match_sheet_log.data.height == 0:
                             combined_score = combined_score / name_scaler
 
                         if combined_score > best_score:
@@ -626,7 +632,7 @@ class DynamicDataset(BaseDataset):
 
                 self.sheet_matching[best_parent].linked_log = log_sheet
 
-    def _match_child_parent(self, sheets: list[str]):
+    def _match_child_parent(self, sheets: list[str], min_matching_score: float):
         """Attempt to match child parent sheets based on finding possible
         foreign keys between the sheets. Name matching is done on the
         columns instead of the sheets as the sheet names are likely to be
@@ -666,10 +672,11 @@ class DynamicDataset(BaseDataset):
                                 .to_list()
                             )
                             combined_score = self._get_similarity_score(
-                                linking_column,
-                                child_set,
-                                parent_match_sheet.id_column,
-                                parent_match_sheet.id_column_set,
+                                source_name=linking_column,
+                                source_data=child_set,
+                                target_name=parent_match_sheet.id_column,
+                                target_data=parent_match_sheet.id_column_set,
+                                min_matching_score=min_matching_score,
                             )
 
                             if combined_score > best_score:
@@ -677,7 +684,7 @@ class DynamicDataset(BaseDataset):
                                 best_parent = parent_sheet
                                 best_fk_column = linking_column
 
-            if best_score > 0.8:
+            if best_score > min_matching_score:
                 assert best_parent is not None
                 self.sheet_matching[child_sheet].parent_sheet = best_parent
                 self.sheet_matching[child_sheet].parent_linking_column = best_fk_column
