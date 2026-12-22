@@ -273,16 +273,16 @@ msgstr "La feuille Excel {sheet} a été associée à plusieurs feuilles de sch�
 
 #: src/argus/models/dynamic_model.py:601
 msgid "base_dataset.validate_schema.no_parent"
-msgstr "{count} feuilles '{sheet_type}' n'ont pas été rattachées à un parent. Il ne devrait y avoir qu'une seule feuille {sheet_type} sans parent. Consultez la sortie pour plus de détails."
+msgstr "{count} feuilles '{sheet_type}' n'ont pas été rattachées à un parent. Il ne devrait y avoir qu'une seule feuille {sheet_type} sans parent. Vérifiez les exigences du jeu de données concernant la feuille, les colonnes et les règles de nommage. Consultez la sortie pour plus de détails."
 
 msgid "base_dataset.validate_schema.no_parent.issue"
 msgstr "Aucune feuille parente"
 
 msgid "base_dataset.validate_schema.multiple_parents"
-msgstr "Les feuilles '{sheet_type}' ont été associées à {count} parents différents. Il ne devrait y avoir qu'une seule feuille parente. Feuilles parentes : {parents}"
+msgstr "Les feuilles '{sheet_type}' ont été associées à {count} parents différents. Il ne devrait y avoir qu'une seule feuille parente. Vérifiez les exigences du jeu de données concernant la feuille, les colonnes et les règles de nommage. Feuilles parentes : {parents}"
 
 msgid "base_dataset.validate_schema.missing_links"
-msgstr "{count} feuilles '{sheet_type}' n'ont pas été liées à une feuille '{linked_sheet_type}' ; les règles de validation associées n'ont donc pas pu être créées. Consultez la sortie pour plus de détails."
+msgstr "{count} feuilles '{sheet_type}' n'ont pas été liées à une feuille '{linked_sheet_type}' ; les règles de validation associées n'ont donc pas pu être créées. Vérifiez les exigences du jeu de données concernant la feuille, les colonnes et les règles de nommage. Consultez la sortie pour plus de détails."
 
 msgid "base_dataset.validate_schema.missing_links.issue"
 msgstr "Aucune feuille '{sheet}' liée"
