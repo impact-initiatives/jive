@@ -369,10 +369,10 @@ class DynamicDataset(BaseDataset):
                     continue
 
                 combined_score = self._get_similarity_score(
-                    match_clean_sheet.base_sheet_name,
-                    match_clean_sheet.id_column_set,
-                    match_raw_sheet.base_sheet_name,
-                    match_raw_sheet.id_column_set,
+                    source_name=match_clean_sheet.base_sheet_name,
+                    source_data=match_clean_sheet.id_column_set,
+                    target_name=match_raw_sheet.base_sheet_name,
+                    target_data=match_raw_sheet.id_column_set,
                     min_matching_score=min_matching_score,
                 )
 
@@ -573,25 +573,25 @@ class DynamicDataset(BaseDataset):
                         if len(log_sheets) == 1:
                             # match column names when only one log
                             combined_score = self._get_similarity_score(
-                                linking_log_column,
-                                log_set,
-                                match_sheet_data.id_column,
-                                match_sheet_data.id_column_set,
-                                name_scaler,
-                                overlap_scaler,
-                                min_matching_score,
+                                source_name=linking_log_column,
+                                source_data=log_set,
+                                target_name=match_sheet_data.id_column,
+                                target_data=match_sheet_data.id_column_set,
+                                name_scaler=name_scaler,
+                                overlap_scaler=overlap_scaler,
+                                min_matching_score=min_matching_score,
                             )
                         else:
                             # match sheet names when multiple logs
                             # remove search terms from sheet names to improve matching
                             combined_score = self._get_similarity_score(
-                                match_sheet_log.base_sheet_name,
-                                log_set,
-                                match_sheet_data.base_sheet_name,
-                                match_sheet_data.id_column_set,
-                                name_scaler,
-                                overlap_scaler,
-                                min_matching_score,
+                                source_name=match_sheet_log.base_sheet_name,
+                                source_data=log_set,
+                                target_name=match_sheet_data.base_sheet_name,
+                                target_data=match_sheet_data.id_column_set,
+                                name_scaler=name_scaler,
+                                overlap_scaler=overlap_scaler,
+                                min_matching_score=min_matching_score,
                             )
 
                         # if there are no log values, use name similarity only
@@ -672,10 +672,10 @@ class DynamicDataset(BaseDataset):
                                 .to_list()
                             )
                             combined_score = self._get_similarity_score(
-                                linking_column,
-                                child_set,
-                                parent_match_sheet.id_column,
-                                parent_match_sheet.id_column_set,
+                                source_name=linking_column,
+                                source_data=child_set,
+                                target_name=parent_match_sheet.id_column,
+                                target_data=parent_match_sheet.id_column_set,
                                 min_matching_score=min_matching_score,
                             )
 
