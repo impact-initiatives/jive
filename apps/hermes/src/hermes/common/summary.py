@@ -1,6 +1,7 @@
 import contextlib
 from dataclasses import dataclass, field
 from datetime import datetime
+from enum import StrEnum, auto
 
 import polars as pl
 import streamlit as st
@@ -21,6 +22,7 @@ from hermes.common.severity import (
     SEVERITY_ICON,
     SEVERITY_ORDER,
     VALIDATOR_CRITICAL_ISSUES,
+    VALIDATOR_CRITICAL_ISSUES_HIDE_SUMMARY,
     build_severity_badge,
     sort_severities,
 )
@@ -34,6 +36,12 @@ from hermes.i18n import localise
 CRITICAL_ERRORS_RULE = "ArgusOrchestrator"
 
 
+class CriticalIssuesType(StrEnum):
+    ORCHESTRATOR_ERROR = auto()
+    VALIDATOR_ERROR = auto()
+    NONE = auto()
+
+
 @dataclass(slots=True)
 class CriticalIssues:
     severities: list[SeverityLevel] = field(default_factory=list)
@@ -41,7 +49,7 @@ class CriticalIssues:
     messages: list[str] = field(default_factory=list)
 
 
-def render_critical_issues(results: PipelineResponse) -> None:
+def render_critical_issues(results: PipelineResponse) -> CriticalIssuesType:
     """Builds one card per rule where the rule result is reported as
     a an entry VALIDATOR_CRITICAL_FAILURES
 
@@ -52,9 +60,15 @@ def render_critical_issues(results: PipelineResponse) -> None:
 
     # turn results into a dict of rules, results and messages
     critical_validator_responses: dict[str, CriticalIssues] = {}
-    for severity, validator in get_validator_items(results):
+    return_type: CriticalIssuesType = CriticalIssuesType.NONE
+    validator_items = get_validator_items(results)
+    for severity, validator in validator_items:
         if validator.result not in VALIDATOR_CRITICAL_ISSUES:
             continue
+        elif validator.result in VALIDATOR_CRITICAL_ISSUES_HIDE_SUMMARY:
+            return_type = CriticalIssuesType.ORCHESTRATOR_ERROR
+        elif validator.result in VALIDATOR_CRITICAL_ISSUES:
+            return_type = CriticalIssuesType.VALIDATOR_ERROR
 
         entry = critical_validator_responses.setdefault(validator.name, CriticalIssues())
         if severity not in entry.severities:
@@ -70,7 +84,7 @@ def render_critical_issues(results: PipelineResponse) -> None:
 
     # only display the section if there are issues
     if not critical_validator_responses:
-        return
+        return return_type
 
     # sort the responses
     critical_validator_responses_sorted = sorted(
@@ -120,6 +134,7 @@ def render_critical_issues(results: PipelineResponse) -> None:
                 f"{localise('summary.validator_no_messages')}",
                 entry.results,
             )
+    return return_type
 
 
 def render_summary(data: ValidationData) -> None:
@@ -130,8 +145,8 @@ def render_summary(data: ValidationData) -> None:
     #  status banner
     if results.success:
         _ = st.success(f"**JIVE {localise('summary.validation_passed')}**", icon="✅")
-    else:
-        _ = st.error(f"**JIVE {localise('summary.validation_failed')}**", icon="❌")
+    # else:
+    #     _ = st.error(f"**JIVE {localise('summary.validation_failed')}**", icon="❌")
 
     #  context line
     metadata = results.metadata
@@ -163,7 +178,19 @@ def render_summary(data: ValidationData) -> None:
         )
     )
 
-    render_critical_issues(results)
+    critical_issue_type = render_critical_issues(results)
+
+    if critical_issue_type == CriticalIssuesType.ORCHESTRATOR_ERROR:
+        st.warning(
+            localise("summary.critical_issues.orchestrator_errors"),
+            icon="⚠️",
+        )
+        return
+    elif critical_issue_type == CriticalIssuesType.VALIDATOR_ERROR:
+        st.warning(
+            localise("summary.critical_issues.validator_errors"),
+            icon="⚠️",
+        )
 
     #  KPI strip
     kpi_order = [
@@ -190,13 +217,11 @@ def render_summary(data: ValidationData) -> None:
     render_issue_summary(frame, results)
 
     # show passed checks
-    if passed_rules:
+    if passed_rules and critical_issue_type != CriticalIssuesType.VALIDATOR_ERROR:
         _ = st.markdown(
             f"*{localise('summary.count_passed', count=len(passed_rules))} ✅"
             + f" ({', '.join(passed_rules)}).*"
         )
-    else:
-        _ = st.markdown(f"*{localise('summary.no_passed')}*")
 
 
 def render_summary_card(

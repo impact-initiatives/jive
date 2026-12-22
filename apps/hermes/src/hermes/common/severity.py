@@ -40,12 +40,15 @@ SEVERITY_BADGE_COLOR: dict[SeverityLevel, str] = {
 }
 
 # issues to display in the critical issues section on the summary page
-VALIDATOR_CRITICAL_ISSUES: frozenset[ValidatorResult] = frozenset(
-    {
-        ValidatorResult.MISSING_COMPONENTS,
-        ValidatorResult.ORCHESTRATOR_ERROR,
-    }
-)
+VALIDATOR_CRITICAL_ISSUES: list[ValidatorResult] = [
+    ValidatorResult.ORCHESTRATOR_ERROR,
+    ValidatorResult.VALIDATOR_ERROR,
+    ValidatorResult.MISSING_COMPONENTS,
+]
+
+
+VALIDATOR_CRITICAL_ISSUES_HIDE_SUMMARY: list[ValidatorResult] = [ValidatorResult.ORCHESTRATOR_ERROR]
+
 RESULT_BUCKETS: list[tuple[SeverityLevel, str]] = [
     (SeverityLevel.ADMIN_ERROR, "admin_errors"),
     (SeverityLevel.ERROR, "errors"),

@@ -158,6 +158,12 @@ msgstr "Ressources relatives aux programmes et aux exigences de leurs jeux de do
 msgid "summary.critical_title"
 msgstr "Problèmes critiques"
 
+msgid "summary.critical_issues.orchestrator_errors"
+msgstr "Les règles de validation n'ont pas été exécutées. Corrigez d'abord les problèmes critiques, puis relancez le processus de validation."
+
+msgid "summary.critical_issues.validator_errors"
+msgstr "Ces résultats sont provisoires et probablement incomplets. Traitez d'abord les problèmes critiques, puis relancez le processus de validation."
+
 msgid "summary.about"
 msgstr "À propos"
 
@@ -175,9 +181,6 @@ msgstr "VALIDATION ÉCHOUÉE"
 
 msgid "summary.count_passed"
 msgstr "{count} contrôles de qualité principaux ont réussi"
-
-msgid "summary.no_pass"
-msgstr "Aucun contrôle principal n'a réussi."
 
 msgid "summary.view_details_button"
 msgstr "Voir les détails"

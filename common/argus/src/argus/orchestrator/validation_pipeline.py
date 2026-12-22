@@ -338,35 +338,41 @@ class ValidationPipeline:
                 "output_type": dataset.schema.output_type,
             },
         )
-        for validator in dataset.validators:
-            try:
-                validator_response = validator.validate(dataset.data)
-
-                if not self._check_errors(validator_response, self.set_errors):
-                    validator_response.result = ValidatorResult.PASSED
-                all_responses.append(validator_response)
-            except Exception as e:
-                all_responses.append(
-                    ValidatorResponse(
-                        name=validator.name,
-                        details=[
-                            ValidationResult(
-                                message=f"Validator '{validator.name}' encountered an error:"
-                                + f" {traceback.format_exc()} {e}",
-                                severity=SeverityLevel.ADMIN_ERROR,
-                                details=self._get_validator_params(validator),
-                            )
-                        ],
-                        result=ValidatorResult.ORCHESTRATOR_ERROR,
-                    )
-                )
-                logger.exception(
-                    f"Validator '{validator.name}' encountered an error.",
-                    extra={"file": self.filename, "validator": validator.name},
-                )
 
         if self._check_errors(orchestrator_response, self.set_errors):
             orchestrator_response.result = ValidatorResult.ORCHESTRATOR_ERROR
+
+        # check if validation rules should run
+        if settings.ALWAYS_RUN_VALIDATORS or (
+            not settings.ALWAYS_RUN_VALIDATORS
+            and orchestrator_response.result != ValidatorResult.ORCHESTRATOR_ERROR
+        ):
+            for validator in dataset.validators:
+                try:
+                    validator_response = validator.validate(dataset.data)
+
+                    if not self._check_errors(validator_response, self.set_errors):
+                        validator_response.result = ValidatorResult.PASSED
+                    all_responses.append(validator_response)
+                except Exception as e:
+                    all_responses.append(
+                        ValidatorResponse(
+                            name=validator.name,
+                            details=[
+                                ValidationResult(
+                                    message=f"Validator '{validator.name}' encountered an error:"
+                                    + f" {traceback.format_exc()} {e}",
+                                    severity=SeverityLevel.ADMIN_ERROR,
+                                    details=self._get_validator_params(validator),
+                                )
+                            ],
+                            result=ValidatorResult.VALIDATOR_ERROR,
+                        )
+                    )
+                    logger.exception(
+                        f"Validator '{validator.name}' encountered an error.",
+                        extra={"file": self.filename, "validator": validator.name},
+                    )
 
         all_responses.append(orchestrator_response)
         return all_responses

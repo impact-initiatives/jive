@@ -26,7 +26,7 @@ class ValidationData(NamedTuple):
 
     response: PipelineResponse
     validators_frame: pl.DataFrame
-    #: (rule name, index within the validator's details), dataframe
+    #: (validator position in the response, index within that validator's details), dataframe
     item_frames: dict[tuple[int, int], pl.DataFrame | None]
 
 

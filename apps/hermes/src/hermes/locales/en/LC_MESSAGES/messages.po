@@ -160,6 +160,12 @@ msgstr "Resources related to programmes and their dataset requirements."
 msgid "summary.critical_title"
 msgstr "Critical Issues"
 
+msgid "summary.critical_issues.orchestrator_errors"
+msgstr "Validation rules have not run. Address the critical issues first and re-run the validation process."
+
+msgid "summary.critical_issues.validator_errors"
+msgstr "These results are provisional and likely incomplete. Address the critical issues first and re-run the validation process."
+
 msgid "summary.about"
 msgstr "About"
 
@@ -177,9 +183,6 @@ msgstr "VALIDATION FAILED"
 
 msgid "summary.count_passed"
 msgstr "{count} core quality checks passed successfully"
-
-msgid "summary.no_pass"
-msgstr "No core checks passed."
 
 msgid "summary.view_details_button"
 msgstr "View details"
