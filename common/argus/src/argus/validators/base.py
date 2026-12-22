@@ -32,7 +32,9 @@ class ValidatorResult(StrEnum):
     PENDING = auto()
     """Initial default value. Should not be returned"""
     ORCHESTRATOR_ERROR = auto()
-    """If there was a critical error with the overall validation process"""
+    """If there was a critical error with the pre validation process"""
+    VALIDATOR_ERROR = auto()
+    """If there was a critical error with a validation rule"""
 
 
 @dataclass(slots=True)

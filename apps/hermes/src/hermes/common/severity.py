@@ -40,12 +40,15 @@ SEVERITY_BADGE_COLOR: dict[SeverityLevel, str] = {
 }
 
 # issues to display in the critical issues section on the summary page
-VALIDATOR_CRITICAL_ISSUES: frozenset[ValidatorResult] = frozenset(
-    {
-        ValidatorResult.MISSING_COMPONENTS,
-        ValidatorResult.ORCHESTRATOR_ERROR,
-    }
-)
+VALIDATOR_CRITICAL_ISSUES: list[ValidatorResult] = [
+    ValidatorResult.ORCHESTRATOR_ERROR,
+    ValidatorResult.VALIDATOR_ERROR,
+    ValidatorResult.MISSING_COMPONENTS,
+]
+
+
+VALIDATOR_CRITICAL_ISSUES_HIDE_SUMMARY: list[ValidatorResult] = [ValidatorResult.ORCHESTRATOR_ERROR]
+
 RESULT_BUCKETS: list[tuple[SeverityLevel, str]] = [
     (SeverityLevel.ADMIN_ERROR, "admin_errors"),
     (SeverityLevel.ERROR, "errors"),
@@ -63,6 +66,19 @@ SEVERITY_HELP: dict[SeverityLevel, str] = {
     SeverityLevel.INFO: "severity.info",
     SeverityLevel.ADMIN_INFO: "severity.admin_info",
     SeverityLevel.PASSED: "severity.passed",
+}
+
+SEVERITY_TINT = {
+    SeverityLevel.ADMIN_ERROR: "109, 74, 255",  # violet
+    SeverityLevel.ERROR: "255, 75, 75",  # red
+    SeverityLevel.WARNING: "255, 165, 0",  # orange
+    SeverityLevel.PASSED: "33, 195, 84",  # green
+}
+SEVERITY_TINT_KEY = {
+    SeverityLevel.ADMIN_ERROR: "kpi-admin-error",
+    SeverityLevel.ERROR: "kpi-error",
+    SeverityLevel.WARNING: "kpi-warning",
+    SeverityLevel.PASSED: "kpi-passed",
 }
 
 

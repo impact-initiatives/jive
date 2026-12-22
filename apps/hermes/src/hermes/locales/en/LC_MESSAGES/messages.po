@@ -160,11 +160,17 @@ msgstr "Resources related to programmes and their dataset requirements."
 msgid "summary.critical_title"
 msgstr "Critical Issues"
 
+msgid "summary.critical_issues.orchestrator_errors"
+msgstr "No validation rules have run!"
+
+msgid "summary.critical_issues.validator_errors"
+msgstr "Some validation rules have not run! Consider results as provisional and likely incomplete."
+
 msgid "summary.about"
 msgstr "About"
 
 msgid "summary.critical_description"
-msgstr "These **{count}** issues can prevent validation rules from running. Address these issues and re-run the validation process."
+msgstr "Address these **{count}** issue(s) and re-run the validation process."
 
 msgid "summary.validator_no_messages"
 msgstr "No validator-level messages were recorded."
@@ -177,9 +183,6 @@ msgstr "VALIDATION FAILED"
 
 msgid "summary.count_passed"
 msgstr "{count} core quality checks passed successfully"
-
-msgid "summary.no_pass"
-msgstr "No core checks passed."
 
 msgid "summary.view_details_button"
 msgstr "View details"

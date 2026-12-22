@@ -103,11 +103,14 @@ class Settings(BaseSettings):
 
         raise FileNotFoundError(f"argus_schemas directory not found; looked in: {tried}")
 
+    # if a provided option is not supported fallback to these
     FALLBACK_PROGRAMME: str = "other"
     FALLBACK_OUTPUT: str = "dataset"
     FALLBACK_LOCALE: str = "en"
 
-    DATASETS_USING_DYNAMIC_LOADING: list[str] = ["msna_dataset"]
+    # If there are any orchestration errors before the validation rules run
+    # should the validation rules still be run
+    ALWAYS_RUN_VALIDATORS: bool = True
 
 
 settings = Settings()

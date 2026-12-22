@@ -1,6 +1,8 @@
 import contextlib
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import UTC, datetime
+from enum import StrEnum, auto
+from zoneinfo import ZoneInfo
 
 import polars as pl
 import streamlit as st
@@ -20,7 +22,10 @@ from hermes.common.severity import (
     SEVERITY_HELP,
     SEVERITY_ICON,
     SEVERITY_ORDER,
+    SEVERITY_TINT,
+    SEVERITY_TINT_KEY,
     VALIDATOR_CRITICAL_ISSUES,
+    VALIDATOR_CRITICAL_ISSUES_HIDE_SUMMARY,
     build_severity_badge,
     sort_severities,
 )
@@ -34,6 +39,18 @@ from hermes.i18n import localise
 CRITICAL_ERRORS_RULE = "ArgusOrchestrator"
 
 
+class CriticalIssuesType(StrEnum):
+    ORCHESTRATOR_ERROR = auto()
+    VALIDATOR_ERROR = auto()
+    NONE = auto()
+
+
+CRITICAL_MESSAGE_KEY = {
+    CriticalIssuesType.ORCHESTRATOR_ERROR: "summary.critical_issues.orchestrator_errors",
+    CriticalIssuesType.VALIDATOR_ERROR: "summary.critical_issues.validator_errors",
+}
+
+
 @dataclass(slots=True)
 class CriticalIssues:
     severities: list[SeverityLevel] = field(default_factory=list)
@@ -41,7 +58,7 @@ class CriticalIssues:
     messages: list[str] = field(default_factory=list)
 
 
-def render_critical_issues(results: PipelineResponse) -> None:
+def render_critical_issues(results: PipelineResponse) -> CriticalIssuesType:
     """Builds one card per rule where the rule result is reported as
     a an entry VALIDATOR_CRITICAL_FAILURES
 
@@ -52,9 +69,15 @@ def render_critical_issues(results: PipelineResponse) -> None:
 
     # turn results into a dict of rules, results and messages
     critical_validator_responses: dict[str, CriticalIssues] = {}
-    for severity, validator in get_validator_items(results):
+    return_type: CriticalIssuesType = CriticalIssuesType.NONE
+    validator_items = get_validator_items(results)
+    for severity, validator in validator_items:
         if validator.result not in VALIDATOR_CRITICAL_ISSUES:
             continue
+        elif validator.result in VALIDATOR_CRITICAL_ISSUES_HIDE_SUMMARY:
+            return_type = CriticalIssuesType.ORCHESTRATOR_ERROR
+        elif validator.result in VALIDATOR_CRITICAL_ISSUES:
+            return_type = CriticalIssuesType.VALIDATOR_ERROR
 
         entry = critical_validator_responses.setdefault(validator.name, CriticalIssues())
         if severity not in entry.severities:
@@ -70,7 +93,7 @@ def render_critical_issues(results: PipelineResponse) -> None:
 
     # only display the section if there are issues
     if not critical_validator_responses:
-        return
+        return return_type
 
     # sort the responses
     critical_validator_responses_sorted = sorted(
@@ -79,17 +102,6 @@ def render_critical_issues(results: PipelineResponse) -> None:
             min(SEVERITY_ORDER.index(severity) for severity in keyvals[1].severities),
             -len(keyvals[1].messages),
         ),
-    )
-    _ = st.markdown(
-        """<style>
-            .st-key-container-critical {
-            border: 2px solid #FF4B4B !important;
-            border-radius: 0.5rem;
-            background-color: rgba(255, 75, 75, 0.05);
-            box-shadow: 0 1px 4px rgba(255, 75, 75, 0.15);
-        }</style>
-        """,
-        unsafe_allow_html=True,
     )
 
     with st.container(border=True, key="container-critical"):
@@ -100,6 +112,10 @@ def render_critical_issues(results: PipelineResponse) -> None:
             st.container(horizontal=True, horizontal_alignment="right"),
         ):
             render_rule_help(CRITICAL_ERRORS_RULE, "summary.about", icon="❔")
+
+        if return_type is not CriticalIssuesType.NONE:
+            _ = st.markdown(f"**⚠️ {localise(CRITICAL_MESSAGE_KEY[return_type])}**")
+
         _ = st.markdown(
             f"{
                 localise(
@@ -120,35 +136,63 @@ def render_critical_issues(results: PipelineResponse) -> None:
                 f"{localise('summary.validator_no_messages')}",
                 entry.results,
             )
+    return return_type
+
+
+def to_local(timestamp: str, format: str = "%Y-%m-%d %H:%M:%S") -> str:
+    dt = datetime.fromisoformat(timestamp)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=UTC)
+    tz_name = st.session_state.get("user_tz")
+    if tz_name:
+        try:
+            return dt.astimezone(ZoneInfo(tz_name)).strftime(format)
+        except Exception:
+            pass
+    return dt.strftime(format)
 
 
 def render_summary(data: ValidationData) -> None:
     """Render the full results summary: status banner, context line, KPI strip,
     validator-failure section, per-rule roll-up, and passed-checks paragraph."""
-    results = data.response
 
-    #  status banner
-    if results.success:
-        _ = st.success(f"**JIVE {localise('summary.validation_passed')}**", icon="✅")
-    else:
-        _ = st.error(f"**JIVE {localise('summary.validation_failed')}**", icon="❌")
+    css = "\n".join(
+        f".st-key-{SEVERITY_TINT_KEY[sev]} {{ background: rgba({rgb}, 0.12); "
+        f"border-color: rgba({rgb}, 0.35); border-radius: 0.75rem; }}"
+        for sev, rgb in SEVERITY_TINT.items()
+    )
+    _ = st.markdown(
+        f"""<style>
+        {css}
+        [data-testid="stMetric"] {{align-items: center !important;
+        text-align: center !important;}}
+        .st-key-container-critical {{
+            border: 2px solid #FF4B4B !important;
+            border-radius: 0.5rem;
+            background-color: rgba(255, 75, 75, 0.05);
+            box-shadow: 0 1px 4px rgba(255, 75, 75, 0.15);
+        }}</style>""",
+        unsafe_allow_html=True,
+    )
+
+    results = data.response
 
     #  context line
     metadata = results.metadata
     validated_at = ""
     if metadata.validation_date:
         with contextlib.suppress(ValueError):
-            validated_at = datetime.fromisoformat(metadata.validation_date).strftime(
-                "%Y-%m-%d %H:%M:%S"
-            )
+            validated_at = to_local(metadata.validation_date)
 
+    _ = st.subheader(f"{localise('summary.summary_title')}", text_alignment="center", divider=False)
     _ = st.caption(
-        f"{localise('summary.caption_file')}: **{metadata.file_name}** · "
-        + f"{localise('summary.caption_programme')}: **{metadata.programme_type}** · "
-        + f"{localise('summary.caption_output')}: **{metadata.output_type}** · "
-        + f"{localise('summary.caption_validated')}: {validated_at}"
+        f"**{localise('summary.caption_file')}:** {metadata.file_name} · "
+        + f"**{localise('summary.caption_programme')}:** {metadata.programme_type} · "
+        + f"**{localise('summary.caption_output')}:** {metadata.output_type} · "
+        + f"**{localise('summary.caption_validated')}:** {validated_at}",
+        text_alignment="center",
     )
-
+    st.divider()
     #  counts grouped by result severity
     frame = data.validators_frame
     actionable_rows = frame.filter(
@@ -163,40 +207,52 @@ def render_summary(data: ValidationData) -> None:
         )
     )
 
-    render_critical_issues(results)
+    critical_issue_type = render_critical_issues(results)
+
+    if critical_issue_type is not CriticalIssuesType.NONE:
+        st.divider()
 
     #  KPI strip
     kpi_order = [
-        SeverityLevel.ADMIN_ERROR,
         SeverityLevel.ERROR,
         SeverityLevel.WARNING,
-        SeverityLevel.PASSED,
     ]
+
     grouped = actionable_rows.group_by("severity").agg(pl.col("failed_checks").sum())
     failed_counts = dict(zip(grouped["severity"], grouped["failed_checks"], strict=False))
-
     metric_values = {**failed_counts, "passed": len(passed_rules)}
-    metric_columns = st.columns(len(kpi_order))
-    for column, severity in zip(metric_columns, kpi_order, strict=False):
-        # column.markdown(f"{SEVERITY_ICON_BADGE[severity]}")
-        _ = column.metric(
-            label=f"{build_severity_badge(severity)}",
-            value=f"{metric_values.get(severity.value, 0):,}",
-            help=localise(SEVERITY_HELP[severity]),
-        )
+
+    if critical_issue_type == CriticalIssuesType.NONE:
+        kpi_order.append(SeverityLevel.PASSED)
+
+    if SeverityLevel.ADMIN_ERROR in failed_counts:
+        kpi_order.insert(0, SeverityLevel.ADMIN_ERROR)
+
+    with st.container():
+        metric_columns = st.columns(len(kpi_order))
+        for column, severity in zip(metric_columns, kpi_order, strict=False):
+            with column.container(key=SEVERITY_TINT_KEY[severity], border=True):
+                st.markdown(
+                    f"{build_severity_badge(severity)}</div>",
+                    unsafe_allow_html=True,
+                    text_alignment="center",
+                )
+                st.metric(
+                    label="severity",
+                    value=f"{metric_values.get(severity.value, 0):,}",
+                    label_visibility="collapsed",
+                    help=localise(SEVERITY_HELP[severity]),
+                )
 
     #  failing validators and issue roll-up
-
     render_issue_summary(frame, results)
 
     # show passed checks
-    if passed_rules:
+    if passed_rules and critical_issue_type == CriticalIssuesType.NONE:
         _ = st.markdown(
             f"*{localise('summary.count_passed', count=len(passed_rules))} ✅"
             + f" ({', '.join(passed_rules)}).*"
         )
-    else:
-        _ = st.markdown(f"*{localise('summary.no_passed')}*")
 
 
 def render_summary_card(
@@ -251,8 +307,6 @@ def render_issue_summary(data: pl.DataFrame, results: PipelineResponse) -> None:
     )
     if actionable_validator_responses.height == 0:
         return
-
-    _ = st.subheader(f"{localise('summary.summary_title')}")
 
     consolidate_issues_df = (
         actionable_validator_responses.group_by("rule")

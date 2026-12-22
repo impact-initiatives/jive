@@ -535,7 +535,7 @@ def check_id_column_overlap(
                 source_column=source_column,
                 target_sheet=target_sheet,
                 target_column=target_column,
-                overlap=overlap,
+                overlap=round(overlap, 2),
                 min_overlap=min_overlap,
             ),
             severity=SeverityLevel.ERROR,
