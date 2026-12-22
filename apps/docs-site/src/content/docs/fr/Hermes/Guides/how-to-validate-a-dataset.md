@@ -26,9 +26,6 @@ Une fois que vous avez compris les problèmes, corrigez les lignes concernées d
 ## Comprendre le résumé des résultats
 Le résumé des résultats contient plusieurs sections.
 
-### Résultat de la validation
-Une bannière indique si la validation a réussi (« VALIDATION RÉUSSIE ») ou échoué (« VALIDATION ÉCHOUÉE »). En cas d'échec, consultez les sections suivantes. En cas de succès, les sections suivantes ne sont pas affichées et aucune autre interaction avec `Hermes` n'est nécessaire.
-
 ### Problèmes critiques
 Les problèmes critiques sont des échecs de validation qui empêchent l'exécution des processus de validation. Ils doivent être résolus et la validation relancée avant d'examiner tout autre problème.
 
@@ -48,6 +45,11 @@ Après avoir corrigé les lignes concernées dans votre jeu de données, importe
 
 ### Comptages des résultats de validation
 Une bande en haut du résumé affiche le nombre de résultats pour chaque niveau de sévérité — `Admin Error`, `Error`, `Warning` et `Passed`. Utilisez-la pour évaluer d'un coup d'œil l'état général de votre jeu de données et déterminer le niveau de sévérité à traiter en premier. Chaque libellé comporte une fenêtre d'aide `?` qui explique la signification de la sévérité.
+
+**Remarque**:
+
+- Cette section peut ne pas s'afficher si certains problèmes critiques sont détectés.
+- Les sévérités listées peuvent varier selon les résultats. En cas de problèmes critiques, Passed ne sera pas affiché. S'il n'y a aucun résultat Admin Error, alors Admin Error ne sera pas affiché.
 
 ### Résumé des problèmes de validation
 Les règles de validation qui renvoient des problèmes de sévérité `Warning` ou supérieure sont affichées dans un tableau. Chaque ligne représente une règle de validation et affiche :

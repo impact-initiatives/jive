@@ -24,9 +24,6 @@ A searchable list of all the validation rules and their severities is availaible
 ## Understanding The Results Summary
 The results summary contains several sections.
 
-### Validation Result
-A banner displaying if the validation was successful or failed is displayed. If it failed check the following sections. If it was successful then the following sections will not be shown and no additional interaction with `Hermes` is required.
-
 ### Critical Issues
 Critical issues are validation failures that mean validation processes could not be completed. They must be resolved and the validation re-run before any other issues are reviewed.
 
@@ -46,6 +43,10 @@ Once you have corrected the affected rows in your dataset, upload the corrected 
 
 ### Counts of Validation Results
 A strip at the top of the summary shows the number of results at each severity level — `Admin Error`, `Error`, `Warning` and `Passed`. Use this to gauge the overall state of your dataset at a glance and decide which severity level to address first. Each label contains a help popup `?` which explains what the severity means.
+
+**Note**:
+- This section may not be displayed if certain critical issues are found
+- The severities listed may change based on the results. If critical issues are found `Passed` will not be shown. If there are no `Admin Error` results then `Admin Error` will not be shown.
 
 ### Summary of Validation Issues
 Validation rules that return issues at `Warning` severity or above are displayed in a table. Each row represents one validation rule and shows:
