@@ -32,11 +32,13 @@ The `result` will be one of the options stored in `ValidatorResult`. This includ
 
 | Parameter | Description |
 | --- | --- |
+| `ORCHESTRATOR_ERROR` | There was an application specific error. I.e, a python error, issues loading the file or schema. |
+| `VALIDATOR_ERROR` | There was a critical error with a validation rule that prevents it from completing. I.e, a python error |
 | `MISSING_COMPONENTS` | The validator cannot find components required to run the validation process. I.e, missing a sheet or column |
 | `RUN_SUCCESSFULLY` | The validator completed successfully but contains `warnings` or `errors`. |
 | `PASSED` | The validator completed successfully without and `warnings` or `errors`.  |
 | `PENDING` | Default value. This should not actually be returned. |
-| `ORCHESTRATOR_ERROR` | There was an application specific error. I.e, a python error |
+
 
 ### Validation Rules
 
