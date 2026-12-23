@@ -236,12 +236,12 @@ def render_summary(data: ValidationData) -> None:
                     SEVERITY_ICON[severity],
                     unsafe_allow_html=True,
                     text_alignment="center",
+                    help=localise(SEVERITY_HELP[severity]),
                 )
                 st.metric(
                     label="severity",
                     value=f"{metric_values.get(severity.value, 0):,}",
                     label_visibility="collapsed",
-                    help=localise(SEVERITY_HELP[severity]),
                 )
 
     #  failing validators and issue roll-up

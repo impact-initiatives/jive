@@ -46,6 +46,7 @@ with st.container(border=True):
         type="primary",
         disabled=all([uploaded_file is None or output_type is None or programme_type is None]),
         width="stretch",
+        help=localise("upload.no_file"),
     )
 
 
