@@ -233,7 +233,7 @@ def render_summary(data: ValidationData) -> None:
         for column, severity in zip(metric_columns, kpi_order, strict=False):
             with column.container(key=SEVERITY_TINT_KEY[severity], border=True):
                 st.markdown(
-                    f"{build_severity_badge(severity)}</div>",
+                    SEVERITY_ICON[severity],
                     unsafe_allow_html=True,
                     text_alignment="center",
                 )
