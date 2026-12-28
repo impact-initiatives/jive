@@ -121,7 +121,7 @@ jobs:
           fi
 
       - name: Azure login
-        uses: azure/login@v3.1.0
+        uses: azure/login@v3.1.1
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
 

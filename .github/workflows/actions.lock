@@ -13,7 +13,7 @@ workflows:
     '.github/workflows/check_infrastructure_code.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/github-script@v9.0.0'
-        - 'azure/login@v3.1.0'
+        - 'azure/login@v3.1.1'
         - 'opentofu/setup-opentofu@v2.0.2'
     '.github/workflows/deploy-docs.yml':
         - 'actions/checkout@v7.0.1'
@@ -23,7 +23,7 @@ workflows:
         - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/deploy_infrastructure.yml':
         - 'actions/checkout@v7.0.1'
-        - 'azure/login@v3.1.0'
+        - 'azure/login@v3.1.1'
         - 'opentofu/setup-opentofu@v2.0.2'
     '.github/workflows/docs.yml':
         - 'actions/checkout@v7.0.1'
@@ -59,9 +59,9 @@ dependencies:
         commit: 'sha1-36300bab3f61b84e19f32b6bd26b7897f3c7e951'
         owner_id: 115962839
         repo_id: 846733598
-    'azure/login@v3.1.0':
-        ref: 'v3.1.0'
-        commit: 'sha1-a641126d1b8aa4d1fa005f4f92df94a3a4c4c906'
+    'azure/login@v3.1.1':
+        ref: 'v3.1.1'
+        commit: 'sha1-dd104cccd42cbd608de2c6d3d0c5822097a29b4e'
         owner_id: 6844498
         repo_id: 210798615
     'docker/build-push-action@v7.4.0':
