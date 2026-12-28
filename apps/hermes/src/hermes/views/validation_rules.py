@@ -23,8 +23,8 @@ build_severity_list()
 
 # --- search
 search_text = st.text_input(
-    f"{localise('rules.search')}",
-    placeholder="rule name…",
+    localise("rules.search"),
+    placeholder=localise("rules.search.placeholder"),
     key="rules_search_filter",
     persist_state="session",
 )
@@ -33,6 +33,7 @@ if not index:
     _ = st.info(f"{localise('rules.not_found')}")
     st.stop()
 
+total_rules = sum(len(v) for v in index.values())
 # --- filtering
 
 
@@ -81,6 +82,13 @@ for folder, names in sorted(index.items()):
 if search_text and not visible_documentation_sections:
     _ = st.info(f"{localise('rules.search_not_found', search_text=search_text)}")
     st.stop()
+
+
+if search_text:
+    shown = sum(len(v) for v in visible_documentation_sections.values())
+    st.caption(f"{shown} of {total_rules} rules match “{search_text}”")
+else:
+    st.caption(f"{total_rules} rules in {len(index)} sections")
 
 # --- table of contents
 
