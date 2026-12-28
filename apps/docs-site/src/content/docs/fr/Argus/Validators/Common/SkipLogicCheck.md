@@ -11,19 +11,19 @@ Remarque : les références de colonnes entre feuilles ne sont prises en charge 
 
 **Nom de la règle :** `SkipLogicCheck`
 
-**Contrôle 1**
+#### Contrôle 1
 
 Vérifie si des questions d'enquête qui ont été masquées contiennent une réponse.
 
 Renvoie une `error` si des valeurs sont trouvées.
 
-**Contrôle 2**
+#### Contrôle 2
 
 Vérifie si des questions d'enquête affichées grâce à la logique de saut ne contiennent pas de réponse alors que la question est marquée comme obligatoire.
 
 Renvoie une `error` si des valeurs vides sont trouvées.
 
-**Contrôle 3**
+#### Contrôle 3
 
 Vérifie si des expressions de logique de saut ne peuvent pas être validées. Cela survient le plus souvent si :
 

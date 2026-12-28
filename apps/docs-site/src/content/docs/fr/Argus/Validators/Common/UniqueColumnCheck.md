@@ -11,7 +11,7 @@ Remarque : les feuilles classées comme `raw_data_sheets` sont exemptées de cet
 
 **Nom de la règle :** `UniqueColumnCheck`
 
-**Contrôle 1**
+#### Contrôle 1
 
 Vérifie si des colonnes uniques attendues contiennent des valeurs non uniques dans les feuilles concernées.
 

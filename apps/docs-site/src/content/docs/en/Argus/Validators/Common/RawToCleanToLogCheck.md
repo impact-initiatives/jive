@@ -14,7 +14,7 @@ Notes:
 
 **Rule name:** `RawToCleanToLogCheck`
 
-**Check 1**
+#### Check 1
 
 Checks the differences between the clean and raw data sheets and then checks that all the differences are reflected in the cleaning log.
 

@@ -11,7 +11,7 @@ Note: Kobo `survey` and `choices` sheets are not included in this check.
 
 **Rule name:** `ColumnNameCheck`
 
-**Check 1**
+#### Check 1
 
 Check column names are variables instead of labels. This is performed through regex matching that checks that the column name only contains certain characters. 
 

@@ -11,13 +11,13 @@ Note: this check currently treats excel numeric dates (eg: 46187.0) as invalid.
 
 **Rule name:** `DataTypeCheck`
 
-**Check 1**
+#### Check 1
 
 Checks if values for questions listed as numeric (int, decimal) are all numeric
 
 Returns an `error` if any non-numeric values are found
 
-**Check 2**
+#### Check 2
 
 Checks if values for questions listed as temporal (date) are all temporal.
 

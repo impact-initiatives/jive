@@ -11,7 +11,7 @@ Note: sheets classified as `raw_data_sheets` are exempt from this rule.
 
 **Rule name:** `EmptyColumnCheck`
 
-**Check 1**
+#### Check 1
 
 Checks if there are any empty values in a column that has the `allow_empty_values` property set to False
 

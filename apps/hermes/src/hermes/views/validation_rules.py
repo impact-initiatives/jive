@@ -123,8 +123,7 @@ for folder, matched_documentation in visible_documentation_sections.items():
     _name, readme_body = rule_display(title, load_readme(folder))
     if readme_body:
         _ = st.markdown(readme_body)
-    _ = st.divider()
     for title, body in matched_documentation:
-        _ = st.subheader(title, anchor=build_heading_link(title))
-        _ = st.markdown(body) if body else st.caption(f"{localise('rules.rule_not_found')}")
-        _ = st.divider()
+        with st.container(border=True):
+            _ = st.subheader(title, anchor=build_heading_link(title))
+            _ = st.markdown(body) if body else st.caption(f"{localise('rules.rule_not_found')}")

@@ -11,13 +11,13 @@ Remarque : ce contrôle traite actuellement les dates numériques Excel (ex. : 4
 
 **Nom de la règle :** `DataTypeCheck`
 
-**Contrôle 1**
+#### Contrôle 1
 
 Vérifie si les valeurs des questions de type numérique (`int`, `decimal`) sont toutes numériques.
 
 Renvoie une `error` si des valeurs non numériques sont trouvées.
 
-**Contrôle 2**
+#### Contrôle 2
 
 Vérifie si les valeurs des questions de type temporel (`date`) sont toutes temporelles.
 

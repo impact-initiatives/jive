@@ -11,7 +11,7 @@ Remarque : les feuilles classées comme `raw_data_sheets` sont exemptées de cet
 
 **Nom de la règle :** `EmptyColumnCheck`
 
-**Contrôle 1**
+#### Contrôle 1
 
 Vérifie s'il y a des valeurs vides dans une colonne dont la propriété `allow_empty_values` est définie à False.
 

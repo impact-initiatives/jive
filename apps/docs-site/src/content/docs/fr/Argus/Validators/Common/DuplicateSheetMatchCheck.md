@@ -11,7 +11,7 @@ Si une feuille de schéma inclut un `matching_term`, il est possible qu'elle soi
 
 **Nom de la règle :** `DuplicateSheetMatchCheck`
 
-**Contrôle 1**
+#### Contrôle 1
 
 Vérifie si une feuille de schéma du jeu de données a été associée à plusieurs feuilles Excel.
 

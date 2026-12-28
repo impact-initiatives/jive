@@ -9,13 +9,13 @@ Expected columns are specified in the dataset schema. For example, `uuid` in `cl
 
 **Rule name:** `MandatoryColumnsCheck`
 
-**Check 1**
+#### Check 1
 
 Checks if any required columns listed as part of a dataset schema were not found.
 
 Returns an `error` if any columns were not found in the dataset.
 
-**Check 2**
+#### Check 2
 
 Checks if any optional columns listed as part of a dataset schema were not found.
 

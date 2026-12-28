@@ -30,7 +30,7 @@ Checks that items are in the goods dictionary (2B.d2_good_renaming)
 
 Returns an `error` if any items were not found in the dictionary.
 
-**Check 4** 
+#### Check 4 
 
 Checks if non-country specific item variables have column names that are not in the column name dictionary (2B.d1_item_standard_column_name)
 

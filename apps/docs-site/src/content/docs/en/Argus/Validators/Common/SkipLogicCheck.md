@@ -11,19 +11,19 @@ Note: Cross-sheet column references are only supported when a child sheet refere
 
 **Rule name:** `SkipLogicCheck`
 
-**Check 1**
+#### Check 1
 
 Checks if any survey questions that were hidden contain a response.
 
 Returns an `error` if any values are found. 
 
-**Check 2**
+#### Check 2
 
 Checks if any survey questions that were shown due to skip logic do not contain a response if the question is marked as required.
 
 Returns an `error` if any empty values are found. 
 
-**Check 3**
+#### Check 3
 
 Checks if any skip logic expressions cant be validated. This most likely occurs if:
 

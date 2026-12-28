@@ -9,7 +9,7 @@ Toutes les réponses à l'enquête présentes dans le jeu de données doivent av
 
 **Nom de la règle :** `ConsentCheck`
 
-**Contrôle 1**
+#### Contrôle 1
 
 Vérifie qu'aucun enregistrement dans `raw_data` n'ayant pas donné de consentement n'est présent dans `clean_data`.
 

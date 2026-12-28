@@ -11,7 +11,7 @@ Note: sheets classified as `raw_data_sheets` are exempt from this rule.
 
 **Rule name:** `UniqueColumnCheck`
 
-**Check 1**
+#### Check 1
 
 Checks to see if any expected unique columns contain any non unique values across relevant sheets.
 

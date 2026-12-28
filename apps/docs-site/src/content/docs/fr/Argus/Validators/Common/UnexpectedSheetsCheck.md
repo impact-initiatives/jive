@@ -9,13 +9,13 @@ Les feuilles inattendues sont des feuilles présentes dans un jeu de données ma
 
 **Nom de la règle :** `UnexpectedSheetsCheck`
 
-**Contrôle 1**
+#### Contrôle 1
 
 Vérifie si des feuilles inattendues sont présentes dans le jeu de données Excel.
 
 Renvoie un `warning` si des feuilles sont trouvées.
 
-**Contrôle 2**
+#### Contrôle 2
 
 Vérifie si des feuilles masquées sont présentes dans le jeu de données Excel.
 

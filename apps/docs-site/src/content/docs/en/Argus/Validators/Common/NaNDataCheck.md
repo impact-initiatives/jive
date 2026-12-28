@@ -11,7 +11,7 @@ Note: this check can return false positives as some values that are part of this
 
 **Rule name:** `NaNDataCheck`
 
-**Check 1**
+#### Check 1
 
 Checks data across all loaded sheets for NaN values. Values being searched for are stored in `config.py`. 
 

@@ -9,7 +9,7 @@ All survey responses in the dataset should have provided consent for their data 
 
 **Rule name:** `ConsentCheck`
 
-**Check 1**
+#### Check 1
 
 Checks that any records in `raw_data` that did not provide consent are not present in `clean_data`.
 

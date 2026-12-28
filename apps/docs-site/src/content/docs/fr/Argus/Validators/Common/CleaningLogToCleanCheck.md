@@ -15,31 +15,31 @@ Remarque :
 
 **Nom de la règle :** `CleaningLogToCleanCheck`
 
-**Contrôle 1**
+#### Contrôle 1
 
 Vérifie si des réponses à l'enquête listées dans `cleaning_log` comportent plusieurs mises à jour pour la même question.
 
 Renvoie un `warning` pour les enregistrements comportant plusieurs mises à jour. Ces enregistrements sont exclus des contrôles suivants.
 
-**Contrôle 2**
+#### Contrôle 2
 
 Vérifie si des modifications listées dans `cleaning_log` ont la même valeur dans les colonnes `old_value` et `new_value`.
 
 Renvoie un `warning` pour tout enregistrement dont l'ancienne et la nouvelle valeur sont identiques.
 
-**Contrôle 3**
+#### Contrôle 3
 
 Vérifie si des questions listées dans `cleaning_log` sont absentes de la feuille `clean_data`.
 
 Renvoie un `warning` pour toute question absente de `clean_data` et exclut ces questions des contrôles suivants.
 
-**Contrôle 4**
+#### Contrôle 4
 
 Vérifie si des modifications listées dans le `cleaning_log` ne sont pas reflétées dans la feuille `clean_data`.
 
 Renvoie une `error` pour toute modification du `cleaning_log` non reflétée dans `clean_data`.
 
-**Contrôle 5**
+#### Contrôle 5
 
 Vérifie si aucune valeur n'a été enregistrée comme modification dans le `cleaning_log`. Cela repose sur les valeurs de la colonne `change_type`. Si aucune modification n'est trouvée, il est probable que des valeurs incorrectes soient utilisées dans cette colonne.
 

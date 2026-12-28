@@ -9,13 +9,13 @@ Vérifie si des feuilles attendues sont absentes d'un jeu de données. Les feuil
 
 **Nom de la règle :** `MissingSheetsCheck`
 
-**Contrôle 1**
+#### Contrôle 1
 
 Vérifie si des feuilles listées comme obligatoires sont introuvables dans le jeu de données.
 
 Renvoie une `error` si des feuilles sont manquantes.
 
-**Contrôle 2**
+#### Contrôle 2
 
 Vérifie si des feuilles listées comme facultatives sont introuvables dans le jeu de données.
 

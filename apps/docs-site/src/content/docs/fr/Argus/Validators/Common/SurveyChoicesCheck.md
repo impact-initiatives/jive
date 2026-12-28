@@ -11,25 +11,25 @@ Les réponses aux questions `select_multiple` sont également exportées sous fo
 
 **Nom de la règle :** `SurveyChoicesCheck`
 
-**Contrôle 1**
+#### Contrôle 1
 
 Vérifie que les valeurs de `clean_data` disposent d'une valeur correspondante dans la feuille `choices` lorsqu'elles proviennent de questions Kobo `select_one` ou `select_multiple`.
 
 Renvoie une `error` si des valeurs sont introuvables dans la feuille `choices`.
 
-**Contrôle 2**
+#### Contrôle 2
 
 Vérifie que toute question listée dans la feuille `survey` comme `select_one` ou `select_multiple` dispose d'options listées dans la feuille `choices`.
 
 Renvoie une `error` si une question n'a aucune option dans la feuille `choices`.
 
-**Contrôle 3**
+#### Contrôle 3
 
 Vérifie que les colonnes binaires d'une question `select_multiple` contiennent des valeurs valides : `0`, `1`, ou vide (s'il n'y a pas de réponse dans la colonne parente).
 
 Renvoie une `error` si une colonne binaire contient une valeur invalide.
 
-**Contrôle 4**
+#### Contrôle 4
 
 Vérifie que les valeurs des colonnes binaires d'une question `select_multiple` reflètent la valeur de la colonne parente. Par exemple, si la colonne `fruit` contient `apple`, alors la valeur de la colonne `fruit.apple` doit être `1`. Ce contrôle fonctionne dans les deux sens.
 

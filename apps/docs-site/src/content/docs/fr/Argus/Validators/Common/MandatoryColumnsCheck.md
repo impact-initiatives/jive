@@ -9,13 +9,13 @@ Les colonnes attendues sont spécifiées dans le schéma du jeu de données. Par
 
 **Nom de la règle :** `MandatoryColumnsCheck`
 
-**Contrôle 1**
+#### Contrôle 1
 
 Vérifie si des colonnes obligatoires listées dans le schéma du jeu de données sont introuvables.
 
 Renvoie une `error` si des colonnes sont introuvables dans le jeu de données.
 
-**Contrôle 2**
+#### Contrôle 2
 
 Vérifie si des colonnes facultatives listées dans le schéma du jeu de données sont introuvables.
 

@@ -9,13 +9,13 @@ Checks to see if any expected sheets are missing across a dataset. Expected shee
 
 **Rule name:** `MissingSheetsCheck`
 
-**Check 1**
+#### Check 1
 
 Checks if any sheets listed as required were not found in the dataset.
 
 Returns an `error` if any sheets are missing.
 
-**Check 2**
+#### Check 2
 
 Checks if any sheets listed as optional were not found in the dataset.
 

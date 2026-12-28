@@ -11,25 +11,25 @@ Many values in the datasets are picked from lists in the Kobo survey. These are 
 
 **Rule name:** `SurveyChoicesCheck`
 
-**Check 1**
+#### Check 1
 
 Checks that `clean_data` values have a corresponding value in the `choices` sheet when they come from Kobo `select_one` or `select_multiple` questions.
 
 Returns an `error` if any values are not found in the `choices` sheet.
 
-**Check 2**
+#### Check 2
 
 Checks that any questions listed on the `survey` sheet as a `select_one` or `select_multiple` has options listed on the  `choices` sheet
 
 Returns an `error` if a question has no options on the `choices` sheet.
 
-**Check 3**
+#### Check 3
 
 Checks that the binary columns for a `select_multiple` question have valid values: `0`, `1`, or is empty (if there is no response in the parent column).
 
 Returns an `error` if a binary column has an invalid value.
 
-**Check 4**
+#### Check 4
 
 Checks that the values in binary columns for a `select_multiple` reflect the value in the parent column. For example, if the `fruit` column contains `apple` then the value in the column `fruit.apple` should be `1`. This check works both directions.
 

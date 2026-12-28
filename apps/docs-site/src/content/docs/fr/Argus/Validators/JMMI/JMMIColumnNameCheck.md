@@ -30,7 +30,7 @@ Vérifie que les articles figurent dans le dictionnaire des articles (`2B.d2_goo
 
 Renvoie une `error` si des articles sont introuvables dans le dictionnaire.
 
-**Contrôle 4**
+#### Contrôle 4
 
 Vérifie si les variables d'articles non spécifiques au pays ont des noms de colonnes absents du dictionnaire des noms de colonnes (`2B.d1_item_standard_column_name`).
 

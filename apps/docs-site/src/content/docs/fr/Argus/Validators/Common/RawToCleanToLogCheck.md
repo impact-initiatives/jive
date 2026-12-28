@@ -14,7 +14,7 @@ Remarques :
 
 **Nom de la règle :** `RawToCleanToLogCheck`
 
-**Contrôle 1**
+#### Contrôle 1
 
 Vérifie les différences entre les feuilles de données brutes et nettoyées, puis contrôle que toutes les différences sont reflétées dans le journal de nettoyage.
 

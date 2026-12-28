@@ -11,7 +11,7 @@ Remarque : ce contrôle peut produire de faux positifs, car certaines valeurs in
 
 **Nom de la règle :** `NaNDataCheck`
 
-**Contrôle 1**
+#### Contrôle 1
 
 Vérifie les données de toutes les feuilles chargées à la recherche de valeurs NaN. Les valeurs recherchées sont stockées dans `config.py`.
 

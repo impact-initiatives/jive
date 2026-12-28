@@ -11,7 +11,7 @@ Remarque : les feuilles `survey` et `choices` de Kobo ne sont pas incluses dans 
 
 **Nom de la règle :** `ColumnNameCheck`
 
-**Contrôle 1**
+#### Contrôle 1
 
 Vérifie que les noms de colonnes sont des variables plutôt que des étiquettes. Cette vérification s'effectue par correspondance regex, afin de s'assurer que le nom de colonne ne contient que certains caractères.
 

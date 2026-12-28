@@ -11,7 +11,7 @@ If a schema sheet includes a `matching_term` then it is possible that it could b
 
 **Rule name:** `DuplicateSheetMatchCheck`
 
-**Check 1**
+#### Check 1
 
 Checks to see if a dataset schema sheet was matched to multiple excel sheets.
 
