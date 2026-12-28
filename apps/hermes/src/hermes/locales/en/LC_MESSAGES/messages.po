@@ -94,6 +94,9 @@ msgstr "Search rule documentation"
 msgid "rules.search.placeholder"
 msgstr "Search rule names, descriptions and checks…"
 
+msgid "rules.search.clear"
+msgstr "Clear search"
+
 msgid "rules.not_found"
 msgstr "No rule documentation found."
 

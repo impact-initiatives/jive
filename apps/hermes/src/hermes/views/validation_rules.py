@@ -21,13 +21,28 @@ if readme:
 
 build_severity_list()
 
+
 # --- search
-search_text = st.text_input(
-    localise("rules.search"),
-    placeholder=localise("rules.search.placeholder"),
-    key="rules_search_filter",
-    persist_state="session",
-)
+def clear_search() -> None:
+    st.session_state["rules_search_filter"] = ""
+
+
+search_col, clear_col = st.columns([5, 1], vertical_alignment="bottom")
+with search_col:
+    search_text = st.text_input(
+        localise("rules.search"),
+        placeholder=localise("rules.search.placeholder"),
+        key="rules_search_filter",
+        persist_state="session",
+    )
+with clear_col:
+    st.button(
+        localise("rules.search.clear"),
+        on_click=clear_search,
+        disabled=not search_text,
+        use_container_width=True,
+    )
+
 index = build_rules_index()
 if not index:
     _ = st.info(f"{localise('rules.not_found')}")
