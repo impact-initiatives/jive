@@ -31,6 +31,7 @@ from hermes.common.severity import (
 )
 from hermes.config import (
     FOCUS_RULE_KEY,
+    FOCUS_SEVERITY_KEY,
     RESULTS_PAGE,
 )
 from hermes.i18n import localise
@@ -243,7 +244,16 @@ def render_summary(data: ValidationData) -> None:
                     value=f"{metric_values.get(severity.value, 0):,}",
                     label_visibility="collapsed",
                 )
-
+                if st.button(
+                    f"{localise('summary.view_details_button')}",
+                    key=f"kpi_severity_{severity.value}",
+                    use_container_width=True,
+                    icon=":material/arrow_forward:",
+                    icon_position="right",
+                ):
+                    st.session_state[FOCUS_SEVERITY_KEY] = severity
+                    st.switch_page(RESULTS_PAGE)
+    st.space()
     #  failing validators and issue roll-up
     render_issue_summary(frame, results)
 

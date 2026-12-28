@@ -188,7 +188,7 @@ msgid "summary.view_details_button"
 msgstr "View details"
 
 msgid "summary.summary_title"
-msgstr "Summary Of Validation Issues"
+msgstr "Summary Of Validation Results"
 
 msgid "summary.select_summary"
 msgstr "Select a row above to see its messages and open the results view."

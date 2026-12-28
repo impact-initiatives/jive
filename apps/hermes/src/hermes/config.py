@@ -20,3 +20,4 @@ RESULTS_PAGE = "views/results.py"
 # Written on the summary page when a rule is selected; used by
 # the results page to pre-filter the rules widget.
 FOCUS_RULE_KEY = "results_focus_rule"
+FOCUS_SEVERITY_KEY = "results_focus_severity"

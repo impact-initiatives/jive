@@ -186,7 +186,7 @@ msgid "summary.view_details_button"
 msgstr "Voir les détails"
 
 msgid "summary.summary_title"
-msgstr "Résumé des problèmes de validation"
+msgstr "Résumé des résultats de validation"
 
 msgid "summary.select_summary"
 msgstr "Sélectionnez une ligne ci-dessus pour voir ses messages et ouvrir la vue des résultats."

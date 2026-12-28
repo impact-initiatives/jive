@@ -15,7 +15,7 @@ from hermes.common.data import (
 )
 from hermes.common.docs import render_rule_help
 from hermes.common.severity import SEVERITY_ORDER, build_severity_badge, build_severity_list
-from hermes.config import FOCUS_RULE_KEY
+from hermes.config import FOCUS_RULE_KEY, FOCUS_SEVERITY_KEY
 from hermes.i18n import localise
 
 _ = st.title(f"{localise('results.title')}")
@@ -80,6 +80,12 @@ pending_rule = st.session_state.pop(FOCUS_RULE_KEY, None)
 if pending_rule is not None and pending_rule in rule_options:
     st.session_state["rules_filter"] = [pending_rule]
     st.session_state["severity_filter"] = default_severity
+
+pending_severity = st.session_state.pop(FOCUS_SEVERITY_KEY, None)
+if pending_severity is not None and pending_severity in severity_rank:
+    st.session_state["severity_filter"] = [pending_severity]
+    st.session_state["rules_filter"] = []
+
 
 # page filters
 with st.container(horizontal=True, horizontal_alignment="right"):
