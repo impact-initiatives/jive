@@ -46,7 +46,7 @@ line-length = 100
 select = ["UP", "E", "F", "I", "B", "SIM", "S", "RUF"]
 
 [tool.ruff.lint.per-file-ignores]
-"**/tests/**" = ["S101", "S105"]
+"**/tests/**" = ["S101", "S105", "S108"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "strict"

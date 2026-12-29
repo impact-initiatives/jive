@@ -4,9 +4,9 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 
-from argus.validators.base import SeverityLevel, ValidationResult, ValidatorResponse  # noqa: E402
+from argus.validators.base import SeverityLevel, ValidationResult, ValidatorResponse
 
-from ..validator.report_formatter import format_comment_adf  # noqa: E402
+from ..validator.report_formatter import format_comment_adf
 
 
 def _make_response(

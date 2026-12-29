@@ -113,25 +113,23 @@ class CrossSheetIdCheck(BaseValidator):
                 return response
 
             for sheet in self.child_sheets:
-                result, child_loaded_sheet = get_data_loaded_sheet(data, sheet, check_data=False)
-
-                if result is not None:
-                    results.append(result)
+                child_loaded_sheet_result = get_data_loaded_sheet(data, sheet, check_data=False)
+                if isinstance(child_loaded_sheet_result, ValidationResult):
+                    results.append(child_loaded_sheet_result)
                     continue
-                assert child_loaded_sheet is not None
+                child_loaded_sheet = child_loaded_sheet_result
 
                 if child_loaded_sheet.data.height < 1:
                     # no data in sheet. eg empty deletion log
                     continue
 
-                result, child_schema_sheet = get_schema_loaded_sheet(
+                child_schema_sheet_result = get_schema_loaded_sheet(
                     self.schema, child_loaded_sheet.schema_sheet_name
                 )
-                if result is not None:
-                    results.append(result)
+                if isinstance(child_schema_sheet_result, ValidationResult):
+                    results.append(child_schema_sheet_result)
                     continue
-
-                assert child_schema_sheet is not None
+                child_schema_sheet = child_schema_sheet_result
 
                 result, child_data_id_columns, master_id_columns = get_id_linking_columns(
                     schema=self.schema,
@@ -144,8 +142,6 @@ class CrossSheetIdCheck(BaseValidator):
                 results.extend(result)
                 if child_data_id_columns is None or master_id_columns is None:
                     raise MissingComponents(results)
-                assert child_data_id_columns is not None
-                assert master_id_columns is not None
 
                 # filter id column. should only actually filter anything if the sheet
                 # is a cleaning log sheet as it contains ids from multiple

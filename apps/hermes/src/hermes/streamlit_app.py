@@ -20,9 +20,9 @@ for _src in _bases:
 
 from hermes.config import get_settings  # noqa: E402
 from hermes.i18n import (  # noqa: E402
-    LANGUAGE_KEY,  # noqa: E402
-    current_locale,  # noqa: E402
-    localise,  # noqa: E402
+    LANGUAGE_KEY,
+    current_locale,
+    localise,
 )
 from hermes.logs import get_logger  # noqa: E402
 

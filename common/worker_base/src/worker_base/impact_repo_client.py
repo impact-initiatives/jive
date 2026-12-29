@@ -30,8 +30,8 @@ def _sanitize_url(url: str) -> str:
 class ImpactRepoClient:
     def __init__(self):
         self.settings: Settings = get_settings()
-        self.session: None | Client = None
-        self.session_created_at: None | float = None
+        self.session: Client | None = None
+        self.session_created_at: float | None = None
 
     @retry(
         stop=stop_after_attempt(3),

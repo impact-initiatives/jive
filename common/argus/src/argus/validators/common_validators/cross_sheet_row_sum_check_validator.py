@@ -100,11 +100,10 @@ class CrossSheetRowSumCheck(BaseValidator):
             #  be inaccurate as  one deletion record could link to several child records.
             # join the deletion log to the childs parent id column to get a count of the
             # number of child records deleted.
-            result, master_schema_sheet = get_schema_loaded_sheet(self.schema, self.master_sheet)
-            if result is not None:
-                # unlikely to happen as it would have to be matched to pass the previous
-                # get_data_loaded_sheets check
-                raise MissingComponents([result])
+            master_schema_sheet_result = get_schema_loaded_sheet(self.schema, self.master_sheet)
+            if isinstance(master_schema_sheet_result, ValidationResult):
+                raise MissingComponents([master_schema_sheet_result])
+            master_schema_sheet = master_schema_sheet_result
 
             if master_schema_sheet is not None and (
                 master_schema_sheet.parent_sheet is not None
@@ -119,16 +118,15 @@ class CrossSheetRowSumCheck(BaseValidator):
                         )
                     )
                 else:
-                    result, data_sheet_ids = get_data_sheet_id(
+                    found_data_sheet_ids = get_data_sheet_id(
                         schema=self.schema,
                         sheet_name=self.master_deletion_log,
                         loaded_sheet=data_loaded_sheets[self.master_deletion_log],
                     )
+                    if isinstance(found_data_sheet_ids, ValidationResult):
+                        raise MissingComponents([found_data_sheet_ids])
 
-                    if result:
-                        raise MissingComponents([result])
-
-                    data_sheet_ids = data_sheet_ids[0]
+                    data_sheet_ids = found_data_sheet_ids[0]
 
                     deleted_data_count = (
                         data_loaded_sheets[self.master_deletion_log]

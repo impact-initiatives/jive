@@ -1,12 +1,12 @@
 import polars as pl
-from argus.orchestrator.output_models import (  # noqa: E402
+from argus.orchestrator.output_models import (
     MetadataModel,
     PipelineResponse,
     SummaryModel,
 )
 from argus.validators.base import SeverityLevel, ValidationResult, ValidatorResponse
 
-from ..validator.excel_exporter import export_response_to_excel  # noqa: E402
+from ..validator.excel_exporter import export_response_to_excel
 
 
 def test_export_empty_response(tmp_path):

@@ -236,14 +236,13 @@ class SkipLogicCheck(BaseValidator):
                             )
                         )
                         results.extend(result)
-                        if (
-                            parent_sheet_id_columns is None
-                            or child_sheet_linking_id_columns is None
-                        ):
+                        if parent_sheet_id_columns is None:
                             # should be an error in result
                             continue
-                        assert child_sheet_linking_id_columns is not None
-                        assert parent_sheet_id_columns is not None
+
+                        if child_sheet_linking_id_columns is None:
+                            # should be an error in result
+                            continue
 
                         # filter the two dataframes to only contain the minimum required columns
                         data_df = (

@@ -4,7 +4,7 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
-from argus.orchestrator.output_models import (  # noqa: E402
+from argus.orchestrator.output_models import (
     MetadataModel,
     PipelineResponse,
     SummaryModel,
@@ -13,13 +13,13 @@ from worker_base.models import JiraSubmissionPayload
 
 from validator.config import get_settings, reload_settings
 
-from ..validator.worker_utils import (  # noqa: E402
+from ..validator.worker_utils import (
     check_idempotency,
     publish_results,
     resolve_context,
     run_validation,
 )
-from .helpers import make_attachment  # noqa: E402
+from .helpers import make_attachment
 
 
 @pytest.fixture
@@ -242,7 +242,7 @@ def test_publish_results_large_file(
     mock_jira_client.upload_attachment.assert_not_called()
 
     # Check if the warning text is in the posted comment
-    args, kwargs = mock_jira_client.post_comment.call_args
+    args, _kwargs = mock_jira_client.post_comment.call_args
     comment_content = str(args[1])
     assert "exceeds the Jira attachment limit" in comment_content
 

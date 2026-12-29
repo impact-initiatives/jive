@@ -185,7 +185,7 @@ class BaseExcelLoader:
         if bool(fuzzy_matched_values_schema):
             if len(fuzzy_matched_values_schema.keys()) == 1:
                 # fuzzy match to only 1 schema sheet
-                sheet_name = list(fuzzy_matched_values_schema.keys())[0]
+                sheet_name = next(iter(fuzzy_matched_values_schema.keys()))
                 results.append(
                     ValidationResult(
                         message=self.localise(

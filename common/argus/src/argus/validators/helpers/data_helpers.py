@@ -16,60 +16,40 @@ from .schema_helpers import consolidate_messages, get_schema_loaded_sheet
 
 def get_data_loaded_sheet(
     data: ExcelLoaderData, sheet_name: str, check_data: bool = True
-) -> tuple[ValidationResult | None, DataSheetMap | None]:
-    """Gets a data loaded sheet if it exists.
+) -> DataSheetMap | ValidationResult:
+    """Gets a data loaded sheet if it exists and (optionally) has data.
 
-    Args:
-        data (ExcelLoaderData): excel data
-        sheet_name (str): name of sheet to load
-
-        check_data (bool): check to see if the dataframe actually contains data
-
-    Returns:
-        validation error if any,
-        loaded sheet if found
+    Returns the loaded sheet, or a ValidationResult if it is missing or empty.
     """
-    result = None
     loaded_sheet = data.get_loaded_sheet(sheet_name=sheet_name)
 
     if loaded_sheet is None:
-        result = ValidationResult(
+        return ValidationResult(
             message=localise("helpers.get_loaded_sheet", sheet=sheet_name, sheet_type="data"),
             severity=SeverityLevel.ERROR,
             sheet_name=sheet_name,
         )
-    elif check_data:
-        result = check_data_exists(loaded_sheet.data, sheet_name)
 
-    return result, loaded_sheet
+    if check_data:
+        result = check_data_exists(loaded_sheet.data, sheet_name)
+        if result is not None:
+            return result
+
+    return loaded_sheet
 
 
 def get_data_loaded_sheets(
     data: ExcelLoaderData, sheet_names: list[str], check_data: bool = True
 ) -> tuple[ValidationResult | None, dict[str, DataSheetMap]]:
-    """Gets a list of data loaded sheets if they exist.
-
-    Args:
-        data (ExcelLoaderData): excel data
-        sheet_names (List[str]): list of sheet names to load
-
-        check_data (bool): check to see if the dataframe actually contains data
-
-    Returns:
-        list of validation errors if any,
-        dictionary of sheet names and loaded sheets if found
-    """
     results: list[ValidationResult] = []
     loaded_sheets: dict[str, DataSheetMap] = {}
 
     for sheet in sheet_names:
-        result, loaded_sheet = get_data_loaded_sheet(data, sheet, check_data)
-
-        if result is None:
-            assert loaded_sheet is not None
-            loaded_sheets[sheet] = loaded_sheet
+        found = get_data_loaded_sheet(data, sheet, check_data)
+        if isinstance(found, ValidationResult):
+            results.append(found)
         else:
-            results.append(result)
+            loaded_sheets[sheet] = found
 
     final_result = consolidate_messages(results, "sheets", "excel")
 
@@ -78,23 +58,11 @@ def get_data_loaded_sheets(
 
 def get_data_loaded_column(
     loaded_sheet: DataSheetMap, column_name: str
-) -> tuple[ValidationResult | None, DataColumnMap | None]:
-    """Gets a data loaded column if found.
-
-    Args:
-        loaded_sheet (SheetMap): sheet the column is on
-        column_name (str): name of the column to find
-
-
-    Returns:
-        validation error if any,
-        loaded column if found
-    """
-    result = None
-
+) -> DataColumnMap | ValidationResult:
+    """Gets a data loaded column if found, otherwise a ValidationResult."""
     column = loaded_sheet.get_column_map(column_name)
     if column is None:
-        result = ValidationResult(
+        return ValidationResult(
             message=localise(
                 "helpers.get_loaded_column",
                 column=column_name,
@@ -106,34 +74,21 @@ def get_data_loaded_column(
             column_name=column_name,
         )
 
-    return result, column
+    return column
 
 
 def get_data_loaded_columns(
     data: dict[str, DataSheetMap],
 ) -> tuple[ValidationResult | None, dict[str, DataColumnMap]]:
-    """Gets a list of data loaded columns if found.
-
-    Args:
-        data (dict[str, SheetMap]): column names and data loaded sheet
-
-
-    Returns:
-        list of validation errors if any
-        column name and loaded column if found
-
-    """
     results: list[ValidationResult] = []
     loaded_columns: dict[str, DataColumnMap] = {}
 
     for column, loaded_sheet in data.items():
-        result, loaded_column = get_data_loaded_column(loaded_sheet, column)
-
-        if result is None:
-            assert loaded_column is not None
-            loaded_columns[column] = loaded_column
+        found = get_data_loaded_column(loaded_sheet, column)
+        if isinstance(found, ValidationResult):
+            results.append(found)
         else:
-            results.append(result)
+            loaded_columns[column] = found
 
     final_result = consolidate_messages(results, "columns", "excel")
 
@@ -145,33 +100,25 @@ def get_data_sheet_id(
     schema: BaseDatasetSchema,
     loaded_sheet: DataSheetMap,
     expected: int = 1,
-) -> tuple[ValidationResult | None, list[DataColumnMap]]:
-    """Gets unique columns for a scheema sheet and loaded sheet.
+) -> list[DataColumnMap] | ValidationResult:
+    """Gets unique columns for a schema sheet and loaded sheet.
 
-    Args:
-        sheet_name (str): name of sheet
-        schema (BaseDatasetSchema): dataset schema
-        loaded_sheet (SheetMap):  loaded sheet
-
-        expected (int, optional): how many matches are expected. Defaults to 1.
-
-    Returns:
-        validation error if any,
-        list of column matches if found
+    Returns the matching columns, or a ValidationResult if the count of
+    matches does not equal `expected`.
     """
-    result = None
     ids = get_matching_unique_columns(schema, loaded_sheet, sheet_name)
 
     if not ids:
-        result = ValidationResult(
+        return ValidationResult(
             message=localise(
                 "helpers.number_unique_columns", sheet=loaded_sheet.data_sheet_name, count=0
             ),
             severity=SeverityLevel.ERROR,
             sheet_name=loaded_sheet.data_sheet_name,
         )
-    elif len(ids) != expected:
-        result = ValidationResult(
+
+    if len(ids) != expected:
+        return ValidationResult(
             message=localise(
                 "data_helpers.get_data_sheet_id.count_invalid",
                 count=expected,
@@ -181,7 +128,8 @@ def get_data_sheet_id(
             severity=SeverityLevel.ERROR,
             sheet_name=sheet_name,
         )
-    return result, ids
+
+    return ids
 
 
 def get_data_sheet_ids(
@@ -189,29 +137,15 @@ def get_data_sheet_ids(
     data: dict[str, DataSheetMap],
     expected: int = 1,
 ) -> tuple[list[ValidationResult], dict[str, list[DataColumnMap]]]:
-    """Gets unique columns for a list of scheema sheets and loaded sheets.
-
-    Args:
-        schema (BaseDatasetSchema): dataset schema
-        data (dict[str, SheetMap]): name of sheet, loaded sheet
-
-        expected (int, optional): how many matches are expected. Defaults to 1.
-
-    Returns:
-        validation error if any,
-        list of column matches if found
-    """
     results: list[ValidationResult] = []
     loaded_columns: dict[str, list[DataColumnMap]] = {}
 
     for sheet, loaded_sheet in data.items():
-        result, loaded_column = get_data_sheet_id(sheet, schema, loaded_sheet, expected)
-
-        if result is None:
-            assert loaded_column is not None
-            loaded_columns[sheet] = loaded_column
+        found = get_data_sheet_id(sheet, schema, loaded_sheet, expected)
+        if isinstance(found, ValidationResult):
+            results.append(found)
         else:
-            results.append(result)
+            loaded_columns[sheet] = found
 
     return results, loaded_columns
 
@@ -221,29 +155,11 @@ def get_matching_columns(
     source_sheet: str,
     target: list[DataColumnMap],
     target_sheet: str,
-) -> tuple[ValidationResult | None, list[tuple[DataColumnMap, DataColumnMap]]]:
-    """Get matching id columns between sheets.
-
-    Args:
-        source (List[ColumnMap]): list of source columns
-        source_sheet (str): source sheet
-        target (List[ColumnMap]): list of target columns
-        target_sheet (str): target sheet
-
-
-    Returns:
-        validation errors if any,
-        list of matched columns if found
-    """
-
-    result = None
-
-    matching_columns: list[tuple[DataColumnMap, DataColumnMap]] = match_sheet_columns(
-        source, target
-    )
+) -> list[tuple[DataColumnMap, DataColumnMap]] | ValidationResult:
+    matching_columns = match_sheet_columns(source, target)
     # should only be one matching id column between the sheets.
     if len(matching_columns) != 1:
-        result = ValidationResult(
+        return ValidationResult(
             message=localise(
                 "data_helpers.get_matching_columns",
                 source_sheet=source_sheet,
@@ -253,10 +169,7 @@ def get_matching_columns(
             severity=SeverityLevel.ERROR,
         )
 
-    if result is None:
-        assert matching_columns is not None
-
-    return result, matching_columns
+    return matching_columns
 
 
 def get_matching_columns_alt(
@@ -264,28 +177,10 @@ def get_matching_columns_alt(
     source_sheet: str,
     target: list[DataColumnMap],
     target_sheet: str,
-) -> tuple[ValidationResult | None, list[DataColumnMap], list[DataColumnMap]]:
-    """Attempts to find two id like columns that could be used to try
-        and link two sheets.
-
-        Only is this if other more direct methods have been tried
-
-    Args:
-        source (List[ColumnMap]): list of source columns
-        source_sheet (str): source sheet
-        target (List[ColumnMap]): list of target columns
-        target_sheet (str): target sheet
-
-
-    Returns:
-        validation results if any
-        matching id columns from source and target
-    """
-    result = None
-
+) -> tuple[list[DataColumnMap], list[DataColumnMap]] | ValidationResult:
     source_columns, target_columns = match_sheet_columns_ids(source, target)
     if len(source_columns) != 1 or len(target_columns) != 1:
-        result = ValidationResult(
+        return ValidationResult(
             message=localise(
                 "data_helpers.get_matching_columns_alt",
                 source_sheet=source_sheet,
@@ -295,11 +190,8 @@ def get_matching_columns_alt(
             ),
             severity=SeverityLevel.ERROR,
         )
-    if result is None:
-        assert source_columns is not None
-        assert target_columns is not None
 
-    return result, source_columns, target_columns
+    return source_columns, target_columns
 
 
 def get_id_linking_columns(
@@ -313,112 +205,77 @@ def get_id_linking_columns(
     tuple[list[ValidationResult], None, None]
     | tuple[list[ValidationResult], DataColumnMap, DataColumnMap]
 ):
-    """Trys to find linkable id columns between two sheets.
-
-    This follows the following process:
-    - checks if the source sheet has a parent and if the target sheet
-    is that parent.
-        if so, use the parent id column from source
-        and the id column from the target if found
-    else
-    - checks if both sheets have a unique column
-       If they both have one then these columns are used
-    - If only one or none of the sheets have a column from the above steps
-        name matching is performed
-
-    if possible linking columns are found then the intersection
-    of their values is calculated. if there is a high enough
-    intersection between their values then these colums are returned.
-    else no columns are returned
-
-    Note: if one sheet is likely to contain only a subset of the ids of
-    the other sheet (cleaning log vs clean or clean vs raw) then the source
-    sheet should always be the sheet that contains the subset of values.
-    This is also the case when checking parent-child ids - the child sheet
-    should be the source.
-
-    Args:
-        schema (BaseDatasetSchema): dataset schema
-        data_loaded_sheets (dict[str, DataSheetMap]): the loaded data for the sheets
-        source_sheet (str): name of the source sheet
-        target_sheet (str): name of the target sheet
-        rule (str): name of the rule calling this process
-        min_overlap (float, optional): minimum overlap required to be considered linkable columns.
-            Defaults to 0.9.
-        exclude_id_values (list[str]): remove these items from the sets being compared. eg: 'all'
-            from cleaning_log
-
-    Returns:
-        validation results, if any
-        linking columns if found
-    """
+    """<docstring unchanged>"""
     results: list[ValidationResult] = []
     exclude_id_values = [] if exclude_id_values is None else exclude_id_values
 
-    result, child_schema_loaded_sheet = get_schema_loaded_sheet(schema, source_sheet)
-    if result is not None:
-        results.append(result)
+    found_child_sheet = get_schema_loaded_sheet(schema, source_sheet)
+    if isinstance(found_child_sheet, ValidationResult):
+        results.append(found_child_sheet)
         return results, None, None
-    assert child_schema_loaded_sheet is not None
+    child_schema_loaded_sheet = found_child_sheet
+
+    source_candidates: list[DataColumnMap]
+    source_id_error: bool
 
     if (
         child_schema_loaded_sheet.parent_linking_column is not None
         and child_schema_loaded_sheet.parent_sheet == target_sheet
     ):
         # if checking parent-child links
-        result_source, source_sheet_id_column = get_data_loaded_column(
+        found_source = get_data_loaded_column(
             data_loaded_sheets[source_sheet], child_schema_loaded_sheet.parent_linking_column
         )
-        if result_source is not None:
-            results.append(result_source)
+        if isinstance(found_source, ValidationResult):
+            results.append(found_source)
             return results, None, None
-        else:
-            assert source_sheet_id_column is not None
-            source_sheet_id_column = [source_sheet_id_column]
+        source_candidates = [found_source]
+        source_id_error = False
     else:
         # check if there is an id column
-        result_source, source_sheet_id_column = get_data_sheet_id(
+        found_source = get_data_sheet_id(
             schema=schema,
             sheet_name=source_sheet,
             loaded_sheet=data_loaded_sheets[source_sheet],
             expected=1,
         )
+        if isinstance(found_source, ValidationResult):
+            source_candidates = data_loaded_sheets[source_sheet].column_map
+            source_id_error = True
+        else:
+            source_candidates = found_source
+            source_id_error = False
 
-    result_target, target_sheet_id_column = get_data_sheet_id(
+    found_target = get_data_sheet_id(
         schema=schema,
         sheet_name=target_sheet,
         loaded_sheet=data_loaded_sheets[target_sheet],
         expected=1,
     )
+    if isinstance(found_target, ValidationResult):
+        target_candidates = data_loaded_sheets[target_sheet].column_map
+        target_id_error = True
+    else:
+        target_candidates = found_target
+        target_id_error = False
 
-    if result_target is not None or result_source is not None:
-        # if one of the sheets does not have a unique column then attempt
-        # some exacpt name matching
-        result_match, matching_columns = get_matching_columns(
-            source=source_sheet_id_column
-            if result_source is None
-            else data_loaded_sheets[source_sheet].column_map,
+    if source_id_error or target_id_error:
+        # one of the sheets has no usable unique column, so try exact then
+        # alternate name matching against the full column maps
+        matched = get_matching_columns(
+            source=source_candidates,
             source_sheet=source_sheet,
-            target=target_sheet_id_column
-            if result_target is None
-            else data_loaded_sheets[target_sheet].column_map,
+            target=target_candidates,
             target_sheet=target_sheet,
         )
-        if result_match is not None:
-            # if no exact name match attempt some alternate name matches
-            result_match_alt, source_sheet_id_column, target_sheet_id_column = (
-                get_matching_columns_alt(
-                    source=source_sheet_id_column
-                    if result_source is None
-                    else data_loaded_sheets[source_sheet].column_map,
-                    source_sheet=source_sheet,
-                    target=target_sheet_id_column
-                    if result_target is None
-                    else data_loaded_sheets[target_sheet].column_map,
-                    target_sheet=target_sheet,
-                )
+        if isinstance(matched, ValidationResult):
+            matched_alt = get_matching_columns_alt(
+                source=source_candidates,
+                source_sheet=source_sheet,
+                target=target_candidates,
+                target_sheet=target_sheet,
             )
-            if result_match_alt is not None:
+            if isinstance(matched_alt, ValidationResult):
                 results.append(
                     ValidationResult(
                         message=localise(
@@ -430,25 +287,19 @@ def get_id_linking_columns(
                     )
                 )
                 return results, None, None
-            else:
-                source_sheet_id_column = source_sheet_id_column[0]
-                target_sheet_id_column = target_sheet_id_column[0]
+            source_columns, target_columns = matched_alt
+            source_column = source_columns[0]
+            target_column = target_columns[0]
         else:
-            source_sheet_id_column = matching_columns[0][0]
-            target_sheet_id_column = matching_columns[0][1]
-
+            source_column, target_column = matched[0]
     else:
-        source_sheet_id_column = source_sheet_id_column[0]
-        target_sheet_id_column = target_sheet_id_column[0]
+        source_column = source_candidates[0]
+        target_column = target_candidates[0]
 
-    # if a match was found check the overlap to make sure
-    # that it is a legitimate match
-    # Note: if a sheet is empty then this will return an error. If necessary,
-    # an option to return a match if one sheet is empty could be added.
     result_overlap = check_id_column_overlap(
-        source_column=source_sheet_id_column.data_column_name,
+        source_column=source_column.data_column_name,
         source_sheet=source_sheet,
-        target_column=target_sheet_id_column.data_column_name,
+        target_column=target_column.data_column_name,
         target_sheet=target_sheet,
         data_loaded_sheets=data_loaded_sheets,
         min_overlap=min_overlap,
@@ -464,15 +315,15 @@ def get_id_linking_columns(
             message=localise(
                 "data_helpers.get_id_linking_columns.linked_columns",
                 source_sheet=source_sheet,
-                source_column=source_sheet_id_column.data_column_name,
+                source_column=source_column.data_column_name,
                 target_sheet=target_sheet,
-                target_column=target_sheet_id_column.data_column_name,
+                target_column=target_column.data_column_name,
             ),
             severity=SeverityLevel.INFO,
         )
     )
 
-    return results, source_sheet_id_column, target_sheet_id_column
+    return results, source_column, target_column
 
 
 def check_id_column_overlap(

@@ -98,24 +98,22 @@ class ConsentCheck(BaseValidator):
             if result is not None:
                 raise MissingComponents([result])
 
-            result, schema_consent_column = get_schema_loaded_column(
+            schema_consent_column_result = get_schema_loaded_column(
                 schema_loaded_sheets[self.raw_data_sheet],
                 data_loaded_columns[self.schema_consent_column].schema_column_name,
             )
-            if result is not None:
-                raise MissingComponents([result])
+            if isinstance(schema_consent_column_result, ValidationResult):
+                raise MissingComponents([schema_consent_column_result])
+            schema_consent_column = schema_consent_column_result
 
-            assert schema_consent_column is not None
-
-            result, consent_values = get_schema_process_value(
+            consent_values_result = get_schema_process_value(
                 self.process_value_map_name,
                 self.raw_data_sheet,
                 schema_consent_column,
             )
-            if result is not None:
-                raise MissingComponents([result])
-
-            assert consent_values is not None
+            if isinstance(consent_values_result, ValidationResult):
+                raise MissingComponents([consent_values_result])
+            consent_values = consent_values_result
 
             result, data_sheet_ids = get_data_sheet_ids(
                 schema=self.schema,
