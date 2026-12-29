@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 from argus.orchestrator.output_models import PipelineResponse
@@ -24,11 +24,12 @@ def _parse_timestamp(ts_str: str) -> datetime:
     unparseable timestamps sort to the bottom.
     """
     if not ts_str:
-        return datetime.min
+        return datetime.min.replace(tzinfo=UTC)
     try:
-        return datetime.fromisoformat(ts_str)
+        dt = datetime.fromisoformat(ts_str)
     except ValueError, TypeError:
-        return datetime.min
+        return datetime.min.replace(tzinfo=UTC)
+    return dt if dt.tzinfo is not None else dt.replace(tzinfo=UTC)
 
 
 def check_idempotency(

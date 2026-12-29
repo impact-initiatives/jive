@@ -1,4 +1,4 @@
-FROM python:3.14-slim-trixie AS builder 
+FROM python:3.14-slim-trixie AS builder
 
 COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
 
@@ -12,13 +12,11 @@ RUN uv sync --locked --directory api
 
 ENV PATH="/app/api/.venv/bin:$PATH"
 
-RUN mkdir -p /app/logs 
+RUN mkdir -p /app/logs
 RUN useradd --create-home --no-log-init jive
-RUN chown -R jive:jive /app/logs 
+RUN chown -R jive:jive /app/logs
 
 USER jive
 
 EXPOSE 8000
 CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
-
-

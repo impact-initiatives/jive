@@ -3,7 +3,7 @@
 
 definitions:
   # --- Sheets ---
-  
+
   raw_data:
     standard_name: "raw_data"
     allow_fuzzy_matching: false
@@ -26,8 +26,8 @@ definitions:
 
   cleaning_log_base:
     # cleaning log template. need to add an id column to this as a minimum
-    standard_name: "cleaning_log" 
-    alternate_names: [] 
+    standard_name: "cleaning_log"
+    alternate_names: []
     allow_fuzzy_matching: false
     classification: "cleaning_log_sheet"
     columns:
@@ -152,10 +152,10 @@ definitions:
     - standard_name: "admin2_code"
       allow_fuzzy_matching: false
       allow_empty_values: false
-    - standard_name: "admin2_label" 
+    - standard_name: "admin2_label"
       allow_fuzzy_matching: false
       allow_empty_values: false
-  
+
   temporal_columns:
     - standard_name: "date"
       allow_fuzzy_matching: false

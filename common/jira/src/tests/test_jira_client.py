@@ -1,5 +1,4 @@
 import os
-import sys
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -11,8 +10,6 @@ from jira.config import get_settings, reload_settings
 
 from .helpers import make_attachment, make_issue_response
 
-# Add project root to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 os.environ["JIRA_AUTH_TYPE"] = "basic"
 from jira.jira_client import JiraClient
 

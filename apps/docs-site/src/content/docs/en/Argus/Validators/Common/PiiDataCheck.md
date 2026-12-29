@@ -3,7 +3,7 @@ title: "PII Data Check"
 description: "PII data should not be included in a published/archived dataset. Checks all the sheets for possible PII Data."
 ---
 
-PII data should not be included in a published/archived dataset. Checks all the sheets for possible PII Data. 
+PII data should not be included in a published/archived dataset. Checks all the sheets for possible PII Data.
 
 **Implementation**: `common_validators/pii_validator.py`
 

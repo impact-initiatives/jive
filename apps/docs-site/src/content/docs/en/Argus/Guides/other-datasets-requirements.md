@@ -2,14 +2,14 @@
 title: "Requirements for \"Other\" Datasets"
 description: "When Argus does not have a schema for a particular programme, it attempts to build one dynamically."
 sidebar:
-  order: 5 
+  order: 5
 ---
 
 When `Argus` does not have a schema for a particular programme, it attempts to build one dynamically. For this to work the dataset must stil follow a set of requirements around sheet and column names and what sheets and columns are required.
 
 This is an extension of the minimum standards checklist. It lists additional requirements for datasets to help ensure that they can properly undergo all required validation steps in `Argus`.
 
-**NOTE**: 
+**NOTE**:
 - Check the [schema files](https://github.com/impact-initiatives/jive/tree/main/common/argus_schemas/other) to get the current requirements for the base sheets.
 - The code that implements this is [available here](https://github.com/impact-initiatives/jive/blob/main/common/argus/src/argus/models/dynamic_schema.py) with an explanation of the process [available here](/jive/en/argus/guides/dynamic-schema-generation/).
 
@@ -29,7 +29,7 @@ The number of cleaning logs is flexible.
 
 **One cleaning log:** If there is one cleaning log for the entire dataset it should contain ID columns for the parent clean data sheet and each of the child sheets (if present). This allows the validation process to determine which sheet the cleaning log record relates to. The ID column names should match the ID column names in the parent and child sheets.
 
-**Multiple cleaning logs:** If there are individual cleaning logs for parents and children then only one ID column which links to the relevant clean data sheet is required. 
+**Multiple cleaning logs:** If there are individual cleaning logs for parents and children then only one ID column which links to the relevant clean data sheet is required.
 
 #### Deletion Logs
 
@@ -56,9 +56,9 @@ For other sheets, there is some flexibility in their naming but each name must c
 
 #### Parent Sheets or No Loops
 
-When there are parent sheets due to loops or if there are no loops the following sheets and naming conventions are required. 
+When there are parent sheets due to loops or if there are no loops the following sheets and naming conventions are required.
 
-The specific names for the sheets is flexible as long as the specified naming requirements are met. 
+The specific names for the sheets is flexible as long as the specified naming requirements are met.
 
 | **Sheet Type** | **Naming Requirements** | **Expected Columns** | **Notes** |
 | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ The specific names for the sheets is flexible as long as the specified naming re
 | deletion_log<br>(if one sheet per dataset) | Name must include ‘deletion_log’ |   •  A unique ID column. Eg: uuid |  |
 #### Child Sheets From Loops
 
-The specific names for the sheets is flexible as long as the specified naming requirements are met. 
+The specific names for the sheets is flexible as long as the specified naming requirements are met.
 
 ID column names for child sheets is flexible but the name should be consistent between linked sheets.
 
@@ -97,4 +97,3 @@ Sheet and column names listed below should be exact matches.
 | **Sheet Type** | **Naming Requirements** | **Expected Columns** | **Notes** |
 | --- | --- | --- | --- |
 | analysis_table | Name must include ‘analysis’ |    |  |
-

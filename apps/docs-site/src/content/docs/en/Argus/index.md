@@ -7,12 +7,12 @@ sidebar:
 
 Argus is a python framework for reviewing and validating different Excel based datasets. This is performed through the construction of a dataset schema and specifying a list of validation rules that are required to be run against the data.
 
-It provides a standardised and rapid data validation pipeline. Datasets are automatically assessed against strict organisational minimum standards (schemas) 
+It provides a standardised and rapid data validation pipeline. Datasets are automatically assessed against strict organisational minimum standards (schemas)
 when they are uploaded, delivering feedback to the user without any manual intervention.
 
 ##  How Argus Knows What to Check: Schema & Validation Rules
 
-These are the two building blocks that define what Argus checks and how it checks 
+These are the two building blocks that define what Argus checks and how it checks
 
 ### The Dataset Schema - The blueprint
 
@@ -30,7 +30,7 @@ It defines:
 
 ### Validation Rules — the checks
 
-Each validation rule is an independent check that answers a specific question about the data. 
+Each validation rule is an independent check that answers a specific question about the data.
 For example:
 
 - Are all required sheets present?

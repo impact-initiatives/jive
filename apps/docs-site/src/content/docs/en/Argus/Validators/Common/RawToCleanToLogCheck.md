@@ -5,7 +5,7 @@ description: "Any changes made between the rawdata and cleandata sheets should b
 
 Any changes made between the `raw_data` and `clean_data` sheets should be reflected in the `cleaning_log` sheet.
 
-Notes: 
+Notes:
 
 - The precision of `decimal` and `datetime` value checks is reduced to allow more flexible comparisons.
 - The questions/variables compared in this check do not include those in the `cleaning_log` with a `uuid` value of `'all'`.

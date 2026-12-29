@@ -3,7 +3,7 @@ title: "Survey Choices Check"
 description: "Many values in the datasets are picked from lists in the Kobo survey. These are reflected in the survey sheet through selectone or selectmultiple…"
 ---
 
-Many values in the datasets are picked from lists in the Kobo survey. These are reflected in the `survey` sheet through `select_one` or `select_multiple` questions and have corresponding choices in the `choices` sheet. 
+Many values in the datasets are picked from lists in the Kobo survey. These are reflected in the `survey` sheet through `select_one` or `select_multiple` questions and have corresponding choices in the `choices` sheet.
 
 `select_multiple` question responses are also exported as binary columns that reflect the individual choice options. For example, if the column `fruit`has the options `apple, mango` in the `choices` sheet then the data export will have the columns `fruit, fruit.apple, fruit.mango` with `fruit.apple, fruit.mango` containing values of `0`, `1`, or nothing depending on the survey response.
 

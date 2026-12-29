@@ -3,7 +3,7 @@ title: "Datatype Check"
 description: "Kobo surveys can specify a data type for responses (numeric, date etc). The data in the dataset should be the same type."
 ---
 
-Kobo surveys can specify a data type for responses (numeric, date etc). The data in the dataset should be the same type. 
+Kobo surveys can specify a data type for responses (numeric, date etc). The data in the dataset should be the same type.
 
 Note: this check currently treats excel numeric dates (eg: 46187.0) as invalid.
 

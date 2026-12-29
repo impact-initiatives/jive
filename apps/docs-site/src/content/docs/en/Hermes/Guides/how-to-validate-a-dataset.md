@@ -18,7 +18,7 @@ A searchable list of all the validation rules and their severities is availaible
 4. Select an `Output Type` from the available options.
 5. Select `Upload` and choose your Dataset File (Excel).
 6. Select `Run validation`. The validation runs immediately and typically completes in under a minute.
-7. Review the summary results shown on the page. 
+7. Review the summary results shown on the page.
 8. Review the result details on the `Validation Results` page - accessible on the `Hermes` sidebar navigation pane or by selecting `View Details` in one of the sections in the summary.
 
 ## Understanding The Results Summary
@@ -56,7 +56,7 @@ Validation rules that return issues at `Warning` severity or above are displayed
 - The number of failed checks
 - The number of individual issues within those checks
 
-For example, a rule that ran 5 checks with 2 failing checks producing 30 issues shows "2 failed checks, 30 issues found". 
+For example, a rule that ran 5 checks with 2 failing checks producing 30 issues shows "2 failed checks, 30 issues found".
 
 Select a row to expand its summary section, which shows:
 
@@ -85,4 +85,3 @@ Select a row to expand it and see the details of each validation check the rule 
 - A details table. This might include the affected rows in your dataset or other issues found by the check.
 
 If no rows appear, clear the filters or widen the severity selection — an empty list may mean the filters are hiding results rather than that the data passed.
-

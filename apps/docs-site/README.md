@@ -34,7 +34,7 @@ Static assets, like favicons, can be placed in the `public/` directory.
 ```bash
 npx playwright install
 ```
-### Running 
+### Running
 
 All commands are run from the root of the project, from a terminal:
 

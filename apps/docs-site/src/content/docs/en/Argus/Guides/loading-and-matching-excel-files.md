@@ -53,7 +53,7 @@ The excel file loading process follows this general workflow.
 1. `fastexcel` reads the excel file
 2. For each sheet in the file
     1. An attempt is made to match the sheet to a dataset schema sheet. This optionally includes fuzzy matching.
-    2. If a match is made and 
+    2. If a match is made and
         1. the sheet is part of `loaded_sheets` then an attempt is made to match schema sheet columns and excel sheet columns. This optionally included fuzzy matching. The sheet and column matches are then stored.
         2. the sheet is part of `unloaded_sheets` then the match is stored.
 3. Once all the sheets have been processed then the data is returned along with any validation results.

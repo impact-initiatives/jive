@@ -2,7 +2,7 @@
 
 **JIVE** is a mono-repository that stores a collection of components aimed at automating aspects of the RQA dataset review and validation process.
 
-It includes a number of shared and re-useable componets that Jive workers and web applications can use to perform or support specific workflows. Each has its own environment configuration and deployment files. 
+It includes a number of shared and re-useable componets that Jive workers and web applications can use to perform or support specific workflows. Each has its own environment configuration and deployment files.
 
 See the `readme` in the individual components below for more details.
 
@@ -10,11 +10,11 @@ See the `readme` in the individual components below for more details.
 
 ```text
 
-├── api                     
-├── workers     
-├── apps             
-├── common  
-├── infra                
+├── api
+├── workers
+├── apps
+├── common
+├── infra
 └── local        Local exploration and local Docker Compose setup
 
 ```
@@ -31,7 +31,7 @@ Individual workers that are deployed as container apps or jobs.
 ### apps
 User facing applications like web applications.
 
-[hermes](apps/hermes/) - Hermes is a [Streamlit](https://streamlit.io/) based front-end for [Argus](common/argus/) that allows users to easily 
+[hermes](apps/hermes/) - Hermes is a [Streamlit](https://streamlit.io/) based front-end for [Argus](common/argus/) that allows users to easily
 run the programme and dataset specific checks built into [argus](common/argus/) on an ad-hoc basis.
 
 [docs-site](apps/docs-site/) - docs-site is a [Starlight](https://starlight.astro.build) based site for managing and viewing Jive related documentation. Deployed as a Github page.
@@ -59,7 +59,7 @@ Shared components that can be resued by workers or other components.
 
 ## Development Setup
 While some of the individual projects will have more project specific requirements and instructions for setting up a development environment, these are the common tools that are required across projects:
-- [UV package manager](https://docs.astral.sh/uv/) 
+- [UV package manager](https://docs.astral.sh/uv/)
 - [Github cli](https://cli.github.com/)
 - [Azure cli](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest)
 - [pre-commit](https://pre-commit.com/#install)

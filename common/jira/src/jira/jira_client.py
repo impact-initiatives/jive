@@ -129,7 +129,7 @@ class JiraClient:
             "Accept": "application/json",
         }
 
-        with open(file_path, "rb") as f:
+        with Path.open(file_path, "rb") as f:
             files = {
                 "file": (
                     file_path.name,
@@ -231,7 +231,7 @@ class JiraClient:
         }
 
         try:
-            with open(file_path, "rb") as f:
+            with Path.open(file_path, "rb") as f:
                 files = {
                     "file": (
                         file_path.name,
@@ -484,7 +484,7 @@ class JiraClient:
             downloaded_bytes = 0
             try:
                 exceeded_size = False
-                with open(output_path, "wb") as f:
+                with Path.open(output_path, "wb") as f:
                     for chunk in response.iter_bytes(chunk_size=8192):
                         downloaded_bytes += len(chunk)
                         if downloaded_bytes > max_bytes:

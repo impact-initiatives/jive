@@ -28,8 +28,8 @@ class ColumnNameCheck(BaseValidator):
             `/Argus/Validators/Common/ColumnNameCheck.md`
 
     Args:
-        ignore_sheets (list[str] | None, optional): 
-            List of schema sheets to ignore. Defaults to "choices" and "survey" 
+        ignore_sheets (list[str] | None, optional):
+            List of schema sheets to ignore. Defaults to "choices" and "survey"
             if None is specefied.
 
     """

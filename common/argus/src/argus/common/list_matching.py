@@ -262,7 +262,7 @@ def get_set_overlap(source_data: set[Any], target_data: set[Any]) -> float:
         target_data (set): set of target data
 
     Returns:
-        overlap 
+        overlap
     """
     intersection = source_data.intersection(target_data)
 

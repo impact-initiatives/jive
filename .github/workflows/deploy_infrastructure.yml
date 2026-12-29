@@ -1,7 +1,7 @@
 name: Deploy infrastructure
 
 # Deplpoys images and other infrastructure changes to the relevant Azure environment.
-on:      
+on:
   workflow_dispatch:
     inputs:
       environment:
@@ -29,7 +29,7 @@ on:
         description: 'Apply config changes only.'
         type: boolean
         default: false
-    
+
 
 permissions:
   contents: read
@@ -39,7 +39,7 @@ env:
   API_APP_NAME: jive-api
   VALIDATOR_JOB_NAME: jive-worker-validator
 
-jobs:   
+jobs:
   # build docker images and push them to azure container registry
   # must target dev environment
   build_api_image:
@@ -66,7 +66,7 @@ jobs:
       ACR_USERNAME: ${{ secrets.ACR_USERNAME }}
       ACR_PASSWORD: ${{ secrets.ACR_PASSWORD }}
 
-  # deploys images and infrastructure updates/changes 
+  # deploys images and infrastructure updates/changes
   # ensures the release chain is followed (dev > test > prod)
   # if deploying to prod there must be a coresponding published github release
   deploy_azure:
@@ -92,7 +92,7 @@ jobs:
       LOG_ANALYTICS_SHARED_KEY: ${{ secrets.LOG_ANALYTICS_SHARED_KEY }}
       AZURE_CREDENTIALS: ${{ secrets.AZURE_CREDENTIALS }}
       AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-    steps:     
+    steps:
 
       - uses: actions/checkout@v7.0.1
         with:
@@ -175,7 +175,7 @@ jobs:
             fi
           done
 
-     
+
 
       # For components not being deployed, look up the currently running
       # image tag so the opentofu deploy leaves them untouched.
@@ -200,7 +200,7 @@ jobs:
             fi
 
             if [ -n "$tag" ] && [[ "$tag" != *"NotFound"* ]]; then
-              echo "Resolved existing tag for $name: $tag" >&2   
+              echo "Resolved existing tag for $name: $tag" >&2
               echo "$tag"
             elif az "$kind" show -n "$name" -g "$RESOURCE_GROUP" -o none 2>/dev/null; then
               echo "::error::$name exists but its image tag could not be resolved"
@@ -221,12 +221,12 @@ jobs:
           if [ "$CONFIG_ONLY" = "true" ] || [ -z "$IMAGE_TAG_WORKER_VALIDATOR" ]; then
             IMAGE_TAG_WORKER_VALIDATOR=$(resolve_tag job "${VALIDATOR_JOB_NAME}-${ENVIRONMENT}")
             echo "IMAGE_TAG_WORKER_VALIDATOR=$IMAGE_TAG_WORKER_VALIDATOR" >> "$GITHUB_ENV"
-          fi      
+          fi
 
       - uses: opentofu/setup-opentofu@v2.0.2
         with:
           tofu_version: latest
- 
+
       - name: Tofu init
         working-directory: infra
         env:
@@ -243,10 +243,10 @@ jobs:
 
       - name: Tofu validate
         working-directory: infra
-        run: tofu validate 
+        run: tofu validate
 
       - name: Tofu plan
-        id: plan 
+        id: plan
         working-directory: infra
         env:
           TF_VAR_resource_group_name: ${{ env.ACR_RESOURCE_GROUP }}
@@ -268,7 +268,7 @@ jobs:
 
       - name: Render plan to job summary
         if: steps.plan.outcome == 'success'
-        working-directory: infra  
+        working-directory: infra
         run: |
           tofu show tfplan -no-color >> "$GITHUB_STEP_SUMMARY"
 
@@ -283,12 +283,11 @@ jobs:
       always()
       && (inputs.deploy_hermes)
       && !(contains(fromJSON('["failure", "cancelled"]'), needs.deploy_azure.result))
-    # && inputs.environment == 'prod'  
+    # && inputs.environment == 'prod'
     uses: $/.github/workflows/deploy_hermes.yml
     with:
       release_tag: ${{ inputs.image_tag }}
     secrets:
-      POSIT_CLIENT_SECRET: ${{ secrets.POSIT_CLIENT_SECRET }}          
+      POSIT_CLIENT_SECRET: ${{ secrets.POSIT_CLIENT_SECRET }}
       POSIT_CLIENT_ID: ${{ secrets.POSIT_CLIENT_ID }}
       POSIT_ACCOUNT: ${{ secrets.POSIT_ACCOUNT }}
-

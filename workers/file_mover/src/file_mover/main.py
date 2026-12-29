@@ -159,7 +159,7 @@ class FileMover(BaseWorker):
         upload_directory = f"{settings.base_upload_directory}/{Path(directory).name}/"
 
         def _upload_file(file: Path) -> None:
-            with open(file=file, mode="rb") as data:
+            with Path.open(file, "rb") as data:
                 self.container_client.upload_blob(
                     name=f"{upload_directory}{file.name}",
                     data=data,

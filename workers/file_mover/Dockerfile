@@ -18,12 +18,11 @@ RUN uv sync --locked --directory workers/file_mover
 ENV PATH="/app/.venv/bin:$PATH"
 
 
-RUN mkdir -p /app/logs 
+RUN mkdir -p /app/logs
 
 # Run as a non-root user
 RUN useradd --create-home --no-log-init jive
-RUN chown -R jive:jive /app/logs 
+RUN chown -R jive:jive /app/logs
 USER jive
 
 CMD ["python", "-m", "file_mover.main"]
-

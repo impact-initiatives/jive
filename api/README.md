@@ -15,10 +15,10 @@ uv sync  --all-extras
 ```
 
 ### Environment Variables
-For local deployments using docker a `.env` file is required. Create a `.env` file in the api project root. `.env.example` contains the required environment variables. 
+For local deployments using docker a `.env` file is required. Create a `.env` file in the api project root. `.env.example` contains the required environment variables.
 
 If you want to use this file locally outside of docker then the `config.py` file will need to be updated. Uncomment and configure this code in `config.py` but do not commit the change:
-```python 
+```python
 model_config: SettingsConfigDict = SettingsConfigDict(
     env_file=".env",  # set this to the correct name and location
     env_ignore_empty=True,
@@ -64,5 +64,3 @@ To run tests:
 ```bash
 uv run pytest -v
 ```
-
-

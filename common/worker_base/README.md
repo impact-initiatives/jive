@@ -1,4 +1,4 @@
-# Worker Base 
+# Worker Base
 Base worker class to use when a worker is getting Jira issues from the queue. Includes shared code for interacting with the queue, downloading datasets and reporting updates to Jira.
 
 ### Prerequisites
@@ -35,4 +35,3 @@ Then add the source directory
 [tool.uv.sources]
 jira = { path = "../../common/worker_base", editable = true  }
 ```
-

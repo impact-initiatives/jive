@@ -187,7 +187,7 @@ class ImpactRepoClient:
         _ = response.raise_for_status()
 
         downloaded_bytes = 0
-        with open(output_path, "wb") as f:
+        with Path.open(output_path, "wb") as f:
             for chunk in response.iter_bytes(chunk_size=8192):
                 downloaded_bytes += len(chunk)
                 if downloaded_bytes > max_bytes:

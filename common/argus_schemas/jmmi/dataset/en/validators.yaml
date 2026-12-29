@@ -9,5 +9,3 @@ validators:
   - type: "JMMIColumnDataCheck"
 
   # other validators added dynamically based on schema
-
-  

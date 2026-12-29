@@ -234,4 +234,3 @@ msgstr "Information about internal processes that could be useful for investigat
 
 msgid "severity.passed"
 msgstr "Validation rule that passed without any errors or warnings."
-

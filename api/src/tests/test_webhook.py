@@ -1,11 +1,7 @@
 import os
-import sys
 from unittest.mock import MagicMock, patch
 
 import pytest
-
-# Add project root to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 # Ensure test API key is set before importing main (which reads at module level)
 os.environ.setdefault("JIVE_API_KEY", "test-secret-ZZZZZZZZZZZZZZ")

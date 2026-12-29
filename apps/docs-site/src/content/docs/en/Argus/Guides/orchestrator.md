@@ -51,12 +51,12 @@ The method returns `PipelineResponse` and includes:
       "admin_info": int,
    },
    // details of all the validator responses (ValidatorResponse)
-   "error":       [...],  
-   "warning":     [...],  
+   "error":       [...],
+   "warning":     [...],
    "info":        [...],
-   "passed":      [...],  
-   "admin_error": [...],  
-   "admin_info":  [...],  
+   "passed":      [...],
+   "admin_error": [...],
+   "admin_info":  [...],
    "metadata": {
       "programme_type": str,
       "output_type": str,
@@ -82,13 +82,13 @@ The pipeline follows a series of steps.
 %% Flowchart
 graph TD
 
-A[run_all] 
---> B[Load Dataset Schema] 
+A[run_all]
+--> B[Load Dataset Schema]
 --> C[Validate Dataset Schema]
 --> D[Load Excel File]
---> E{Supported Dataset?} 
+--> E{Supported Dataset?}
 E --> |Yes| F[Run Validators]
-E --> |No| G[Dynamically Build Schema] 
+E --> |No| G[Dynamically Build Schema]
 G --> F
 F --> H[Return Results]
 B --> |Errors| H

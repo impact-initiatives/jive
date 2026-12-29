@@ -1,14 +1,14 @@
 # Hermes
-Hermes is a [Streamlit](https://streamlit.io/) based front-end for [Argus](../../common/argus/). It allows users to easily 
+Hermes is a [Streamlit](https://streamlit.io/) based front-end for [Argus](../../common/argus/). It allows users to easily
 run the programme and dataset specific checks built into Argus on an ad-hoc basis prior to submitting a dataset for any formal review process.
 
 ## Language and Translations
-Most text within the application supports translations into other languages. The selected language is also used to determine the language of Argus messages. Both projects contain a `locales` folder where the messages are stored. This is a work in progress. If text is not available for a specific language, the message will default to English. 
+Most text within the application supports translations into other languages. The selected language is also used to determine the language of Argus messages. Both projects contain a `locales` folder where the messages are stored. This is a work in progress. If text is not available for a specific language, the message will default to English.
 
 See [translations](../../common/jive_i18n/README.md) for details on managing/expanding these.
 
 ## Contributing and Reporting Issues
-If you are interested in expanding the list of supported languages for the validation messages get in touch. 
+If you are interested in expanding the list of supported languages for the validation messages get in touch.
 
 If you encounter any bugs or have any new feature ideas report these on the [project issues page](https://github.com/impact-initiatives/jive/issues).
 
@@ -50,7 +50,4 @@ docker compose -f local/docker-compose.yml up --build
 ```
 * **Hermes Streamlit App**: Accessible at `http://localhost:8501/`
 
-To allow public access to a locally hosted envrionment (for testing only) an additional service is required to allow Jira to connect to a localhost address. Services like [ngrok](ngrok.com/) can be used for this. 
-
-
-
+To allow public access to a locally hosted envrionment (for testing only) an additional service is required to allow Jira to connect to a localhost address. Services like [ngrok](ngrok.com/) can be used for this.

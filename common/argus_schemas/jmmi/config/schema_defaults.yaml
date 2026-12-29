@@ -6,7 +6,7 @@ definitions:
   meb_analysis:
     standard_name: "meb_analysis"
     allow_fuzzy_matching: false
-    columns: 
+    columns:
       - standard_name: "country"
         allow_fuzzy_matching: false
         allow_empty_values: false
@@ -15,18 +15,18 @@ definitions:
         allow_empty_values: false
       - $use: temporal_columns
       - $use: admin_columns
-      - standard_name: "meb_total" 
+      - standard_name: "meb_total"
         allow_fuzzy_matching: false
-      - standard_name: "admin_level_aggregation" 
+      - standard_name: "admin_level_aggregation"
         allow_fuzzy_matching: false
-      - standard_name: "currency_code" 
+      - standard_name: "currency_code"
         allow_fuzzy_matching: false
-        
+
 
   mfs_analysis:
     standard_name: "mfs_analysis"
     allow_fuzzy_matching: false
-    columns: 
+    columns:
       - standard_name: "country"
         allow_fuzzy_matching: false
         allow_empty_values: false
@@ -35,5 +35,5 @@ definitions:
         allow_empty_values: false
       - $use: temporal_columns
       - $use: admin_columns
-      - standard_name: "admin_level_aggregation" 
+      - standard_name: "admin_level_aggregation"
         allow_fuzzy_matching: false

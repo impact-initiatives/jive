@@ -43,19 +43,31 @@ repos:
         ^(\.github/workflows/.*\.ya?ml|\.github/workflows/actions\.lock)$
 
 - repo: https://github.com/terraform-docs/terraform-docs
-  rev: "v0.25.1"             
+  rev: "v0.25.1"
   hooks:
     - id: terraform-docs-go
       args: ["--output-file", "Infrastructure.md", "./infra"]
 
 - repo: https://github.com/pre-commit/pre-commit-hooks
-  rev: v6.0.0  
+  rev: v6.0.0
   hooks:
     - id: check-yaml
     - id: check-toml
+    - id: check-json
+    - id: check-ast
+    - id: check-merge-conflict
+    - id: check-case-conflict
+    - id: check-added-large-files
+      args: [--maxkb=1000]
+    - id: check-shebang-scripts-are-executable
+    - id: check-symlinks
+    - id: end-of-file-fixer
+    - id: trailing-whitespace
+    - id: mixed-line-ending
+      args: [--fix=lf]
 
 - repo: https://github.com/rhysd/actionlint
-  rev: v1.7.12        
+  rev: v1.7.12
   hooks:
     - id: actionlint
       args:
@@ -162,4 +174,3 @@ repos:
       args: ["--locked", "--directory", "workers/validator"]
       always_run: false
       files: ^workers/validator/(pyproject\.toml|uv\.toml|uv\.lock)$
-    

@@ -49,9 +49,9 @@ This step automatically excludes some Kobo columns that are often unique (`_id`,
 
 ```mermaid
 graph TD
-  A[For each column check if it contains unique values. 
-  Also check if it contains a majority - 95% - of unique values ] 
-  --> B{Unique/Mostly Unique column found} 
+  A[For each column check if it contains unique values.
+  Also check if it contains a majority - 95% - of unique values ]
+  --> B{Unique/Mostly Unique column found}
   B --> |Yes: Only 1| X
   B --> |Yes: more than 1| C
   C[Additional Matching]
@@ -59,7 +59,7 @@ graph TD
   1 - Column name is common ID column name
   2 - Column name contains common ID column name
   3 - Filter out Kobo columns that can be unique
-  4 - Check if certain search terms are in the column name] 
+  4 - Check if certain search terms are in the column name]
   --> E{Only one result returned from a step}
   E --> |Yes| X
   E --> |No| X2
@@ -75,7 +75,7 @@ This steps attempts to link each `cleaning_log` sheet to at lease one `clean_dat
 2. For each possible linking column, calculate a similarity score between the two sheet names and the overlap of the values in the matched columns in `_get_similarity_score`. If the log is empty then only the name similarity is used.
 3. If the column with the highest similarity score has a score greater than a minimum matching score then these sheets are linked
 
-Because of loops, its possible that a `cleaning_log` will be matched to multiple `clean_data` sheets. 
+Because of loops, its possible that a `cleaning_log` will be matched to multiple `clean_data` sheets.
 
 Note: If an ID column was not found for a `clean_data`sheet then this sheet can not be matched.
 
@@ -85,7 +85,7 @@ This step is identical to Step 3 above but for `deletion_log` sheets and `raw_da
 
 #### Step 5: Link `parent` And `child` Sheets
 
-When loops are present there should be multiple `clean_data` and `raw_data` sheets. In this situation there should be a `parent` sheet that has a number of `child` sheets. Linking of these sheets is performed in `_match_child_parent`. 
+When loops are present there should be multiple `clean_data` and `raw_data` sheets. In this situation there should be a `parent` sheet that has a number of `child` sheets. Linking of these sheets is performed in `_match_child_parent`.
 
 For each possible combination of either `clean_data` or `raw_data` sheets:
 
@@ -106,7 +106,7 @@ Note: If an ID column was not found for a `clean_data` or `raw_data`sheet then t
 
 ### Build a Schema
 
-Once the matching process is completed the remainder of the schema is generated. This is performed in `build_schema`. This process makes use of the relevant schema classes to build the required schema sheets and columns based on the classification of the sheets, ID columns and relationships identified in the previous step. These relationships are stored in the schema sheet object under the `parent_sheet`, `linked_sheet` and `linked_log` properties.  
+Once the matching process is completed the remainder of the schema is generated. This is performed in `build_schema`. This process makes use of the relevant schema classes to build the required schema sheets and columns based on the classification of the sheets, ID columns and relationships identified in the previous step. These relationships are stored in the schema sheet object under the `parent_sheet`, `linked_sheet` and `linked_log` properties.
 
 ### Build The Validators
 

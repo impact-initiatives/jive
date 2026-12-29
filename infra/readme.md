@@ -8,9 +8,9 @@ See [infrastructure](/infra/Infrastructure.md) for the components being managed.
 When creating a pull request a series of checks are performed to validate the changes. These include:
 - checking code format
 - checking code syntax and schema
-- building a plan so that changes can be viewed and verfied. 
+- building a plan so that changes can be viewed and verfied.
 
-These checks can also be performed locally (see below). 
+These checks can also be performed locally (see below).
 
 ## Local Development
 ### Setup Environment
@@ -37,12 +37,12 @@ During development these commands are useful
 For automatic code formatting.
 ```bash
 tofu fmt -recursive
-``` 
+```
 
 For validating syntax and schema.
 ```bash
 tofu validate
-``` 
+```
 
 For reviewing the changes and execution plan. The fake variable values can remain here as they are not being applied.
 ```bash

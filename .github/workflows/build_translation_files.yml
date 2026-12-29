@@ -1,5 +1,5 @@
 name: Build Translation Files
-on: 
+on:
   push:
     branches: [main]
     paths:
@@ -10,16 +10,16 @@ on:
       - '**/*.po'
       - 'common/i18n/**'
   workflow_dispatch:
- 
+
 jobs:
   build-translations:
     runs-on: ubuntu-latest
     permissions:
-      contents: write  
+      contents: write
     defaults:
       run:
         working-directory: ./common/argus
-    
+
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -27,7 +27,7 @@ jobs:
 
       - name: Install Gettext
         run: sudo apt-get install -y gettext
-      
+
       - name: Rebuild all translation files
         run: |
           set -euo pipefail

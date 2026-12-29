@@ -146,14 +146,14 @@ raw_data:
     alternate_names: ["_uuid"]
     is_unique: true
     allow_fuzzy_matching: false
-    
+
 # replace a paramater of an exting component
 
 - $use: raw_data
 	override:
 		allow_fuzzy_matching: true
 		linked_sheet: "clean_data"
-		
+
 # update a paramater of an existing component
 - $use: raw_data
     $append_columns:
@@ -170,14 +170,14 @@ Schema files are mapped back to classes in Argus and so need to contain the same
 # if importing the shared components
 _imports:
   - "../../../common/schema_defaults.yaml"
-  - "../../config/schema_defaults.yaml" 
+  - "../../config/schema_defaults.yaml"
 #set the dataset here. This should be a combination of
 # the programme type and output type. eg jmmi dataset, msna analysis
 programme_type: ""
 output_type: ""
 
 schema_loaded_sheets:
-# list loaded sheets 
+# list loaded sheets
 schema_unloaded_sheets:
 # list unloaded sheets
 ```
@@ -187,14 +187,14 @@ Add the required sheets and columns
 ```yaml
 _imports:
   - "../../../common/schema_defaults.yaml"
-  - "../../config/schema_defaults.yaml" 
+  - "../../config/schema_defaults.yaml"
 
 programme_type: "jmmi"
 output_type: "dataset"
 
 schema_loaded_sheets:
 # reuse sheets from defaults.
-  - $use: raw_data  
+  - $use: raw_data
   - $use: clean_data
 # or create new ones
 	- standard_name: "choices"
@@ -210,7 +210,7 @@ schema_loaded_sheets:
 
 ### Schema Validation
 
-Schemas are only partially validated. If a file specifies a parameter that does not exist on the class object an error will be generated. However if the ordering of `$append_columns` or `override` is incorrect the values may just be ignored. 
+Schemas are only partially validated. If a file specifies a parameter that does not exist on the class object an error will be generated. However if the ordering of `$append_columns` or `override` is incorrect the values may just be ignored.
 
 ## Specifying Validation Rules
 
@@ -231,11 +231,11 @@ They are listed in the following format
 ```yaml
 validators:
   - type: "MissingSheetsCheck"
-    
+
   - type: "UnexpectedSheetsCheck"
 ```
 
-The value of `type` must match the name of the `class` in `argus`.  If a match is not found then an error is returned. 
+The value of `type` must match the name of the `class` in `argus`.  If a match is not found then an error is returned.
 
 Parameters for validators can also be set and must match those in the class.
 
@@ -243,7 +243,7 @@ Parameters for validators can also be set and must match those in the class.
  - type: "CrossSheetIdCheck"
     kwargs:
       master_sheet: "clean_data"
-      child_sheets: 
+      child_sheets:
         - "cleaning_log"
 ```
 
@@ -261,4 +261,4 @@ Once the two files have been created a few simple steps need to be followed in o
 
 1. Commit the changes to the argus schemas repository
 2. Create a new release for the argus schemas repository
-3. When calling `run_all` in argus, pass in the relevant `programme_type` and `output_type`  parameters. 
+3. When calling `run_all` in argus, pass in the relevant `programme_type` and `output_type`  parameters.

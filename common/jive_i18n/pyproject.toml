@@ -32,6 +32,4 @@ exclude = [
 ]
 line-length = 100
 [tool.ruff.lint]
-select = ["UP", "E", "F", "I", "B", "SIM", "S", "RUF", "A"]
-
-
+select = ["UP", "E", "F", "I", "B", "SIM", "S", "RUF", "A", "PTH","DTZ", "T20"]

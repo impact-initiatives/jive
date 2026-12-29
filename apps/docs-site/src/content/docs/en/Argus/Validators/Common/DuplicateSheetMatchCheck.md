@@ -5,7 +5,7 @@ description: "Dataset schema sheets should only match to one excel sheet. Multip
 
 Dataset schema sheets should only match to one excel sheet. Multiple matches could occur if fuzzy matching is being used.
 
-If a schema sheet includes a `matching_term` then it is possible that it could be matched to multiple excel files. This is expected behaviour so these matches are not included in this rule. For example, `analysis` submissions expect an `analysis_table` sheet but there could be multiple analysis sheets so these matches are done based on having the term `analysis` in the sheet name. All matched excel_sheets are matched to the one schema sheet. 
+If a schema sheet includes a `matching_term` then it is possible that it could be matched to multiple excel files. This is expected behaviour so these matches are not included in this rule. For example, `analysis` submissions expect an `analysis_table` sheet but there could be multiple analysis sheets so these matches are done based on having the term `analysis` in the sheet name. All matched excel_sheets are matched to the one schema sheet.
 
 **Implementation**: `common_validators/duplicate_sheet_match_validator.py`
 

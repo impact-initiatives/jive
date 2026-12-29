@@ -1,7 +1,7 @@
 **Argus Schemas**: Configuration files for [Argus](../argus/) datasets.
 
 # About
-[Argus](../argus/) performs validations on different datasets that have different schemas and validation rules. To allow these schemas to be created and managed independetly of Argus they are stored here as `yaml` files. 
+[Argus](../argus/) performs validations on different datasets that have different schemas and validation rules. To allow these schemas to be created and managed independetly of Argus they are stored here as `yaml` files.
 
 # Structure
 In order for schemas to properly integrate with Argus files and directories are required to follow a set structure in this repository.
@@ -10,7 +10,7 @@ type_of_programme/type_of_output/locale/schema.yaml
 type_of_programme/type_of_output/locale/validators.yaml
 type_of_programme/type_of_output/other/config/files.ymal
 ```
-All folders and file names should be kept lowercase. 
+All folders and file names should be kept lowercase.
 
 For example, an English version of the jmmi dataset would contain:
 ```
@@ -25,7 +25,7 @@ jmmi/dataset/en/validators.yaml
 # Schema
 Schema files are mapped back to classes in Argus and so need to contain the same properties. Specifically, [BaseDatasetSchema](../argus/src/argus/models/base_dataset_schemas.py) and its components in [SchemaSheetMap, SchemaColumnMap and ProcessValueMap](../argus/src/argus/models/base.py).
 
-These can be specified in `schema.yaml` directly or `schema.yaml` can import shared common components. 
+These can be specified in `schema.yaml` directly or `schema.yaml` can import shared common components.
 
 ```yaml
 enumerator_performance_sheet:
@@ -139,7 +139,7 @@ schema_loaded_sheets:
 If a rule or property is specified in a file but does not exist then Argus will produce a validation error.
 
 # Validators
-Validator files are mapped back to their respective classes in Argus and so need to contain the same class names and parmaters. 
+Validator files are mapped back to their respective classes in Argus and so need to contain the same class names and parmaters.
 
 To specifiy a rule as required using default paramaters
 ```yaml
@@ -155,7 +155,7 @@ validators:
     - type: "CrossSheetIdCheck"
         kwargs:
             master_sheet: "clean_data"
-            child_sheets: 
+            child_sheets:
             - "cleaning_log"
 ```
 Default validators can also be stored seperatly and then used
@@ -163,10 +163,10 @@ Default validators can also be stored seperatly and then used
 # in validator_defaults.yaml
 definitions:
   base_validators:
-    - type: "MissingSheetsCheck"    
-    - type: "UnexpectedSheetsCheck" 
+    - type: "MissingSheetsCheck"
+    - type: "UnexpectedSheetsCheck"
 
-# then in the relevant validators.yaml 
+# then in the relevant validators.yaml
 _imports:
   - "../../../common/validator_defaults.yaml"
 
@@ -178,7 +178,7 @@ validators:
 If a rule or property is specified in a file but does not exist then Argus will produce a validation error.
 
 # Config
-Some validation rules require referencing other data like country codes and column naming configurations. These case be stored in seperate config files under the relevant programme and then referenced in the relevant validation rules. 
+Some validation rules require referencing other data like country codes and column naming configurations. These case be stored in seperate config files under the relevant programme and then referenced in the relevant validation rules.
 
 For example:
 ```

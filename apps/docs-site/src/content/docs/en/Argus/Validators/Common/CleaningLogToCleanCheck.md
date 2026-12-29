@@ -5,7 +5,7 @@ description: "All changes listed in a cleaninglog should be reflected in the cle
 
 All changes listed in a `cleaning_log` should be reflected in the `clean_data` sheet.
 
-Note: 
+Note:
 
 - The precision of `decimal` and `datetime` value checks is reduced to allow more flexible comparisons.
 - Any records in the `cleaning_log` with a `uuid` value of `'all'` are removed from this check.
@@ -25,13 +25,13 @@ Returns a `warning` for records that have multiple updates. These records are re
 
 Checks if changes listed in the `cleaning_log` have the same value listed under the `old_value` and `new_value` columns.
 
-Returns a `warning` for any records that have the same old and new value. 
+Returns a `warning` for any records that have the same old and new value.
 
 #### Check 3
 
 Checks if questions listed in the `cleaning_log` are not present in the `clean_data` sheet.
 
-Returns a `warning` for any questions not in `clean_data` and removes these questions from subsequent checks. 
+Returns a `warning` for any questions not in `clean_data` and removes these questions from subsequent checks.
 
 #### Check 4
 

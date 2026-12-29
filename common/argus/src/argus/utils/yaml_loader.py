@@ -25,7 +25,7 @@ def load_file(file_path: str | Path):
     base_dir = path.parent
 
     try:
-        with open(path, encoding="utf-8") as f:
+        with Path.open(path, encoding="utf-8") as f:
             raw_data = yaml.safe_load(f)
     except yaml.YAMLError as e:
         raise ValueError(f"Invalid YAML syntax in {file_path}: {e}") from e
@@ -47,7 +47,7 @@ def load_file(file_path: str | Path):
             raise ValueError(f"Circular import detected: {full_path}")
         seen_paths.add(str(full_path))
 
-        with open(full_path, encoding="utf-8") as f:
+        with Path.open(full_path, encoding="utf-8") as f:
             comp_data = yaml.safe_load(f)
 
         if not isinstance(comp_data, dict) or "definitions" not in comp_data:

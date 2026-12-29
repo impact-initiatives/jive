@@ -5,8 +5,8 @@
 
 version: 2
 updates:
-  - package-ecosystem: "uv" 
-    directories: 
+  - package-ecosystem: "uv"
+    directories:
       - "/workers/*"
       - "/common/*"
       - "/apps/hermes"
@@ -14,7 +14,7 @@ updates:
     schedule:
       interval: "weekly"
       day: "sunday"
-      time: "00:00"  
+      time: "00:00"
     cooldown:
       default-days: 7
     groups:
@@ -27,13 +27,13 @@ updates:
     - dependency-name: "jive_i18n"
     - dependency-name: "worker_base"
 
-  - package-ecosystem: "npm" 
-    directories: 
+  - package-ecosystem: "npm"
+    directories:
       - "/apps/docs-site"
     schedule:
       interval: "weekly"
       day: "sunday"
-      time: "00:00"  
+      time: "00:00"
     cooldown:
       default-days: 7
     groups:
@@ -41,20 +41,20 @@ updates:
         patterns: ["*"]
 
   - package-ecosystem: "docker"
-    directories: 
+    directories:
       - "/workers/*"
       - "/api"
     schedule:
       interval: "weekly"
       day: "sunday"
-      time: "00:00" 
+      time: "00:00"
     cooldown:
-      default-days: 7 
+      default-days: 7
     groups:
       all-docker-files:
         patterns: [ "*" ]
     ignore:
-    # to keep the uv python version the same as the docker python version. 
+    # to keep the uv python version the same as the docker python version.
     # must be manually updated.
       - dependency-name: "python"
         update-types:

@@ -133,9 +133,9 @@ loaded_sheets:
   - $use: choices
   - $use: variable_tracker_sheet
 
-  
+
 unloaded_sheets:
   - $use: read_me
-  - $use: sampling_info  
+  - $use: sampling_info
   - $use: enumerator_performance_sheet
   - $use: checklist_data_cleaning

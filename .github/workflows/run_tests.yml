@@ -26,12 +26,12 @@ jobs:
           filters: |
             api:
               - 'api/**'
-            common/argus: 
+            common/argus:
               - 'common/argus/**'
             common/jira:
-              - 'common/jira/**'      
+              - 'common/jira/**'
             common/worker_base:
-              - 'common/worker_base/**'        
+              - 'common/worker_base/**'
             workers/validator:
               - 'workers/validator/**'
               - 'common/argus/**'

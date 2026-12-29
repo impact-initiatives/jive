@@ -59,7 +59,7 @@ flowchart TD
     └── validator
         ├── config.py
         ├── excel_exporter.py       Generates multi-sheet Excel validation reports using Polars
-        ├── impact_repo_client.py   
+        ├── impact_repo_client.py
         ├── logs.py
         ├── main.py                 Queue consumer (orchestrates validation lifecycle)
         ├── models.py
@@ -68,7 +68,7 @@ flowchart TD
         └── worker_utils.py
 ```
 
-## Validator Local Deployment 
+## Validator Local Deployment
 We recommend using the provided `local/docker-compose.yml` to mirror the Azure architecture (FastAPI Gateway + Azurite + Validator). Before running this make sure that `api` and `validator` both have an `.env` file set up. To deploy locally to Docker:
 
 ```bash
@@ -78,12 +78,12 @@ docker compose -f local/docker-compose.yml up --build
 * **Azurite Emulator**: Emulates Azure Storage Queues at `http://localhost:10001`
 * **Background Validator**: Polls Azurite for jobs, executes validation, and interacts with Jira.
 
-To connect Jira automation components to a locally hosted envrionment an additional service is required to allow Jira to connect to a localhost address. Services like [ngrok](ngrok.com/) can be used for this. 
+To connect Jira automation components to a locally hosted envrionment an additional service is required to allow Jira to connect to a localhost address. Services like [ngrok](ngrok.com/) can be used for this.
 
 **NOTE**: Because the validator is designed to run as an Azure container apps job the deployed container will stop running if there are no jobs. You will need to ensure the queue is populated before starting the validator-worker container again.
 
 ## Validator Local Development & Configuration
-These steps are for setting up and running the validator only. 
+These steps are for setting up and running the validator only.
 ### Prerequisites
 * Python 3.14+
 * [uv](https://docs.astral.sh/uv/) package manager
@@ -96,10 +96,10 @@ uv sync  --all-extras
 ```
 
 ### Environment Variables
-For local deployments using docker a `.env` file is required. Create a `.env` file in the api project root. `.env.example` contains the required environment variables. 
+For local deployments using docker a `.env` file is required. Create a `.env` file in the api project root. `.env.example` contains the required environment variables.
 
 If you want to use this file locally outside of docker then the `config.py` file will need to be updated. Uncomment and configure this code in `config.py` but do not commit the change:
-```python 
+```python
 model_config: SettingsConfigDict = SettingsConfigDict(
     env_file=".env",  # set this to the correct name and location
     env_ignore_empty=True,

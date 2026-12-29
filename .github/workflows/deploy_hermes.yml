@@ -49,7 +49,7 @@ jobs:
       - name: Checkout (initial)
         uses: actions/checkout@v7.0.1
         with:
-          fetch-depth: 0 
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Determine target ref
@@ -69,10 +69,10 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@v7.0.1
-        with: 
+        with:
           ref: ${{ steps.determine_ref.outputs.target_ref }}
-          fetch-depth: 0  
-          persist-credentials: false    
+          fetch-depth: 0
+          persist-credentials: false
 
       - uses: astral-sh/setup-uv@v10.4.2
 
@@ -95,7 +95,7 @@ jobs:
           CONNECT_CLOUD_CLIENT_ID: ${{ secrets.POSIT_CLIENT_ID }}
           CONNECT_CLOUD_CLIENT_SECRET: ${{ secrets.POSIT_CLIENT_SECRET }}
           POSIT_ACCOUNT: ${{ secrets.POSIT_ACCOUNT }}
-        run: uvx --from rsconnect-python rsconnect add --connect-cloud --name cloud --account "$POSIT_ACCOUNT"  
+        run: uvx --from rsconnect-python rsconnect add --connect-cloud --name cloud --account "$POSIT_ACCOUNT"
 
       - name: Deploy
         env:
@@ -110,4 +110,3 @@ jobs:
           --entrypoint src/hermes/streamlit_app.py . \
           -E "JIVE_VERSION=$JIVE_VERSION" \
           -E "ALWAYS_RUN_VALIDATORS=False"
-

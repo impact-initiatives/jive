@@ -29,7 +29,7 @@ items:
   - sim_card
   - internet_and_phone_call
   - phone_call_minute
-  - mobile_phone 
+  - mobile_phone
   - internet_data_modem
   - internet_data
   - shea_butter
@@ -146,7 +146,7 @@ items:
   - kerosene_imported
   - kerosene
   - diesel_black_market
-  - diesel_local 
+  - diesel_local
   - diesel_imported
   - diesel_local_subsidised
   - diesel_manually_refined
@@ -238,8 +238,8 @@ items:
   - torch
   - solar_lamp
   - lamp
-  - chicken  
-  - goat  
+  - chicken
+  - goat
   - peanut_nut
   - peanut_full
   - groundnut
@@ -290,7 +290,7 @@ items:
   - injectable_contraceptive
   - children_anti_flu_drug
   - buscopan
-  - penicillin_benzathine 
+  - penicillin_benzathine
   - amoxicillin
   - albendazole
   - anti_malarial_drug

@@ -30,7 +30,7 @@ from <project>.i18n import _  # change to the relevant project
 ```
 
 ## Storing Translations
-Each project that incorporates translations will need to store translations in a particular structure inside of a `locales` folder. 
+Each project that incorporates translations will need to store translations in a particular structure inside of a `locales` folder.
 ```text
 <project_folder>
 ├─ src
@@ -53,14 +53,14 @@ Then inside the `locales` folder, folders for the particular locales will be nee
 ```
 See the folowing sections for creating, managing and using the translations.
 # Translation File Management
-This guide covers the creation and management of translation files used in this project. 
+This guide covers the creation and management of translation files used in this project.
 
 ## How Translations are supported
 Internationalisation (I18N) and localisation (L10N) services are provided through the [`gettext`](https://docs.python.org/3/library/i18n.html) python module. Through this module, validation messages can be written in multiple languages. The correct messages can be returned to the user based on the paramaters used to run the validation process.
 
 ## Using an existing message/key
-To use an existing message a few steps need to be followed. 
-1. Import the helper method if not already done. Note, some base classes like `BaseValidator` already contain a helper function. 
+To use an existing message a few steps need to be followed.
+1. Import the helper method if not already done. Note, some base classes like `BaseValidator` already contain a helper function.
 ```python
 from <project>.i18n import localise
 ```
@@ -91,7 +91,7 @@ ValidationResult(
 )
 ```
 - The key should be an existing key in the `.po` file.
-- A message does not have to have parameters. 
+- A message does not have to have parameters.
 - Parameters can have any name but the name has to be referenced in the message `.po` file.
 
 ## Adding a new message to translation files
@@ -104,7 +104,7 @@ xgettext -d base -o locales/messages.pot your/file/path.py
 ```
 For example:
 ```bash
-xgettext -d base -o locales/messages.pot src/argus/validators/schema_validators/unexpected_sheets_validator.py 
+xgettext -d base -o locales/messages.pot src/argus/validators/schema_validators/unexpected_sheets_validator.py
 ```
 
 or for multiple files
@@ -123,7 +123,7 @@ msgstr ""
 ```
 These can be coppied into the relevant `.po` file, for example `en/LC_MESSAGES/messages.po`
 
-4. Set the message. The parameters can be set in the message between `{}`. The paramaters must match those used when calling the method. 
+4. Set the message. The parameters can be set in the message between `{}`. The paramaters must match those used when calling the method.
 ```
 #: src/argus/validators/data_helpers.py:88
 msgid "data_helpers.get_data_loaded_column"
@@ -137,9 +137,9 @@ msgfmt -o locales/en/LC_MESSAGES/messages.mo locales/en/LC_MESSAGES/messages.po
 6. Commit changes to the repository.
 
 ## Translate an existing message
-If there is an existing message in one language and a translation is required then the process is a little easier. 
+If there is an existing message in one language and a translation is required then the process is a little easier.
 
-Language translation files are separated by directory. For example, English translations are stored in `locales/en/LC_MESSAGES/`. To add support for more languages the relevant folder structure needs to be created. For example, to add French the directory `locales/fr/LC_MESSAGES/` would have to be created. A `messages.po` file will also need to be created with the correct header contents - the header from the English `.po` file can be copied and modified as required. This file should be stored in the newly created directory. For example, `locales/fr/LC_MESSAGES/messages.po`. 
+Language translation files are separated by directory. For example, English translations are stored in `locales/en/LC_MESSAGES/`. To add support for more languages the relevant folder structure needs to be created. For example, to add French the directory `locales/fr/LC_MESSAGES/` would have to be created. A `messages.po` file will also need to be created with the correct header contents - the header from the English `.po` file can be copied and modified as required. This file should be stored in the newly created directory. For example, `locales/fr/LC_MESSAGES/messages.po`.
 
 Once the directory and file exist:
 

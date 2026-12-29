@@ -1,7 +1,7 @@
 **Argus**: A flexible framework that can quickly process and validate standardised and less-standardised datasets.
 
 ## Overview
-Argus is designed to allow for the review and validation of different excel based datasets. This is performed through the construction of a dataset schema and specifying a list of validation rules that are required to be run against the data. 
+Argus is designed to allow for the review and validation of different excel based datasets. This is performed through the construction of a dataset schema and specifying a list of validation rules that are required to be run against the data.
 
 **Modular design**: Both the schema and validation components are designed to be modular. This helps to support the easy building and management of schemas, validation rules and their integration with the wider validation framework.
 
@@ -12,7 +12,7 @@ Argus is designed to allow for the review and validation of different excel base
 ### Supported Datasets
 To run the process a programme type and dataset type must be specidifed. These are stored as yaml files. The current supported datasets and their schemas are stored in the [Argus Schemas](../argus_schemas/) directory.
 
-## Setup 
+## Setup
 1. Clone the repository
 2. Install dependencies with [uv](https://github.com/astral-sh/uv):
 ```bash
@@ -53,7 +53,7 @@ except Exception as e:
 
 # process results
 ```
-## Validation results 
+## Validation results
 Results and errors will be returned as a `PipelineResponse` object which contains
 ```json
 {
@@ -68,12 +68,12 @@ Results and errors will be returned as a `PipelineResponse` object which contain
       "admin_info": int,
    },
    // details of all the validator responses (ValidatorResponse)
-   "error":       [...],  
-   "warning":     [...],  
+   "error":       [...],
+   "warning":     [...],
    "info":        [...],
-   "passed":      [...],  
-   "admin_error": [...],  
-   "admin_info":  [...],  
+   "passed":      [...],
+   "admin_error": [...],
+   "admin_info":  [...],
    "metadata": {
       "programme_type": str,
       "output_type": str,
@@ -112,12 +112,12 @@ There are several error types that can be returned:
 - **Passed**: validation rules that passed without any errors.
 
 ### Validation Message Translations
-Most user messages (Error, Warnings, Info, Passed) support translations into other languages. This is a work in progress. If a message is not available for a specific language, the message will default to English. 
+Most user messages (Error, Warnings, Info, Passed) support translations into other languages. This is a work in progress. If a message is not available for a specific language, the message will default to English.
 
 See [translations](../jive_i18n/README.md) for details on managing/expanding these.
 
 ## Contributing and Reporting Issues
-If you are interested in expanding the list of supported languages for the validation messages get in touch. 
+If you are interested in expanding the list of supported languages for the validation messages get in touch.
 
 If you encounter any bugs report these on the [project issues page](https://github.com/impact-initiatives/jive/issues).
 

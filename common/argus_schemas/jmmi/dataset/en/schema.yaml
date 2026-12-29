@@ -13,7 +13,7 @@ loaded_sheets:
     override:
       linked_log: deletion_log
       linked_sheet: clean_data
-  
+
   - $use: clean_data
     override:
       linked_log: cleaning_log
@@ -44,7 +44,7 @@ loaded_sheets:
       parent_linking_column: uuid
     $append_columns:
       - $use: uuid_column
-        
+
   - $use: variable_tracker_sheet
   - $use: meb_analysis
   - $use: mfs_analysis
@@ -52,8 +52,6 @@ loaded_sheets:
 
 unloaded_sheets:
   - $use: read_me
-  - $use: sampling_info  
+  - $use: sampling_info
   - $use: enumerator_performance_sheet
   - $use: checklist_data_cleaning
-
-  

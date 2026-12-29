@@ -34,4 +34,3 @@ Then add the source directory
 [tool.uv.sources]
 jira = { path = "../../common/jira", editable = true  }
 ```
-

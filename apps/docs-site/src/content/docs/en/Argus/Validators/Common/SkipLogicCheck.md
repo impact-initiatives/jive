@@ -15,13 +15,13 @@ Note: Cross-sheet column references are only supported when a child sheet refere
 
 Checks if any survey questions that were hidden contain a response.
 
-Returns an `error` if any values are found. 
+Returns an `error` if any values are found.
 
 #### Check 2
 
 Checks if any survey questions that were shown due to skip logic do not contain a response if the question is marked as required.
 
-Returns an `error` if any empty values are found. 
+Returns an `error` if any empty values are found.
 
 #### Check 3
 
@@ -32,4 +32,4 @@ Checks if any skip logic expressions cant be validated. This most likely occurs 
 - a function is not supported
 - there are issues with the conversion of Kobo skip logic into Python code
 
-Returns a `warning` if any expressions could not be converted. 
+Returns a `warning` if any expressions could not be converted.

@@ -15,5 +15,3 @@ If an admin error is encountered it should be reported.
 
 ### Errors
 These are errors related to the dataset that prevent a validation rule from running. These are generally related to structural issues with the excel file. i.e: missing or incorrectly named sheets or columns.
-
-

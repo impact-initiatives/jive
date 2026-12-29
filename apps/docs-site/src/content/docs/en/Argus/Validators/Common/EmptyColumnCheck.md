@@ -15,4 +15,4 @@ Note: sheets classified as `raw_data_sheets` are exempt from this rule.
 
 Checks if there are any empty values in a column that has the `allow_empty_values` property set to False
 
-Returns an `error` if any empty values are found. 
+Returns an `error` if any empty values are found.

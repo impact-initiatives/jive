@@ -6,7 +6,7 @@ programme_type: "jmmi"
 output_type: "analysis"
 
 loaded_sheets:
-    
+
   - $use: survey
   - $use: choices
   - $use: clean_data
@@ -21,6 +21,6 @@ loaded_sheets:
 
 unloaded_sheets:
   - $use: read_me
-  - $use: sampling_info  
+  - $use: sampling_info
   - $use: composite_indicators
   - $use: checklist_data_analysis
