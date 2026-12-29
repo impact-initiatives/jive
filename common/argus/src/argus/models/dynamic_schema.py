@@ -131,8 +131,11 @@ class DynamicDataset(BaseDataset):
                         if len(details.log_id_column) == 1:
                             # id column added to schema below
                             details.id_column = details.log_id_column[0]
+                    else:
+                        raise ValueError(
+                            f"Unsupported sheet classification: {details.classification!r}"
+                        )
 
-                    assert new_sheet is not None
                     new_sheet.standard_name = sheet
                     new_sheet.parent_linking_column = details.parent_linking_column
                     new_sheet.parent_sheet = details.parent_sheet
@@ -210,7 +213,10 @@ class DynamicDataset(BaseDataset):
                         )
 
                 new_sheet = self.schema.get_schema_loaded_sheet(sheet)
-                assert new_sheet is not None  # added above
+                if new_sheet is None:
+                    raise RuntimeError(
+                        f"Sheet {sheet!r} missing from schema immediately after being added"
+                    )
                 result, column_map = loader.match_excel_columns_to_schema(
                     details.data.columns, new_sheet
                 )
@@ -380,8 +386,7 @@ class DynamicDataset(BaseDataset):
                     best_score = combined_score
                     best_raw = raw_sheet
 
-            if best_score > min_matching_score:
-                assert best_raw is not None
+            if best_score > min_matching_score and best_raw is not None:
                 self.sheet_matching[clean_sheet].linked_sheet = best_raw
                 self.sheet_matching[best_raw].linked_sheet = clean_sheet
 
@@ -684,8 +689,7 @@ class DynamicDataset(BaseDataset):
                                 best_parent = parent_sheet
                                 best_fk_column = linking_column
 
-            if best_score > min_matching_score:
-                assert best_parent is not None
+            if best_score > min_matching_score and best_parent is not None:
                 self.sheet_matching[child_sheet].parent_sheet = best_parent
                 self.sheet_matching[child_sheet].parent_linking_column = best_fk_column
                 self.sheet_matching[best_parent].children.append(child_sheet)
@@ -761,7 +765,9 @@ class DynamicDataset(BaseDataset):
             unique_count = data.n_unique(subset=[column])
             total_count = len(data)
 
-            if unique_count == total_count or unique_count / total_count > 0.95:
+            if total_count > 0 and (
+                unique_count == total_count or unique_count / total_count > 0.95
+            ):
                 # sometimes there can be a few duplicates
                 # (which there shouldnt and will cause validation errors later)
                 # but still try to find the correct column if no unique ones are found

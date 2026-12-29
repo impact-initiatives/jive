@@ -59,7 +59,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
     logger.error(
-        f"Unhandled Internal Server Error: {str(exc)}",
+        f"Unhandled Internal Server Error: {exc!s}",
         exc_info=True,
         extra={
             "status_code": 500,

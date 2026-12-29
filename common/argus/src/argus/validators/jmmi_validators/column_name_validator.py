@@ -26,7 +26,7 @@ class ColumnParts:
     country_code: str | None = None
     suffix: str | None = None
     post_suffix: str | None = None
-    remaining_text: str | None = None
+    remaining_text: str = ""
     column_variable_prefix: str | None = None
     column_type: str | None = None
     column_variable: str | None = None
@@ -177,7 +177,6 @@ class JMMIColumnNameCheck(BaseValidator):
                     parts.remaining_text = post_suffix_match.group(1)
                     parts.post_suffix = post_suffix_match.group(2)
 
-                    assert parts.remaining_text is not None
                 else:
                     parts.remaining_text = column
 

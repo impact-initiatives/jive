@@ -101,8 +101,10 @@ def test_get_attachments_failure(client: JiraClient, httpx2_mock):
 
 def test_download_proforma_attachment_no_valid_attachments(client: JiraClient, tmp_path: Path):
     attachments = [
-        make_attachment("image.png", id=1),  # Not .xlsx
-        make_attachment("JIVE_Validation_Report_RQA-123.xlsx", id=2),  # Excluded by prefix
+        make_attachment("image.png", attachment_id=1),  # Not .xlsx
+        make_attachment(
+            "JIVE_Validation_Report_RQA-123.xlsx", attachment_id=2
+        ),  # Excluded by prefix
     ]
 
     result = client.download_proforma_attachment("RQA-123", tmp_path, attachments)

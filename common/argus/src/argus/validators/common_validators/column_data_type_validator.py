@@ -193,8 +193,10 @@ class DataTypeCheck(BaseValidator):
                         check_df = (
                             data_loaded_sheets[sheet]
                             .data.select(
-                                [check_sheet_id_column.data_column_name]
-                                + incorrect_data_type_columns
+                                [
+                                    check_sheet_id_column.data_column_name,
+                                    *incorrect_data_type_columns,
+                                ]
                             )
                             .unpivot(
                                 index=check_sheet_id_column.data_column_name,
@@ -249,8 +251,10 @@ class DataTypeCheck(BaseValidator):
                         check_df = (
                             data_loaded_sheets[sheet]
                             .data.select(
-                                [check_sheet_id_column.data_column_name]
-                                + incorrect_data_type_columns
+                                [
+                                    check_sheet_id_column.data_column_name,
+                                    *incorrect_data_type_columns,
+                                ]
                             )
                             .unpivot(
                                 index=check_sheet_id_column.data_column_name,

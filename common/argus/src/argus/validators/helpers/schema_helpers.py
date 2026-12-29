@@ -11,26 +11,16 @@ def get_schema_process_value(
     process_value_map_name: str,
     sheet_name: str,
     schema_column: SchemaColumnMap,
-) -> tuple[ValidationResult | None, ProcessValueMap | None]:
-    """Gets schema process values if found
+) -> ProcessValueMap | ValidationResult:
+    """Gets schema process values if found.
 
-    Args:
-        process_value_map_name (str): name of process
-        sheet_name (str): sheet name
-        schema_column (ColumnMapping): schema column that process is linked to
-
-
-    Returns:
-        validation errors if any
-        process values if found
+    Returns the process value map, or a ValidationResult describing why it
+    could not be found.
     """
-
-    result = None
-
     process_values = schema_column.get_process_values(process_value_map_name)
 
     if process_values is None or len(process_values.values) == 0:
-        result = ValidationResult(
+        return ValidationResult(
             message=localise(
                 "schema_helpers.get_schema_process_value",
                 column=schema_column.standard_name,
@@ -40,64 +30,36 @@ def get_schema_process_value(
             sheet_name=sheet_name,
             column_name=schema_column.standard_name,
         )
-    else:
-        assert process_values is not None
 
-    return result, process_values
+    return process_values
 
 
 def get_schema_process_values(
     data: dict[str, dict[str, SchemaColumnMap]],
 ) -> tuple[list[ValidationResult], dict[str, ProcessValueMap]]:
-    """Gets a list of schema process values if found.
-
-
-    Args:
-        data (dict[str, dict[str, ColumnMapping]]): sheet name,
-             [process value name, schema column]
-
-
-    Returns:
-        validation errors if any
-        process value name, process values if found
-    """
     results: list[ValidationResult] = []
     process_values: dict[str, ProcessValueMap] = {}
 
     for sheet, item in data.items():
         for process, column in item.items():
-            result, process_value = get_schema_process_value(process, sheet, column)
-
-            if result is None:
-                assert process_value is not None
-                process_values[process] = process_value
+            found = get_schema_process_value(process, sheet, column)
+            if isinstance(found, ValidationResult):
+                results.append(found)
             else:
-                results.append(result)
+                process_values[process] = found
 
     return results, process_values
 
 
 def get_schema_loaded_column(
     loaded_sheet: SchemaSheetMap, column: str
-) -> tuple[ValidationResult | None, SchemaColumnMap | None]:
-    """Gets a schema column if it exists.
-
-    Args:
-        loaded_sheet (SheetMapping): loaded schema sheet containing the column
-        column (str): column to find
-
-
-    Returns:
-        validation errors if any,
-        loaded column
-    """
-    result = None
-
+) -> SchemaColumnMap | ValidationResult:
+    """Gets a schema column if it exists, otherwise a ValidationResult."""
     schema_column = loaded_sheet.get_column(column)
 
     if schema_column is None:
         # should not actually happen as its already mapped above.
-        result = ValidationResult(
+        return ValidationResult(
             message=localise(
                 "helpers.get_loaded_column",
                 column=column,
@@ -108,33 +70,22 @@ def get_schema_loaded_column(
             sheet_name=loaded_sheet.standard_name,
             column_name=column,
         )
-    return result, schema_column
+
+    return schema_column
 
 
 def get_schema_loaded_columns(
     data: dict[str, SchemaSheetMap],
 ) -> tuple[ValidationResult | None, dict[str, SchemaColumnMap]]:
-    """Gets a list of schema columns if they exists
-
-    Args:
-        data (dict[str, SheetMapping]): column name, loaded schema sheet
-
-
-    Returns:
-        list of validation errors if any
-        column and schema column map
-    """
-
     results: list[ValidationResult] = []
     loaded_columns: dict[str, SchemaColumnMap] = {}
 
     for column, sheet in data.items():
-        result, schema_column = get_schema_loaded_column(sheet, column)
-        if result is None:
-            assert schema_column is not None
-            loaded_columns[column] = schema_column
+        found = get_schema_loaded_column(sheet, column)
+        if isinstance(found, ValidationResult):
+            results.append(found)
         else:
-            results.append(result)
+            loaded_columns[column] = found
 
     final_result = consolidate_messages(results, "columns", "schema")
 
@@ -143,56 +94,32 @@ def get_schema_loaded_columns(
 
 def get_schema_loaded_sheet(
     schema: BaseDatasetSchema, sheet_name: str
-) -> tuple[ValidationResult | None, SchemaSheetMap | None]:
-    """Gets a schema loaded sheet if it exists.
-
-    Args:
-        schema (BaseDatasetSchema): dataset scheema
-        sheet_name (str): name of sheet to load
-
-
-    Returns:
-        validation error if any,
-        loaded sheet if found
-    """
-    result = None
+) -> ValidationResult | SchemaSheetMap:
+    """Gets a schema loaded sheet if it exists, otherwise a ValidationResult."""
     schema_sheet = schema.get_schema_loaded_sheet(sheet_name=sheet_name)
 
-    if not schema_sheet:
-        result = ValidationResult(
+    if schema_sheet is None:
+        return ValidationResult(
             message=localise("helpers.get_loaded_sheet", sheet=sheet_name, sheet_type="schema"),
             severity=SeverityLevel.ERROR,
             sheet_name=sheet_name,
         )
 
-    return result, schema_sheet
+    return schema_sheet
 
 
 def get_schema_loaded_sheets(
     schema: BaseDatasetSchema, sheet_names: list[str]
 ) -> tuple[ValidationResult | None, dict[str, SchemaSheetMap]]:
-    """Gets a list of schema loaded sheets if it exists.
-
-    Args:
-        schema (BaseDatasetSchema): dataset scheema
-        sheet_names (List[str]): list of names of sheets to load
-
-
-    Returns:
-        list of validation errors if any
-        dictionary of sheet names and loaded sheets if found
-    """
     results: list[ValidationResult] = []
     loaded_sheets: dict[str, SchemaSheetMap] = {}
 
     for sheet in sheet_names:
-        result, loaded_sheet = get_schema_loaded_sheet(schema, sheet)
-
-        if result is None:
-            assert loaded_sheet is not None
-            loaded_sheets[sheet] = loaded_sheet
+        found = get_schema_loaded_sheet(schema, sheet)
+        if isinstance(found, ValidationResult):
+            results.append(found)
         else:
-            results.append(result)
+            loaded_sheets[sheet] = found
 
     final_result = consolidate_messages(results, "sheets", "schema")
 

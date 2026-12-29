@@ -2,6 +2,8 @@ from typing import override
 
 import polars as pl
 
+from argus.validators.helpers.schema_helpers import get_schema_loaded_sheet
+
 from ...loaders.base import DataSheetMap
 from ...loaders.base_excel_loader import ExcelLoaderData
 from ...models.base import SchemaColumnMap
@@ -139,9 +141,11 @@ class MandatoryColumnsCheck(BaseValidator):
             for sheet, loaded_sheet in data_loaded_sheets.items():
                 # get all the columns expected for the sheet
 
-                schema_sheet = self.schema.get_schema_sheet(sheet)
-                # sheet is checked above
-                assert schema_sheet is not None
+                schema_sheet_result = get_schema_loaded_sheet(self.schema, sheet)
+                if isinstance(schema_sheet_result, ValidationResult):
+                    results.append(schema_sheet_result)
+                    continue
+                schema_sheet = schema_sheet_result
 
                 required_columns = [column for column in schema_sheet.columns if column.required]
                 optional_columns = [

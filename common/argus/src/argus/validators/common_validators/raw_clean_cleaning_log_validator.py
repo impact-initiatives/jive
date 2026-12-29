@@ -121,11 +121,10 @@ class RawToCleanToLogCheck(BaseValidator):
                 target_sheet=self.raw_data_sheet,
             )
             results.extend(result)
-            if raw_data_id_columns is None or clean_data_id_columns is None:
+            if raw_data_id_columns is None:
                 raise MissingComponents(result)
-
-            assert raw_data_id_columns is not None
-            assert clean_data_id_columns is not None
+            if clean_data_id_columns is None:
+                raise MissingComponents(result)
 
             if self.cleaning_log_sheet is not None:
                 result, schema_loaded_sheets = get_schema_loaded_sheets(
@@ -163,15 +162,14 @@ class RawToCleanToLogCheck(BaseValidator):
                     # mandatory columns
                     raise MissingComponents(results)
 
-                result, schema_change_type_values = get_schema_process_value(
+                schema_change_type_values_result = get_schema_process_value(
                     self.process_value_map_name,
                     self.cleaning_log_sheet,
                     schema_change_type_column,
                 )
-                if result is not None:
-                    raise MissingComponents([result])
-
-                assert schema_change_type_values is not None
+                if isinstance(schema_change_type_values_result, ValidationResult):
+                    raise MissingComponents([schema_change_type_values_result])
+                schema_change_type_values = schema_change_type_values_result
 
                 if len(data_loaded_sheets[self.cleaning_log_sheet].data) > 0:
                     # only check linking columns if there is data
@@ -183,11 +181,12 @@ class RawToCleanToLogCheck(BaseValidator):
                         exclude_id_values=self.exclude_id_values,
                     )
                     results.extend(result)
-                    if cleaning_log_id_columns is None or clean_data_id_columns is None:
+                    if cleaning_log_id_columns is None:
                         raise MissingComponents(result)
 
-                    assert clean_data_id_columns is not None
-                    assert cleaning_log_id_columns is not None
+                    if clean_data_id_columns is None:
+                        raise MissingComponents(result)
+
                     # TRANSFORMATION: transforms data in preparation for comparison
                     # dataframe of actual changes made
                     clean_log_id_columns_filter = (
@@ -294,11 +293,11 @@ class RawToCleanToLogCheck(BaseValidator):
 
                 clean_data_filtered_chunked_df = data_loaded_sheets[
                     self.clean_data_sheet
-                ].data.select([clean_data_id_columns.data_column_name] + clean_data_columns_chunked)
+                ].data.select([clean_data_id_columns.data_column_name, *clean_data_columns_chunked])
                 raw_data_filtered_chunked_df = (
                     data_loaded_sheets[self.raw_data_sheet]
                     .data.select(
-                        [raw_data_id_columns.data_column_name] + clean_data_columns_chunked
+                        [raw_data_id_columns.data_column_name, *clean_data_columns_chunked]
                     )
                     .rename({f"{q}": f"{q}_original_value" for q in clean_data_columns_chunked})
                 )

@@ -13,8 +13,8 @@ PII_PATTERNS = {
 }
 
 PII_PATTERN_EXPRESSIONS = [
-    pl.col("value").cast(pl.Utf8).str.extract(pattern, 0).alias(f"match_{type}")
-    for type, pattern in PII_PATTERNS.items()
+    pl.col("value").cast(pl.Utf8).str.extract(pattern, 0).alias(f"match_{pii_type}")
+    for pii_type, pattern in PII_PATTERNS.items()
 ]
 
 # pii columns that are searched for when checking if sheets contain pii data

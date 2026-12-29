@@ -110,9 +110,8 @@ class PiiDataCheck(BaseValidator):
                     )
 
                 # scan column data
-                _, id_column = get_data_sheet_id(sheet.data_sheet_name, self.schema, sheet)
-
-                if not id_column:
+                found_id_columns = get_data_sheet_id(sheet.data_sheet_name, self.schema, sheet)
+                if isinstance(found_id_columns, ValidationResult):
                     id_column = DataColumnMap(
                         data_column_name="row_index", schema_column_name="row_index"
                     )
@@ -122,8 +121,7 @@ class PiiDataCheck(BaseValidator):
                         value_name="value",
                     )
                 else:
-                    id_column = id_column[0]
-                    # unpivot to make showing the results easier
+                    id_column = found_id_columns[0]
                     melted_df = filtered_df.unpivot(
                         index=id_column.data_column_name,
                         variable_name="column",

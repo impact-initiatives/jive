@@ -193,7 +193,7 @@ class ValidationPipeline:
         except Exception as e:
             orchestrator_response.details.append(
                 ValidationResult(
-                    message=f"Error getting the YAML dataset config files: {str(e)}",
+                    message=f"Error getting the YAML dataset config files: {e!s}",
                     severity=SeverityLevel.ADMIN_ERROR,
                 )
             )
@@ -234,7 +234,7 @@ class ValidationPipeline:
         except Exception as e:
             orchestrator_response.details.append(
                 ValidationResult(
-                    message=f"Schema validation encountered an error: {str(e)}",
+                    message=f"Schema validation encountered an error: {e!s}",
                     severity=SeverityLevel.ADMIN_ERROR,
                     details=vars(dataset.schema),
                 )
@@ -289,7 +289,7 @@ class ValidationPipeline:
             orchestrator_response.details.append(
                 ValidationResult(
                     message=f"Loading of the excel file '{self.filename}'"
-                    + f" encountered an error: {str(e)}",
+                    + f" encountered an error: {e!s}",
                     severity=SeverityLevel.ADMIN_ERROR,
                 )
             )

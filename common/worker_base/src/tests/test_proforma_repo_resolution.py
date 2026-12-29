@@ -3,11 +3,11 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from httpx2 import Client
-from jira.jira_client import JiraClient  # noqa: E402
-from jira.proforma_parser import ProformaParser  # noqa: E402
+from jira.jira_client import JiraClient
+from jira.proforma_parser import ProformaParser
 
-from worker_base.dataset_utils import resolve_dataset  # noqa: E402
-from worker_base.impact_repo_client import ImpactRepoClient  # noqa: E402
+from worker_base.dataset_utils import resolve_dataset
+from worker_base.impact_repo_client import ImpactRepoClient
 
 project_root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(project_root))

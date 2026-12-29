@@ -114,14 +114,14 @@ class JMMIColumnDataCheck(BaseValidator):
 
             for sheet_name, sheet_data in data_loaded_sheets.items():
                 # D004 - check country values
-                result, country_loaded_column = get_data_loaded_column(
+                country_loaded_column_result = get_data_loaded_column(
                     sheet_data, self.country_column
                 )
 
-                if result is not None:
-                    results.append(result)
+                if isinstance(country_loaded_column_result, ValidationResult):
+                    results.append(country_loaded_column_result)
                 else:
-                    assert country_loaded_column is not None
+                    country_loaded_column = country_loaded_column_result
 
                     invalid_country_df = (
                         sheet_data.data.filter(

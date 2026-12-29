@@ -37,7 +37,7 @@ class BaseDatasetSchema(BaseModel):
                 return sheet
         return None
 
-    def get_schema_sheet(self, sheet_name: str):
+    def get_schema_sheet(self, sheet_name: str) -> SchemaSheetMap | None:
         """searches both loaded and unloaded sheets for the provided
         sheet name.
 

@@ -138,15 +138,14 @@ class CleaningLogToCleanCheck(BaseValidator):
                 # this should already have been validated when checking mandatory columns
                 raise MissingComponents(results)
 
-            result, schema_change_type_values = get_schema_process_value(
+            schema_change_type_values_result = get_schema_process_value(
                 self.process_value_map_name,
                 self.cleaning_log_sheet,
                 schema_change_type_column,
             )
-            if result is not None:
-                raise MissingComponents([result])
-
-            assert schema_change_type_values is not None
+            if isinstance(schema_change_type_values_result, ValidationResult):
+                raise MissingComponents([schema_change_type_values_result])
+            schema_change_type_values = schema_change_type_values_result
 
             if len(data_loaded_sheets[self.cleaning_log_sheet].data) < 1:
                 # empty cleaning log so dont proceed further
@@ -169,11 +168,10 @@ class CleaningLogToCleanCheck(BaseValidator):
                 target_sheet=self.clean_data_sheet,
                 exclude_id_values=self.exclude_id_values,
             )
-            if clean_data_id_columns is None or cleaning_log_id_columns is None:
+            if clean_data_id_columns is None:
                 raise MissingComponents(result)
-
-            assert cleaning_log_id_columns is not None
-            assert clean_data_id_columns is not None
+            if cleaning_log_id_columns is None:
+                raise MissingComponents(result)
 
             # TRANSFORMATION: transforms data in preparation for comparison
             # dataframe of actual changes made
@@ -478,7 +476,7 @@ class CleaningLogToCleanCheck(BaseValidator):
             # fill empty values to '' to make comparison easier later
             clean_data_filtered_df = (
                 data_loaded_sheets[self.clean_data_sheet]
-                .data.select([clean_data_id_columns.data_column_name] + questions)
+                .data.select([clean_data_id_columns.data_column_name, *questions])
                 .filter(
                     pl.col(clean_data_id_columns.data_column_name).is_in(
                         unique_modified_rows_df[cleaning_log_id_columns.data_column_name].implode()
