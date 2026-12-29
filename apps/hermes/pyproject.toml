@@ -38,4 +38,5 @@ build-backend = "uv_build"
 line-length = 100
 
 [tool.ruff.lint]
-select = ["UP", "E", "F", "I", "B", "SIM", "S", "RUF"]
+select = ["UP", "E", "F", "I", "B", "SIM", "S", "RUF", "A"]
+allowed-confusables = ["ℹ"]

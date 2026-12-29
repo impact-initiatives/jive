@@ -99,7 +99,7 @@ def make_attachment(
     filename: str = "file.xlsx",
     content: str = "https://example.com/file.xlsx",
     created: str = "2026-05-01T10:00:00.000+0000",
-    id: int = 10000,
+    attachment_id: int = 10000,
     mime_type: str | None = None,
     size: int = 1000,
 ) -> IssueAttachment:
@@ -124,16 +124,16 @@ def make_attachment(
     initials = "".join([c.upper() for c in filename[:3] if c.isalpha()]) or "AA"
 
     return IssueAttachment(
-        id=id,
+        id=attachment_id,
         filename=filename,
         content=content,
         created=created,
         mimeType=mime_type,
-        self=f"https://example.com/rest/api/3/attachments/{id}",
+        self=f"https://example.com/rest/api/3/attachments/{attachment_id}",
         size=size,
-        thumbnail=f"https://example.com/thumb/{id}",
+        thumbnail=f"https://example.com/thumb/{attachment_id}",
         author=AuthorInfo(
-            accountId=f"user-{id:06d}",
+            accountId=f"user-{attachment_id:06d}",
             accountType="atlassian",
             active=True,
             avatarUrls=AvatarUrls(
@@ -145,6 +145,6 @@ def make_attachment(
             displayName=f"User {initials}",
             key="",
             name="",
-            self=f"https://example.com/user?id={id}",
+            self=f"https://example.com/user?id={attachment_id}",
         ),
     )

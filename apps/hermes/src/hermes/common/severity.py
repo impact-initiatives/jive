@@ -102,11 +102,11 @@ def build_severity_badge(severity: SeverityLevel, extra_text: str | None = None)
     return f":{color}-badge[{label}]"
 
 
-def build_severity_list(filter: list[SeverityLevel] | None = None, heading: bool = True):
+def build_severity_list(severity_filter: list[SeverityLevel] | None = None, heading: bool = True):
     if heading:
         _ = st.markdown(f"**{localise('rules.severities')}**")
     for severity in SEVERITY_ORDER:
-        if filter is None or severity in filter:
+        if severity_filter is None or severity in severity_filter:
             _ = st.markdown(
                 f"{build_severity_badge(severity)} - {localise(SEVERITY_HELP[severity])}"
             )
