@@ -1,4 +1,13 @@
+# to run the uv sync operations:
+#  pre-commit run --hook-stage post-checkout
+
 exclude: ^local/
+default_install_hook_types:
+  - pre-commit
+  - post-checkout
+  - post-merge
+  - post-rewrite
+
 repos:
 - repo: https://github.com/astral-sh/ruff-pre-commit
   # Ruff version.
@@ -42,7 +51,8 @@ repos:
 - repo: https://github.com/pre-commit/pre-commit-hooks
   rev: v6.0.0  
   hooks:
-  -   id: check-yaml
+    - id: check-yaml
+    - id: check-toml
 
 - repo: https://github.com/rhysd/actionlint
   rev: v1.7.12        
@@ -54,3 +64,102 @@ repos:
         - '^.*reusable workflow call "\$/.+" is not following the format .*$'
         - '-ignore'
         - '^.*unexpected key "cache-mode" for "(workflow|job)" section.*$'
+
+- repo: https://github.com/gitleaks/gitleaks
+  rev: v8.24.2
+  hooks:
+    - id: gitleaks
+
+- repo: https://github.com/astral-sh/uv-pre-commit
+  rev: 0.14.0
+  hooks:
+    - id: uv-lock
+      alias: uv-lock-api
+      name: uv-lock (api)
+      args: ["--directory", "api"]
+      files: ^api/(pyproject\.toml|uv\.toml|uv\.lock)$
+    - id: uv-lock
+      alias: uv-lock-hermes
+      name: uv-lock (hermes)
+      args: ["--directory", "apps/hermes"]
+      files: ^apps/hermes/(pyproject\.toml|uv\.toml|uv\.lock)$
+    - id: uv-lock
+      alias: uv-lock-argus
+      name: uv-lock (argus)
+      args: ["--directory", "common/argus"]
+      files: ^common/argus/(pyproject\.toml|uv\.toml|uv\.lock)$
+    - id: uv-lock
+      alias: uv-lock-jira
+      name: uv-lock (jira)
+      args: ["--directory", "common/jira"]
+      files: ^common/jira/(pyproject\.toml|uv\.toml|uv\.lock)$
+    - id: uv-lock
+      alias: uv-lock-i18n
+      name: uv-lock (i18n)
+      args: ["--directory", "common/jive_i18n"]
+      files: ^common/jive_i18n/(pyproject\.toml|uv\.toml|uv\.lock)$
+    - id: uv-lock
+      alias: uv-lock-logging
+      name: uv-lock (logging)
+      args: ["--directory", "common/jive_logging"]
+      files: ^common/jive_logging/(pyproject\.toml|uv\.toml|uv\.lock)$
+    - id: uv-lock
+      alias: uv-lock-worker-base
+      name: uv-lock (worker-base)
+      args: ["--directory", "common/worker_base"]
+      files: ^common/worker_base/(pyproject\.toml|uv\.toml|uv\.lock)$
+    - id: uv-lock
+      alias: uv-lock-validator
+      name: uv-lock (worker-validator)
+      args: ["--directory", "workers/validator"]
+      files: ^workers/validator/(pyproject\.toml|uv\.toml|uv\.lock)$
+
+    - id: uv-sync
+      alias: uv-sync-api
+      name: uv-sync (api)
+      args: ["--locked", "--directory", "api"]
+      always_run: false
+      files: ^api/(pyproject\.toml|uv\.toml|uv\.lock)$
+    - id: uv-sync
+      alias: uv-sync-hermes
+      name: uv-sync (hermes)
+      args: ["--locked", "--directory", "apps/hermes"]
+      always_run: false
+      files: ^apps/hermes/(pyproject\.toml|uv\.toml|uv\.lock)$
+    - id: uv-sync
+      alias: uv-sync-argus
+      name: uv-sync (argus)
+      args: ["--locked", "--directory", "common/argus"]
+      always_run: false
+      files: ^common/argus/(pyproject\.toml|uv\.toml|uv\.lock)$
+    - id: uv-sync
+      alias: uv-sync-jira
+      name: uv-sync (jira)
+      args: ["--locked", "--directory", "common/jira"]
+      always_run: false
+      files: ^common/jira/(pyproject\.toml|uv\.toml|uv\.lock)$
+    - id: uv-sync
+      alias: uv-sync-i18n
+      name: uv-sync (i18n)
+      args: ["--locked", "--directory", "common/jive_i18n"]
+      always_run: false
+      files: ^common/jive_i18n/(pyproject\.toml|uv\.toml|uv\.lock)$
+    - id: uv-sync
+      alias: uv-sync-logging
+      name: uv-sync (logging)
+      args: ["--locked", "--directory", "common/jive_logging"]
+      always_run: false
+      files: ^common/jive_logging/(pyproject\.toml|uv\.toml|uv\.lock)$
+    - id: uv-sync
+      alias: uv-sync-worker-base
+      name: uv-sync (worker-base)
+      args: ["--locked", "--directory", "common/worker_base"]
+      always_run: false
+      files: ^common/worker_base/(pyproject\.toml|uv\.toml|uv\.lock)$
+    - id: uv-sync
+      alias: uv-sync-validator
+      name: uv-sync (worker-validator)
+      args: ["--locked", "--directory", "workers/validator"]
+      always_run: false
+      files: ^workers/validator/(pyproject\.toml|uv\.toml|uv\.lock)$
+    

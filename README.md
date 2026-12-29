@@ -72,4 +72,4 @@ chmod u+x ./local/sync_projects.sh
 ./local/sync_projects.sh
 ```
 
-This will run `uv sync` for all the projects in the repository (excelp `local`).
+This will run `uv sync` for all the python based projects in the repository (except `local`).
