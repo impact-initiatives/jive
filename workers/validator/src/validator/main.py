@@ -3,9 +3,10 @@ import time
 from pathlib import Path
 from typing import override
 
+from azure.storage.queue import QueueMessage
 from jira.models import IssueAttachment
 from jira.proforma_parser import ProformaParser
-from worker_base.base import BaseWorker, QueueMessage
+from worker_base.base import BaseWorker
 from worker_base.dataset_utils import download_dataset
 from worker_base.models import JiraSubmissionPayload
 

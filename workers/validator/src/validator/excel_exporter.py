@@ -141,15 +141,13 @@ def export_response_to_excel(response: PipelineResponse, output_path: Path):
 
     with xlsxwriter.Workbook(str(output_path)) as workbook:
         # Format for header
-        header_format = workbook.add_format(
-            {
-                "bold": True,
-                "text_wrap": True,
-                "valign": "top",
-                "bg_color": "#D3D3D3",
-                "border": 1,
-            }
-        )
+        header_props: dict[str, Any] = {
+            "bold": True,
+            "text_wrap": True,
+            "valign": "top",
+            "bg_color": "#D3D3D3",
+            "border": 1,
+        }
 
         _ = df_readme.write_excel(
             workbook=workbook,
@@ -159,11 +157,13 @@ def export_response_to_excel(response: PipelineResponse, output_path: Path):
             autofit=False,
             include_header=False,
             column_formats={
-                "read_me": {
-                    "text_wrap": True,
-                    "valign": "top",
-                    "font_size": 11,
-                }
+                "read_me": workbook.add_format(
+                    {
+                        "text_wrap": True,
+                        "valign": "top",
+                        "font_size": 11,
+                    }
+                )
             },
             column_widths={"read_me": 500},
             row_heights={0: 500},
@@ -172,7 +172,7 @@ def export_response_to_excel(response: PipelineResponse, output_path: Path):
         _ = df_summary.write_excel(
             workbook=workbook,
             worksheet="Validation Summary",
-            header_format=header_format,
+            header_format=header_props,
             autofit=True,
         )
 
@@ -215,7 +215,7 @@ def export_response_to_excel(response: PipelineResponse, output_path: Path):
                 _ = df_details.write_excel(
                     workbook=workbook,
                     worksheet=final_sheet_name,
-                    header_format=header_format,
+                    header_format=header_props,
                     autofit=True,
                 )
         else:
@@ -223,6 +223,6 @@ def export_response_to_excel(response: PipelineResponse, output_path: Path):
             _ = df_details.write_excel(
                 workbook=workbook,
                 worksheet="Detailed Findings",
-                header_format=header_format,
+                header_format=header_props,
                 autofit=True,
             )
