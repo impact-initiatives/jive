@@ -1,5 +1,5 @@
 ---
-title: "Exigences pour les jeux de données « Autres »"
+title: "Exigences pour les jeux de données \"Other\" "
 description: "Lorsque Argus ne dispose pas de schéma pour un programme particulier, il tente d'en construire un dynamiquement."
 sidebar:
   order: 5
