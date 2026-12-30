@@ -30,6 +30,9 @@ msgstr "Résultats de la validation"
 msgid "project.about_page"
 msgstr "Documentation"
 
+msgid "project.other_datasets_page"
+msgstr "Programmes 'Other'"
+
 msgid "project.rules_page"
 msgstr "Règles de validation"
 

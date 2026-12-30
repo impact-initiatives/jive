@@ -41,12 +41,17 @@ page = st.navigation(
             st.Page("views/results.py", title=localise("project.results_page")),
         ],
         localise("project.resources_group"): [
+            st.Page("views/validation_rules.py", title=localise("project.rules_page")),
+            st.Page(
+                page=f"https://impact-initiatives.github.io/jive/{current_locale()}/argus/guides/other-datasets-requirements/",
+                title=localise("project.other_datasets_page"),
+                icon=":material/open_in_new:",
+            ),
             st.Page(
                 page=f"https://impact-initiatives.github.io/jive/{current_locale()}/hermes/guides/how-to-validate-a-dataset/",
                 title=localise("project.about_page"),
                 icon=":material/open_in_new:",
             ),
-            st.Page("views/validation_rules.py", title=localise("project.rules_page")),
         ],
     }
 )
