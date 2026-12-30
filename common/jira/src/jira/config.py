@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     secure_link_username: str = Field(alias="SECURE_LINK_USERNAME", default="")
     secure_link_password: str = Field(alias="SECURE_LINK_PASSWORD", default="")
     max_attachment_size: int = Field(alias="JIVE_MAX_ATTACHMENT_MB", default=250)
+    download_chunk_size: int = Field(alias="DOWNLOAD_CHUNK_SIZE", default=262144)
     max_retries: int = Field(alias="JIVE_MAX_RETRIES", default=3)
     allowed_domains: str | frozenset[str] = Field(alias="ALLOWED_DOMAINS", default="")
     proforma_repository_label: str = Field(alias="PROFORMA_REPO_LABEL", default="IMPACT Repository")

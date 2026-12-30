@@ -485,7 +485,7 @@ class JiraClient:
             try:
                 exceeded_size = False
                 with Path.open(output_path, "wb") as f:
-                    for chunk in response.iter_bytes(chunk_size=8192):
+                    for chunk in response.iter_bytes(chunk_size=self.settings.download_chunk_size):
                         downloaded_bytes += len(chunk)
                         if downloaded_bytes > max_bytes:
                             exceeded_size = True

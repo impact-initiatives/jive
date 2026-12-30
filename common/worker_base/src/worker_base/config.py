@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     repository_password: str = Field(alias="REPO_PASSWORD", default="")
     repository_session_ttl: int = Field(alias="REPO_SESSION_TTL_SECONDS", default=43200)
     allowed_domains: str | frozenset[str] = Field(alias="ALLOWED_DOMAINS", default="")
+    download_chunk_size: int = Field(alias="DOWNLOAD_CHUNK_SIZE", default=262144)
 
     @property
     def parsed_allowed_domains(self) -> frozenset[str]:
