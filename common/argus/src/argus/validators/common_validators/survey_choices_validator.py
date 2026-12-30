@@ -364,7 +364,7 @@ class SurveyChoicesCheck(BaseValidator):
 
                 for question in filtered_questions_select_multiple:
                     try:
-                        valid_choices: list[str] = choices_dict[
+                        valid_choices_multiple: list[str] = choices_dict[
                             survey_question_choices_dict[question]
                         ]
                     except KeyError:
@@ -384,7 +384,9 @@ class SurveyChoicesCheck(BaseValidator):
 
                     question_data_type = data_loaded_sheets[sheet].data.schema.get(question)
                     if question_data_type is not None:
-                        valid_choices = normalise_list(valid_choices, question_data_type)
+                        valid_choices_multiple = normalise_list(
+                            valid_choices_multiple, question_data_type
+                        )
 
                     empty_question_column_expression = (
                         pl.col(question).fill_null("").str.strip_chars().is_in(["", None])
@@ -403,7 +405,7 @@ class SurveyChoicesCheck(BaseValidator):
                                 .str.to_lowercase()
                                 # .str.replace("_", "", literal=True)
                                 .str.strip_chars(" ")
-                                .is_in(valid_choices)
+                                .is_in(valid_choices_multiple)
                                 .not_()
                             )
                             .list.any()
@@ -422,7 +424,7 @@ class SurveyChoicesCheck(BaseValidator):
                                 for separator in binary_separators
                             ]
                         }
-                        for choice in valid_choices
+                        for choice in valid_choices_multiple
                     ]
 
                     for question_binary in questions_binary:
@@ -511,7 +513,7 @@ class SurveyChoicesCheck(BaseValidator):
 
                 for question in filtered_questions_select_one:
                     try:
-                        valid_choices: list[str] = choices_dict[
+                        valid_choices_single: list[str] = choices_dict[
                             survey_question_choices_dict[question]
                         ]
                     except KeyError:
@@ -532,7 +534,9 @@ class SurveyChoicesCheck(BaseValidator):
 
                     question_data_type = data_loaded_sheets[sheet].data.schema.get(question)
                     if question_data_type is not None:
-                        valid_choices = normalise_list(valid_choices, question_data_type)
+                        valid_choices_single = normalise_list(
+                            valid_choices_single, question_data_type
+                        )
 
                     difference_expression = (
                         pl.when(
@@ -549,7 +553,7 @@ class SurveyChoicesCheck(BaseValidator):
                             .str.to_lowercase()
                             # .str.replace("_", "", literal=True)
                             .str.strip_chars(" ")
-                            .is_in(valid_choices)
+                            .is_in(valid_choices_single)
                             .not_()
                         )
                         .otherwise(False)
