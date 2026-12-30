@@ -13,8 +13,7 @@ def get_validator(schema):
 
 def build_schema(sheet_name: str, columns: list[str], required=True):
     column_map: list[SchemaColumnMap] = []
-    for column in columns:
-        column_map.append(SchemaColumnMap(standard_name=column))
+    column_map.extend([SchemaColumnMap(standard_name=column) for column in columns])
 
     return BaseDatasetSchema(
         programme_type="jmmi",

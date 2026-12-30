@@ -174,10 +174,13 @@ def format_comment_adf(
                         failed_checks + 1,
                         issues_found + result.get_details_length(),
                     )
-            for entry in buckets.values():
-                actionable_issues.append(
+
+            actionable_issues.extend(
+                [
                     (validator.name, entry[0], entry[1], (entry[3], entry[4]), entry[2])
-                )
+                    for entry in buckets.values()
+                ]
+            )
 
     extract_issues(response.errors)
     extract_issues(response.admin_errors)

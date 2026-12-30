@@ -326,13 +326,11 @@ class ExcelLoaderData:
         Returns:
             Loaded sheet details if found
         """
-        sheets: list[DataSheetMap] = []
-        for sheet in self.loaded_sheets:
-            if sheet.schema_sheet_name == sheet_name:
-                sheets.append(sheet)
 
-        for sheet in self.unloaded_sheets:
-            if sheet.schema_sheet_name == sheet_name:
-                sheets.append(sheet)
+        sheets = [sheet for sheet in self.loaded_sheets if sheet.schema_sheet_name == sheet_name]
+
+        sheets.extend(
+            [sheet for sheet in self.unloaded_sheets if sheet.schema_sheet_name == sheet_name]
+        )
 
         return sheets

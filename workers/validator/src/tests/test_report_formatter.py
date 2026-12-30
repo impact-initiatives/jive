@@ -49,8 +49,8 @@ class TestFormatCommentAdf:
             return node["text"]
         text_runs = []
         if "content" in node:
-            for child in node["content"]:
-                text_runs.append(self._get_all_text(child))
+            text_runs.extend([self._get_all_text(child) for child in node["content"]])
+
         return " ".join(text_runs)
 
     def test_passing_response_structure(self):

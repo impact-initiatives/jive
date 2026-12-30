@@ -67,17 +67,17 @@ def build_validator_response_summary(response: PipelineResponse) -> pl.DataFrame
                 }
             )
             continue
-        for result in validator_response.details:
-            rows.append(
-                {
-                    "severity": result.severity.value,
-                    "rule": validator_response.name,
-                    "result": str(validator_response.result),
-                    "failed_checks": 1,
-                    "issues": result.get_details_length(),
-                    "messages": result.message,
-                }
-            )
+        rows.extend(
+            {
+                "severity": result.severity.value,
+                "rule": validator_response.name,
+                "result": str(validator_response.result),
+                "failed_checks": 1,
+                "issues": result.get_details_length(),
+                "messages": result.message,
+            }
+            for result in validator_response.details
+        )
     return pl.DataFrame(rows, schema=VALIDATOR_SCHEMA).with_columns(
         pl.col("severity").cast(pl.Enum([severity.value for severity in SEVERITY_ORDER]))
     )

@@ -147,10 +147,12 @@ class CrossSheetRowSumCheck(BaseValidator):
 
             master_data_count = data_loaded_sheets[self.master_sheet].data.height
 
-            for sheet in self.child_sheets:
-                child_counts.append(
+            child_counts.extend(
+                [
                     ChildCounts(sheet_name=sheet, row_count=data_loaded_sheets[sheet].data.height)
-                )
+                    for sheet in self.child_sheets
+                ]
+            )
 
             child_sum = sum([item.row_count for item in child_counts])
             missing_rows: int = abs(child_sum - master_data_count)

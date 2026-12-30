@@ -13,8 +13,9 @@ def get_validator(schema):
 
 def build_schema(sheet_name: str, columns: list[tuple[str, bool]], required=True):
     column_map: list[SchemaColumnMap] = []
-    for column in columns:
-        column_map.append(SchemaColumnMap(standard_name=column[0], required=column[1]))
+    column_map.extend(
+        [SchemaColumnMap(standard_name=column[0], required=column[1]) for column in columns]
+    )
 
     return BaseDatasetSchema(
         programme_type="jmmi",

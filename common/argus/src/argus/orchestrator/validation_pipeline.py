@@ -38,7 +38,7 @@ _BUCKET_PRECEDENCE: tuple[tuple[str, frozenset[SeverityLevel]], ...] = (
 
 class ValidationPipeline:
     def __init__(self):
-        self.set_errors: set[SeverityLevel] = set([SeverityLevel.ADMIN_ERROR, SeverityLevel.ERROR])
+        self.set_errors: set[SeverityLevel] = {SeverityLevel.ADMIN_ERROR, SeverityLevel.ERROR}
         self.filename: str = ""
 
     @staticmethod

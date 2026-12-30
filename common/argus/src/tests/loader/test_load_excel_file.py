@@ -16,8 +16,9 @@ def build_schema(
     sheet_name: str, columns: list[str], fuzzy=True, unloaded_sheet: str | None = None
 ):
     column_map: list[SchemaColumnMap] = []
-    for column in columns:
-        column_map.append(SchemaColumnMap(standard_name=column, allow_fuzzy_matching=fuzzy))
+    column_map.extend(
+        [SchemaColumnMap(standard_name=column, allow_fuzzy_matching=fuzzy) for column in columns]
+    )
 
     if unloaded_sheet is None:
         l_unloaded_sheet = []

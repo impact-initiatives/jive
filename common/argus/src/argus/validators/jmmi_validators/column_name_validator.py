@@ -324,24 +324,29 @@ class JMMIColumnNameCheck(BaseValidator):
                 columns_to_remove, data_loaded_sheets[self.raw_data_sheet].data.columns
             )
 
-            for column in invalid_columns_clean_data:
-                invalid_columns.append(
+            invalid_columns.extend(
+                [
                     {
                         "sheet": self.clean_data_sheet,
                         "column": column,
                         "value": "",
                         "issue": self.localise("jmmi_column_name_validator.invalid_columns.issue"),
                     }
-                )
-            for column in invalid_columns_raw_data:
-                invalid_columns.append(
+                    for column in invalid_columns_clean_data
+                ]
+            )
+
+            invalid_columns.extend(
+                [
                     {
                         "sheet": self.raw_data_sheet,
                         "column": column,
                         "value": "",
                         "issue": self.localise("jmmi_column_name_validator.invalid_columns.issue"),
                     }
-                )
+                    for column in invalid_columns_raw_data
+                ]
+            )
 
             if items_not_in_dictionary:
                 items_not_in_dictionary_df = pl.DataFrame(items_not_in_dictionary)

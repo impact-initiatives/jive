@@ -44,9 +44,10 @@ class JSONFormatter(logging.Formatter):
             "process",
             "message",
         }
-        for key, value in record.__dict__.items():
-            if key not in standard_attrs:
-                log_entry[key] = value
+
+        log_entry.update(
+            {key: value for key, value in record.__dict__.items() if key not in standard_attrs}
+        )
 
         if record.exc_info:
             log_entry["exception"] = self.formatException(record.exc_info)

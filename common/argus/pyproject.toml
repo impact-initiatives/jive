@@ -34,7 +34,7 @@ exclude = [
 ]
 line-length = 100
 [tool.ruff.lint]
-select = ["UP", "E", "F", "I", "B", "SIM", "S", "RUF", "A", "PTH","DTZ", "T20"]
+select = ["UP", "E", "F", "I", "B", "SIM", "S", "RUF", "A", "PTH","DTZ", "T20", "C4", "PERF"]
 
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S101", "S105", "S108"]

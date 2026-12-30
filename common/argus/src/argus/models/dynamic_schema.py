@@ -480,8 +480,7 @@ class DynamicDataset(BaseDataset):
 
         # Partial match
         if alt_matches:
-            for alt_match in alt_matches:
-                possible_columns.append(alt_match.schema_name)
+            possible_columns.extend([alt_match.schema_name for alt_match in alt_matches])
 
         #  Exact match
         if literal_matches:

@@ -17,8 +17,7 @@ def get_validator(schema):
 
 def build_schema(sheet_name: str, columns: list[str], matching_term: str | None = None):
     column_map: list[SchemaColumnMap] = []
-    for column in columns:
-        column_map.append(SchemaColumnMap(standard_name=column))
+    column_map.extend([SchemaColumnMap(standard_name=column) for column in columns])
 
     return BaseDatasetSchema(
         programme_type="jmmi",
@@ -41,14 +40,16 @@ def build_excel_data(sheets: list[tuple[str, str]]):
     )
 
     loaded_sheets: list[DataSheetMap] = []
-    for item in sheets:
-        loaded_sheets.append(
+    loaded_sheets.extend(
+        [
             DataSheetMap(
                 schema_sheet_name=item[0],
                 data_sheet_name=item[1],
                 data=df,
             )
-        )
+            for item in sheets
+        ]
+    )
 
     return ExcelLoaderData(
         loaded_sheets=loaded_sheets,

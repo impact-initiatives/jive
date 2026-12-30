@@ -78,9 +78,9 @@ class MandatoryColumnsCheck(BaseValidator):
                         }
                     )
                 else:
-                    for _, d_columns in item.details.items():
-                        for d_column in d_columns:
-                            column_dict.append(
+                    for d_columns in item.details.values():
+                        column_dict.extend(
+                            [
                                 {
                                     "sheet_name": item.sheet_name
                                     if item.sheet_name is not None
@@ -90,7 +90,9 @@ class MandatoryColumnsCheck(BaseValidator):
                                     if severity == SeverityLevel.ERROR
                                     else "Check if required",
                                 }
-                            )
+                                for d_column in d_columns
+                            ]
+                        )
 
             column_df = pl.DataFrame(column_dict).to_dict(as_series=False)
             result = ValidationResult(

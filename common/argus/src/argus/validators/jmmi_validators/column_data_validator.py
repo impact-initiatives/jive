@@ -155,15 +155,15 @@ class JMMIColumnDataCheck(BaseValidator):
 
                 # D005 round column must correctly contain country, year and month columns
                 if sheet_name == self.clean_data_sheet:
-                    round_columns_to_get = {
-                        column: sheet_data
-                        for column in [
+                    round_columns_to_get = dict.fromkeys(
+                        [
                             self.country_column,
                             self.year_column,
                             self.month_column,
                             self.round_column,
-                        ]
-                    }
+                        ],
+                        sheet_data,
+                    )
 
                     result, round_loaded_columns = get_data_loaded_columns(round_columns_to_get)
 
