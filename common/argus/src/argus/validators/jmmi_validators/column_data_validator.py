@@ -6,7 +6,7 @@ import polars as pl
 from ...loaders.base_excel_loader import ExcelLoaderData
 from ...validators.base import (
     BaseValidator,
-    MissingComponents,
+    MissingComponentsError,
     SeverityLevel,
     ValidationResult,
     ValidatorResponse,
@@ -110,7 +110,7 @@ class JMMIColumnDataCheck(BaseValidator):
             )
 
             if result is not None:
-                raise MissingComponents([result])
+                raise MissingComponentsError([result])
 
             for sheet_name, sheet_data in data_loaded_sheets.items():
                 # D004 - check country values

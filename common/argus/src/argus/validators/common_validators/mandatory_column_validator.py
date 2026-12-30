@@ -10,7 +10,7 @@ from ...models.base import SchemaColumnMap
 from ...models.base_dataset_schemas import BaseDatasetSchema
 from ..base import (
     BaseValidator,
-    MissingComponents,
+    MissingComponentsError,
     SeverityLevel,
     ValidationResult,
     ValidatorResponse,
@@ -138,7 +138,7 @@ class MandatoryColumnsCheck(BaseValidator):
                     )
                 )
 
-                raise MissingComponents(results)
+                raise MissingComponentsError(results)
 
             for sheet, loaded_sheet in data_loaded_sheets.items():
                 # get all the columns expected for the sheet

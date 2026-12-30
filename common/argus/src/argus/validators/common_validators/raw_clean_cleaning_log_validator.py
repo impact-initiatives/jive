@@ -8,7 +8,7 @@ from ...loaders.base_excel_loader import ExcelLoaderData
 from ...models.base_dataset_schemas import BaseDatasetSchema
 from ..base import (
     BaseValidator,
-    MissingComponents,
+    MissingComponentsError,
     SeverityLevel,
     ValidationResult,
     ValidatorResponse,
@@ -112,7 +112,7 @@ class RawToCleanToLogCheck(BaseValidator):
             )
 
             if result is not None:
-                raise MissingComponents([result])
+                raise MissingComponentsError([result])
 
             result, clean_data_id_columns, raw_data_id_columns = get_id_linking_columns(
                 schema=self.schema,
@@ -122,9 +122,9 @@ class RawToCleanToLogCheck(BaseValidator):
             )
             results.extend(result)
             if raw_data_id_columns is None:
-                raise MissingComponents(result)
+                raise MissingComponentsError(result)
             if clean_data_id_columns is None:
-                raise MissingComponents(result)
+                raise MissingComponentsError(result)
 
             if self.cleaning_log_sheet is not None:
                 result, schema_loaded_sheets = get_schema_loaded_sheets(
@@ -132,7 +132,7 @@ class RawToCleanToLogCheck(BaseValidator):
                     sheet_names=[self.cleaning_log_sheet],
                 )
                 if result is not None:
-                    raise MissingComponents([result])
+                    raise MissingComponentsError([result])
 
                 result, data_loaded_columns = get_data_loaded_columns(
                     data={
@@ -152,7 +152,7 @@ class RawToCleanToLogCheck(BaseValidator):
                 )
 
                 if result is not None:
-                    raise MissingComponents([result])
+                    raise MissingComponentsError([result])
 
                 schema_change_type_column = schema_loaded_sheets[
                     self.cleaning_log_sheet
@@ -160,7 +160,7 @@ class RawToCleanToLogCheck(BaseValidator):
                 if schema_change_type_column is None:
                     # this should already have been validated when checking
                     # mandatory columns
-                    raise MissingComponents(results)
+                    raise MissingComponentsError(results)
 
                 schema_change_type_values_result = get_schema_process_value(
                     self.process_value_map_name,
@@ -168,7 +168,7 @@ class RawToCleanToLogCheck(BaseValidator):
                     schema_change_type_column,
                 )
                 if isinstance(schema_change_type_values_result, ValidationResult):
-                    raise MissingComponents([schema_change_type_values_result])
+                    raise MissingComponentsError([schema_change_type_values_result])
                 schema_change_type_values = schema_change_type_values_result
 
                 if len(data_loaded_sheets[self.cleaning_log_sheet].data) > 0:
@@ -182,10 +182,10 @@ class RawToCleanToLogCheck(BaseValidator):
                     )
                     results.extend(result)
                     if cleaning_log_id_columns is None:
-                        raise MissingComponents(result)
+                        raise MissingComponentsError(result)
 
                     if clean_data_id_columns is None:
-                        raise MissingComponents(result)
+                        raise MissingComponentsError(result)
 
                     # TRANSFORMATION: transforms data in preparation for comparison
                     # dataframe of actual changes made

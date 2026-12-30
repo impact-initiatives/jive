@@ -141,7 +141,7 @@ def format_comment_adf(
     # 3. Validation Summary Table (for actionable issues)
     actionable_issues: list[tuple[str, str, str, tuple[int, int], int]] = []
 
-    SEVERITY_DISPLAY: dict[str, tuple[str, str, int]] = {
+    severity_display: dict[str, tuple[str, str, int]] = {
         "ADMIN": ("Jive Error", "🔥", 0),
         "ERROR": ("Error", "❌", 1),
         "WARNING": ("Warning", "⚠️", 2),
@@ -150,7 +150,7 @@ def format_comment_adf(
     def _severity_key(severity: Any) -> tuple[str, str, int] | None:
         """Resolve a severity representation to (label, icon, priority), or None to skip."""
         name = getattr(severity, "name", str(severity)).upper().rsplit(".", maxsplit=1)[-1]
-        return SEVERITY_DISPLAY.get(name)
+        return severity_display.get(name)
 
     def extract_issues(validators: list[ValidatorResponse]):
         if not validators:

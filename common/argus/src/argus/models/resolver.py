@@ -317,10 +317,10 @@ class ResolveDataset:
                     f"Unknown validator '{class_name}' at {item}. Allowed types: {available}"
                 )
 
-            ValidatorClass = VALIDATOR_REGISTRY[class_name]
+            validator_class = VALIDATOR_REGISTRY[class_name]
             init_kwargs = dict(item.get("kwargs", {}))
 
-            sig = inspect.signature(ValidatorClass.__init__)
+            sig = inspect.signature(validator_class.__init__)
             valid_params = set(sig.parameters.keys())
             provided_params = set(init_kwargs.keys())
             valid_params.difference_update(ignore_params)
@@ -349,7 +349,7 @@ class ResolveDataset:
                 )
 
             try:
-                instance = ValidatorClass(**init_kwargs)
+                instance = validator_class(**init_kwargs)
                 validators.append(instance)
             except TypeError as e:
                 raise ValueError(

@@ -8,7 +8,7 @@ from ...models.base import SheetClassification
 from ...models.base_dataset_schemas import BaseDatasetSchema
 from ..base import (
     BaseValidator,
-    MissingComponents,
+    MissingComponentsError,
     SeverityLevel,
     ValidationResult,
     ValidatorResponse,
@@ -96,7 +96,7 @@ class CrossSheetIdCheck(BaseValidator):
             )
 
             if result is not None:
-                raise MissingComponents([result])
+                raise MissingComponentsError([result])
 
             if len(data_loaded_sheets[self.master_sheet].data) < 1 and not self.is_in:
                 # empty master sheet (most likely a cleaning log) so dont proceed further
@@ -141,7 +141,7 @@ class CrossSheetIdCheck(BaseValidator):
                 )
                 results.extend(result)
                 if child_data_id_columns is None or master_id_columns is None:
-                    raise MissingComponents(results)
+                    raise MissingComponentsError(results)
 
                 # filter id column. should only actually filter anything if the sheet
                 # is a cleaning log sheet as it contains ids from multiple

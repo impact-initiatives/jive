@@ -11,7 +11,7 @@ from ...loaders.base_excel_loader import ExcelLoaderData
 from ...utils.yaml_loader import load_file
 from ...validators.base import (
     BaseValidator,
-    MissingComponents,
+    MissingComponentsError,
     SeverityLevel,
     ValidationResult,
     ValidatorResponse,
@@ -160,7 +160,7 @@ class JMMIColumnNameCheck(BaseValidator):
             )
 
             if result is not None:
-                raise MissingComponents([result])
+                raise MissingComponentsError([result])
 
             clean_data_sheet_columns = data_loaded_sheets[
                 self.clean_data_sheet

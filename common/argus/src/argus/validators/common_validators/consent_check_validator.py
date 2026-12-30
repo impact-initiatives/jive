@@ -6,7 +6,7 @@ from ...loaders.base_excel_loader import ExcelLoaderData
 from ...models.base_dataset_schemas import BaseDatasetSchema
 from ..base import (
     BaseValidator,
-    MissingComponents,
+    MissingComponentsError,
     SeverityLevel,
     ValidationResult,
     ValidatorResponse,
@@ -82,28 +82,28 @@ class ConsentCheck(BaseValidator):
             )
 
             if result is not None:
-                raise MissingComponents([result])
+                raise MissingComponentsError([result])
 
             result, data_loaded_columns = get_data_loaded_columns(
                 data={self.schema_consent_column: data_loaded_sheets[self.raw_data_sheet]},
             )
 
             if result is not None:
-                raise MissingComponents([result])
+                raise MissingComponentsError([result])
 
             result, schema_loaded_sheets = get_schema_loaded_sheets(
                 schema=self.schema, sheet_names=[self.raw_data_sheet]
             )
 
             if result is not None:
-                raise MissingComponents([result])
+                raise MissingComponentsError([result])
 
             schema_consent_column_result = get_schema_loaded_column(
                 schema_loaded_sheets[self.raw_data_sheet],
                 data_loaded_columns[self.schema_consent_column].schema_column_name,
             )
             if isinstance(schema_consent_column_result, ValidationResult):
-                raise MissingComponents([schema_consent_column_result])
+                raise MissingComponentsError([schema_consent_column_result])
             schema_consent_column = schema_consent_column_result
 
             consent_values_result = get_schema_process_value(
@@ -112,7 +112,7 @@ class ConsentCheck(BaseValidator):
                 schema_consent_column,
             )
             if isinstance(consent_values_result, ValidationResult):
-                raise MissingComponents([consent_values_result])
+                raise MissingComponentsError([consent_values_result])
             consent_values = consent_values_result
 
             result, data_sheet_ids = get_data_sheet_ids(
@@ -124,7 +124,7 @@ class ConsentCheck(BaseValidator):
             )
 
             if result:
-                raise MissingComponents(result)
+                raise MissingComponentsError(result)
 
             raw_data_id_column = data_sheet_ids[self.raw_data_sheet][0]
             clean_data_id_column = data_sheet_ids[self.clean_data_sheet][0]

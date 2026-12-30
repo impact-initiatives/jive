@@ -71,7 +71,7 @@ class ValidatorResponse:
     # could add importance
 
 
-class MissingComponents(Exception):
+class MissingComponentsError(Exception):
     def __init__(self, details: list[ValidationResult]):
         self.details: list[ValidationResult] = details
 
@@ -97,7 +97,7 @@ class BaseValidator(ABC):
         try:
             yield response
             response.result = ValidatorResult.RUN_SUCCESSFULLY
-        except MissingComponents as exc:
+        except MissingComponentsError as exc:
             response.details.extend(exc.details)
             response.result = ValidatorResult.MISSING_COMPONENTS
 

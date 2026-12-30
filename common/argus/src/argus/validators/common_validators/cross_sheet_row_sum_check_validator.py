@@ -5,7 +5,7 @@ from ...loaders.base_excel_loader import ExcelLoaderData
 from ...models.base_dataset_schemas import BaseDatasetSchema
 from ..base import (
     BaseValidator,
-    MissingComponents,
+    MissingComponentsError,
     SeverityLevel,
     ValidationResult,
     ValidatorResponse,
@@ -94,7 +94,7 @@ class CrossSheetRowSumCheck(BaseValidator):
                 data=data, sheet_names=sheets_to_load, check_data=False
             )
             if result is not None:
-                raise MissingComponents([result])
+                raise MissingComponentsError([result])
 
             # if this is a child sheet then just using the deletion log count will
             #  be inaccurate as  one deletion record could link to several child records.
@@ -102,7 +102,7 @@ class CrossSheetRowSumCheck(BaseValidator):
             # number of child records deleted.
             master_schema_sheet_result = get_schema_loaded_sheet(self.schema, self.master_sheet)
             if isinstance(master_schema_sheet_result, ValidationResult):
-                raise MissingComponents([master_schema_sheet_result])
+                raise MissingComponentsError([master_schema_sheet_result])
             master_schema_sheet = master_schema_sheet_result
 
             if master_schema_sheet is not None and (
@@ -124,7 +124,7 @@ class CrossSheetRowSumCheck(BaseValidator):
                         loaded_sheet=data_loaded_sheets[self.master_deletion_log],
                     )
                     if isinstance(found_data_sheet_ids, ValidationResult):
-                        raise MissingComponents([found_data_sheet_ids])
+                        raise MissingComponentsError([found_data_sheet_ids])
 
                     data_sheet_ids = found_data_sheet_ids[0]
 

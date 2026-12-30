@@ -8,7 +8,7 @@ from ...loaders.base_excel_loader import ExcelLoaderData
 from ...models.base_dataset_schemas import BaseDatasetSchema
 from ..base import (
     BaseValidator,
-    MissingComponents,
+    MissingComponentsError,
     SeverityLevel,
     ValidationResult,
     ValidatorResponse,
@@ -69,11 +69,11 @@ class NaNDataCheck(BaseValidator):
             )
 
             if result is not None:
-                raise MissingComponents([result])
+                raise MissingComponentsError([result])
 
             result, sheet_ids = get_data_sheet_ids(self.schema, data_loaded_sheets)
             if result:
-                raise MissingComponents(result)
+                raise MissingComponentsError(result)
 
             sheet_ids_data_columns = [
                 data_column.data_column_name

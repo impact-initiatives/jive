@@ -8,7 +8,7 @@ from ...loaders.base_excel_loader import ExcelLoaderData
 from ...models.base_dataset_schemas import BaseDatasetSchema
 from ..base import (
     BaseValidator,
-    MissingComponents,
+    MissingComponentsError,
     SeverityLevel,
     ValidationResult,
     ValidatorResponse,
@@ -120,7 +120,7 @@ class SkipLogicCheck(BaseValidator):
             )
 
             if result is not None:
-                raise MissingComponents([result])
+                raise MissingComponentsError([result])
 
             result, data_loaded_columns = get_data_loaded_columns(
                 data={
@@ -131,7 +131,7 @@ class SkipLogicCheck(BaseValidator):
             )
 
             if result is not None:
-                raise MissingComponents([result])
+                raise MissingComponentsError([result])
 
             filtered_loaded_sheets = filter_loaded_sheets(check_sheets, data_loaded_sheets)
             result, data_id_columns = get_data_sheet_ids(
@@ -139,7 +139,7 @@ class SkipLogicCheck(BaseValidator):
             )
 
             if result:
-                raise MissingComponents(result)
+                raise MissingComponentsError(result)
 
             # filter survey sheet to get columns with skip logic
             survey_relevant_columns_df = (

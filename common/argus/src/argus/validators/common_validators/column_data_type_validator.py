@@ -7,7 +7,7 @@ from ...loaders.base_excel_loader import ExcelLoaderData
 from ...models.base_dataset_schemas import BaseDatasetSchema
 from ..base import (
     BaseValidator,
-    MissingComponents,
+    MissingComponentsError,
     SeverityLevel,
     ValidationResult,
     ValidatorResponse,
@@ -93,7 +93,7 @@ class DataTypeCheck(BaseValidator):
             )
 
             if result is not None:
-                raise MissingComponents([result])
+                raise MissingComponentsError([result])
 
             result, data_loaded_columns = get_data_loaded_columns(
                 data={
@@ -103,14 +103,14 @@ class DataTypeCheck(BaseValidator):
             )
 
             if result is not None:
-                raise MissingComponents([result])
+                raise MissingComponentsError([result])
 
             result, schema_loaded_sheets = get_schema_loaded_sheets(
                 schema=self.schema, sheet_names=[self.survey_sheet]
             )
 
             if result is not None:
-                raise MissingComponents([result])
+                raise MissingComponentsError([result])
 
             result, schema_loaded_columns = get_schema_loaded_columns(
                 data={
@@ -120,7 +120,7 @@ class DataTypeCheck(BaseValidator):
             )
 
             if result is not None:
-                raise MissingComponents([result])
+                raise MissingComponentsError([result])
 
             result, schema_process_values = get_schema_process_values(
                 data={
@@ -136,13 +136,13 @@ class DataTypeCheck(BaseValidator):
             )
 
             if result:
-                raise MissingComponents(result)
+                raise MissingComponentsError(result)
 
             search_items = {key: data_loaded_sheets[key] for key in self.check_sheets}
             result, data_id_columns = get_data_sheet_ids(schema=self.schema, data=search_items)
 
             if result:
-                raise MissingComponents(result)
+                raise MissingComponentsError(result)
 
             # get the columns that need checking
             numeric_columns = (

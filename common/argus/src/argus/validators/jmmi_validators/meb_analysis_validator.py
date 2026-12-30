@@ -6,7 +6,7 @@ import polars as pl
 from ...loaders.base_excel_loader import ExcelLoaderData
 from ...validators.base import (
     BaseValidator,
-    MissingComponents,
+    MissingComponentsError,
     SeverityLevel,
     ValidationResult,
     ValidatorResponse,
@@ -85,7 +85,7 @@ class JMMIMebAnalysisCheck(BaseValidator):
             )
 
             if result is not None:
-                raise MissingComponents([result])
+                raise MissingComponentsError([result])
 
             # C003: in the MEB tab there are at least 2 columns ending in
             # "_local_currency" and "usd_xrate_official"
