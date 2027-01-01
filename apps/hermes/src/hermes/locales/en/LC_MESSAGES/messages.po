@@ -152,7 +152,7 @@ msgid "results.result_no_details"
 msgstr "This result has no further details."
 
 msgid "results.download"
-msgstr "Download filtered results (Excel)"
+msgstr "Download results (Excel)"
 
 
 

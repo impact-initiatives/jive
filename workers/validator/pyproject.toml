@@ -8,12 +8,11 @@ dependencies = [
     "polars>=1.44.2",
     "pydantic>=2.13.4",
     "tenacity>=9.1.4",
-    "xlsxwriter>=3.2.9",
     "httpx2>=2.13.1",
     "argus",
     "jira",
     "jive_logging",
-    "worker_base"
+    "worker_base",
 ]
 
 [dependency-groups]

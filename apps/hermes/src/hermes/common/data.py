@@ -1,16 +1,20 @@
 import io
+import uuid
 from collections.abc import Generator
-from typing import Any, NamedTuple
+from typing import NamedTuple
 
 import polars as pl
 import streamlit as st
 from argus.orchestrator.output_models import PipelineResponse
 from argus.orchestrator.validation_pipeline import ValidationPipeline
+from argus.reports.excel import (
+    build_result_frame,
+    get_validator_items,
+)
 from argus.validators.base import SeverityLevel, ValidationResult, ValidatorResponse
 
 from hermes.common.severity import (
     ACTIONABLE_ISSUES,
-    RESULT_BUCKETS,
     SEVERITY_ORDER,
     build_severity_badge,
     sort_severities,
@@ -28,6 +32,7 @@ class ValidationData(NamedTuple):
     validators_frame: pl.DataFrame
     #: (validator position in the response, index within that validator's details), dataframe
     item_frames: dict[tuple[int, int], pl.DataFrame | None]
+    run_id: str
 
 
 VALIDATOR_SCHEMA = {
@@ -40,15 +45,6 @@ VALIDATOR_SCHEMA = {
 }
 
 SESSION_KEY = "validation_results"
-
-
-def get_validator_items(
-    response: PipelineResponse,
-) -> Generator[tuple[SeverityLevel, ValidatorResponse]]:
-    """get ``(severity, validator)`` for every validator, in severity order."""
-    for severity, attribute in RESULT_BUCKETS:
-        for validator in getattr(response, attribute):
-            yield severity, validator
 
 
 def build_validator_response_summary(response: PipelineResponse) -> pl.DataFrame:
@@ -83,52 +79,6 @@ def build_validator_response_summary(response: PipelineResponse) -> pl.DataFrame
     )
 
 
-def _expand_details(details: dict[str, Any] | None) -> dict[str, list[str]]:
-    """Turn one item's details dict into columns for a detail dataframe
-
-    Non-empty list values expand to one row per element (a column of
-    row-level findings); everything else — scalars, None, and empty
-    lists — becomes a single cell holding its string representation.
-    Columns may therefore have different lengths, which _pad_columns
-    evens out afterwards.
-    """
-    columns: dict[str, list[str]] = {}
-    if not details:
-        return columns
-    for key, value in details.items():
-        if isinstance(value, list) and value:
-            columns[key] = [str(element) if element is not None else "" for element in value]
-        else:
-            columns[key] = [str(value)]
-    return columns
-
-
-def _pad_columns(columns: dict[str, list[str]]) -> dict[str, list[str]]:
-    """Pad all columns to the same height so they can form a DataFrame.
-    Having different heights is unlikely given how argus works but just here for saftey"""
-    height = max(len(values) for values in columns.values())
-    return {key: values + [""] * (height - len(values)) for key, values in columns.items()}
-
-
-def _drop_empty_columns(frame: pl.DataFrame) -> pl.DataFrame:
-    """Drop columns whose every value is null or blank."""
-    keep = [
-        name
-        for name in frame.columns
-        if frame[name].null_count() + frame[name].eq("").sum() != frame.height
-    ]
-    return frame.select(keep) if keep else frame
-
-
-def build_result_frame(item: ValidationResult) -> pl.DataFrame | None:
-    """Expand one ValidationResult's details into a detail dataframe (or None)."""
-    columns = _expand_details(item.details)
-    if not columns:
-        return None
-    frame = pl.DataFrame(_pad_columns(columns)).with_columns(pl.all().cast(pl.String))
-    return _drop_empty_columns(frame)
-
-
 @st.cache_data(show_spinner=False)
 def run_pipeline(
     file_bytes: bytes, file_name: str, programme_type: str, output_type: str, locale: str
@@ -144,7 +94,12 @@ def run_pipeline(
     for validator_index, (_severity, validator) in enumerate(get_validator_items(response)):
         for result_index, result in enumerate(validator.details):
             item_frames[(validator_index, result_index)] = build_result_frame(result)
-    return ValidationData(response, build_validator_response_summary(response), item_frames)
+    return ValidationData(
+        response,
+        build_validator_response_summary(response),
+        item_frames,
+        run_id=uuid.uuid4().hex,
+    )
 
 
 def get_validator_index(data: ValidationData, validator: ValidatorResponse) -> int | None:

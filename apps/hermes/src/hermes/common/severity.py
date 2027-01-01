@@ -2,18 +2,11 @@
 from collections.abc import Iterable
 
 import streamlit as st
+from argus.reports.excel import SEVERITY_ORDER
 from argus.validators.base import SeverityLevel, ValidatorResult
 
 from hermes.i18n import localise
 
-SEVERITY_ORDER: list[SeverityLevel] = [
-    SeverityLevel.ADMIN_ERROR,
-    SeverityLevel.ERROR,
-    SeverityLevel.WARNING,
-    SeverityLevel.INFO,
-    SeverityLevel.ADMIN_INFO,
-    SeverityLevel.PASSED,
-]
 # severitites to display on the summary page
 ACTIONABLE_ISSUES: list[SeverityLevel] = [
     SeverityLevel.ADMIN_ERROR,
@@ -49,14 +42,6 @@ VALIDATOR_CRITICAL_ISSUES: list[ValidatorResult] = [
 
 VALIDATOR_CRITICAL_ISSUES_HIDE_SUMMARY: list[ValidatorResult] = [ValidatorResult.ORCHESTRATOR_ERROR]
 
-RESULT_BUCKETS: list[tuple[SeverityLevel, str]] = [
-    (SeverityLevel.ADMIN_ERROR, "admin_errors"),
-    (SeverityLevel.ERROR, "errors"),
-    (SeverityLevel.WARNING, "warnings"),
-    (SeverityLevel.INFO, "info"),
-    (SeverityLevel.ADMIN_INFO, "admin_info"),
-    (SeverityLevel.PASSED, "passed"),
-]
 
 # severtiy descriptions
 SEVERITY_HELP: dict[SeverityLevel, str] = {

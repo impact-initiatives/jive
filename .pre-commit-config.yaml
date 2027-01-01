@@ -60,7 +60,6 @@ repos:
     - id: check-added-large-files
       args: [--maxkb=1000]
     - id: check-shebang-scripts-are-executable
-    - id: check-symlinks
     - id: end-of-file-fixer
     - id: trailing-whitespace
     - id: mixed-line-ending
@@ -174,3 +173,18 @@ repos:
       args: ["--locked", "--directory", "workers/validator"]
       always_run: false
       files: ^workers/validator/(pyproject\.toml|uv\.toml|uv\.lock)$
+
+- repo: local
+  hooks:
+    - id: update-translations-hermes
+      name: update translations (hermes)
+      entry: bash apps/hermes/src/hermes/locales/update_files.sh
+      language: system
+      files: ^apps/hermes/src/hermes/locales/.*\.po$
+      pass_filenames: false
+    - id: update-translations-argus
+      name: update translations (argus)
+      entry: bash common/argus/src/argus/locales/update_files.sh
+      language: system
+      files: ^common/argus/src/argus/locales/.*\.po$
+      pass_filenames: false

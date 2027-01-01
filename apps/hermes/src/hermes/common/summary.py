@@ -7,12 +7,11 @@ from zoneinfo import ZoneInfo
 import polars as pl
 import streamlit as st
 from argus.orchestrator.output_models import PipelineResponse
+from argus.reports.excel import collect_critical_issues
 from argus.validators.base import SeverityLevel, ValidatorResult
 
 from hermes.common.data import (
     ValidationData,
-    get_validator_items,
-    get_validator_messages,
     render_message_groups,
     severity_message_groups,
 )
@@ -21,11 +20,9 @@ from hermes.common.severity import (
     ACTIONABLE_ISSUES,
     SEVERITY_HELP,
     SEVERITY_ICON,
-    SEVERITY_ORDER,
     SEVERITY_TINT,
     SEVERITY_TINT_KEY,
     VALIDATOR_CRITICAL_ISSUES,
-    VALIDATOR_CRITICAL_ISSUES_HIDE_SUMMARY,
     build_severity_badge,
     sort_severities,
 )
@@ -60,50 +57,22 @@ class CriticalIssues:
 
 
 def render_critical_issues(results: PipelineResponse) -> CriticalIssuesType:
-    """Builds one card per rule where the rule result is reported as
-    a an entry VALIDATOR_CRITICAL_FAILURES
+    critical_validator_responses = collect_critical_issues(results)
 
-    If a rule is run multiple times and reports critical failures
-    the messages are consolidated.
+    return_type = CriticalIssuesType.NONE
+    if any(
+        r == ValidatorResult.ORCHESTRATOR_ERROR
+        for i in critical_validator_responses
+        for r in i.results
+    ):
+        return_type = CriticalIssuesType.ORCHESTRATOR_ERROR
+    elif critical_validator_responses:
+        return_type = CriticalIssuesType.VALIDATOR_ERROR
 
-    """
-
-    # turn results into a dict of rules, results and messages
-    critical_validator_responses: dict[str, CriticalIssues] = {}
-    return_type: CriticalIssuesType = CriticalIssuesType.NONE
-    validator_items = get_validator_items(results)
-    for severity, validator in validator_items:
-        if validator.result not in VALIDATOR_CRITICAL_ISSUES:
-            continue
-        elif validator.result in VALIDATOR_CRITICAL_ISSUES_HIDE_SUMMARY:
-            return_type = CriticalIssuesType.ORCHESTRATOR_ERROR
-        elif validator.result in VALIDATOR_CRITICAL_ISSUES:
-            return_type = CriticalIssuesType.VALIDATOR_ERROR
-
-        entry = critical_validator_responses.setdefault(validator.name, CriticalIssues())
-        if severity not in entry.severities:
-            entry.severities.append(severity)
-        result_name = validator.result
-        if result_name not in entry.results:
-            entry.results.append(result_name)
-        for message in get_validator_messages(
-            validator, [SeverityLevel.ADMIN_ERROR, SeverityLevel.ERROR]
-        ):
-            if message not in entry.messages:
-                entry.messages.append(message)
-
-    # only display the section if there are issues
     if not critical_validator_responses:
         return return_type
 
     # sort the responses
-    critical_validator_responses_sorted = sorted(
-        critical_validator_responses.items(),
-        key=lambda keyvals: (
-            min(SEVERITY_ORDER.index(severity) for severity in keyvals[1].severities),
-            -len(keyvals[1].messages),
-        ),
-    )
 
     with st.container(border=True, key="container-critical"):
         title_col, help_col = st.columns([8, 2], vertical_alignment="center")
@@ -118,24 +87,20 @@ def render_critical_issues(results: PipelineResponse) -> CriticalIssuesType:
             _ = st.markdown(f"**⚠️ {localise(CRITICAL_MESSAGE_KEY[return_type])}**")
 
         _ = st.markdown(
-            f"{
-                localise(
-                    'summary.critical_description', count=len(critical_validator_responses_sorted)
-                )
-            }"
+            f"{localise('summary.critical_description', count=len(critical_validator_responses))}"
         )
 
         # build the cards
-        for rule_name, entry in critical_validator_responses_sorted:
-            icons = " · ".join(build_severity_badge(severity) for severity in entry.severities)
-            heading = f"{icons} **{rule_name}**"
+        for issue in critical_validator_responses:
+            icons = " · ".join(build_severity_badge(severity) for severity in issue.severities)
+            heading = f"{icons} **{issue.rule}**"
             render_summary_card(
                 heading,
-                rule_name,
-                f"failure_details_{rule_name}",
-                [(entry.severities[0], entry.messages)] if entry.messages else [],
+                issue.rule,
+                f"failure_details_{issue.rule}",
+                [(issue.severities[0], issue.messages)] if issue.messages else [],
                 f"{localise('summary.validator_no_messages')}",
-                entry.results,
+                issue.results,
             )
     return return_type
 

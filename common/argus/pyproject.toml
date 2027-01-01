@@ -12,6 +12,7 @@ dependencies = [
     "rapidfuzz>=3.14.6",
     "jive_logging",
     "jive_i18n",
+    "xlsxwriter>=3.3.8",
 ]
 
 [tool.uv.sources]

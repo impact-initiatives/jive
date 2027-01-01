@@ -4,7 +4,7 @@ from typing import Any
 
 import polars as pl
 import streamlit as st
-import xlsxwriter
+from argus.reports.excel import build_readme_text, export_response_to_excel
 from argus.validators.base import SeverityLevel, ValidationResult, ValidatorResponse
 
 from hermes.common.data import (
@@ -15,8 +15,10 @@ from hermes.common.data import (
 )
 from hermes.common.docs import render_rule_help
 from hermes.common.severity import SEVERITY_ORDER, build_severity_badge, build_severity_list
-from hermes.config import FOCUS_RULE_KEY, FOCUS_SEVERITY_KEY
+from hermes.config import FOCUS_RULE_KEY, FOCUS_SEVERITY_KEY, get_settings
 from hermes.i18n import localise
+
+settings = get_settings()
 
 _ = st.title(f"{localise('results.title')}")
 
@@ -276,75 +278,20 @@ for (
                     )
 
 #  export results
-
-if visible_validator_responses:
-    excel_buffer = io.BytesIO()
-    workbook = xlsxwriter.Workbook(excel_buffer, {"in_memory": True})
-
-    used_sheet_names: set[str] = set()
-
-    def _unique_sheet_name(validator_name: str) -> str:
-        """Excel sheet names: max 31 chars, no []:*?/\\ characters, must be unique."""
-        cleaned = re.sub(r"[\[\]:*?/\\]", "_", validator_name)[:31] or "Sheet"
-        base, suffix = cleaned, 0
-        while cleaned.lower() in used_sheet_names:
-            suffix += 1
-            tag = f"~{suffix}"
-            cleaned = f"{base[: 31 - len(tag)]}{tag}"
-        used_sheet_names.add(cleaned.lower())
-        return cleaned
-
-    for (
-        validator_index,
-        validator_response,
-        filtered_validator_response_groups,
-    ) in visible_validator_responses:
-        validator_frames: list[pl.DataFrame] = []
-
-        if not any(results for _severity, results in filtered_validator_response_groups):
-            validator_frames.append(
-                pl.DataFrame(
-                    {
-                        # "rule": [validator.name],
-                        "severity": [filtered_validator_response_groups[0][0]],
-                    }
-                )
-            )
-        else:
-            for severity, results in filtered_validator_response_groups:
-                for result in results:
-                    identity = pl.DataFrame(
-                        {
-                            # "rule": [validator.name],
-                            "severity": [severity],
-                        }
-                    ).with_columns(
-                        pl.lit(result.message).alias("message"),
-                        pl.lit(result.sheet_name or "").alias("sheet_name"),
-                        pl.lit(result.column_name or "").alias("column_name"),
-                    )
-                    result_details_df = get_item_frame(
-                        validation_data, validator_response, result, validator_index
-                    )
-                    validator_frames.append(
-                        identity.join(result_details_df, how="cross")
-                        if result_details_df is not None
-                        else identity
-                    )
-
-        validator_frame = pl.concat(validator_frames, how="diagonal")
-        _ = validator_frame.write_excel(
-            workbook,
-            worksheet=_unique_sheet_name(validator_response.name),
-            autofilter=True,
-            freeze_panes=(1, 0),
-        )
-
-    workbook.close()
-    _ = excel_buffer.seek(0)
-    _ = st.download_button(
-        f"{localise('results.download')}",
-        data=excel_buffer.getvalue(),
-        file_name="hermes_validation_results.xlsx",
-        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+if st.session_state.get("excel_run_id") != validation_data.run_id:
+    buffer = io.BytesIO()
+    export_response_to_excel(
+        validation_data.response,
+        buffer,
+        readme_text=build_readme_text(validation_data.response, version=settings.jive_version),
     )
+    st.session_state["excel_run_id"] = validation_data.run_id
+    st.session_state["excel_bytes"] = buffer.getvalue()
+
+excel_bytes: bytes = st.session_state["excel_bytes"]
+_ = st.download_button(
+    f"{localise('results.download')}",
+    data=excel_bytes,
+    file_name="hermes_validation_results.xlsx",
+    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+)

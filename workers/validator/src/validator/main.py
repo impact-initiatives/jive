@@ -3,6 +3,7 @@ import time
 from pathlib import Path
 from typing import override
 
+from argus.reports.excel import build_readme_text, export_response_to_excel
 from azure.storage.queue import QueueMessage
 from jira.models import IssueAttachment
 from jira.proforma_parser import ProformaParser
@@ -11,7 +12,6 @@ from worker_base.dataset_utils import download_dataset
 from worker_base.models import JiraSubmissionPayload
 
 from .config import get_settings
-from .excel_exporter import export_response_to_excel
 from .logs import get_logger
 from .worker_utils import (
     check_idempotency,
@@ -78,7 +78,14 @@ class Validator(BaseWorker):
                     excel_report_path = (
                         tmp_path / f"JIVE_Validation_Report_{payload.issue_key}.xlsx"
                     )
-                    export_response_to_excel(response, excel_report_path)
+                    export_response_to_excel(
+                        response,
+                        excel_report_path,
+                        readme_text=build_readme_text(
+                            response, output_path=excel_report_path, version=settings.jive_version
+                        ),
+                        max_detail_rows=settings.max_excel_errors,
+                    )
 
                     publish_results(
                         self.jira_client,
