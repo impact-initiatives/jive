@@ -7,15 +7,14 @@ import polars as pl
 import streamlit as st
 from argus.orchestrator.output_models import PipelineResponse
 from argus.orchestrator.validation_pipeline import ValidationPipeline
+from argus.reports.constants import ACTIONABLE_SEVERITY, SEVERITY_ORDER
 from argus.reports.excel import (
     build_result_frame,
     get_validator_items,
 )
-from argus.reports.severity import ACTIONABLE_SEVERITY
 from argus.validators.base import SeverityLevel, ValidationResult, ValidatorResponse
 
 from hermes.common.severity import (
-    SEVERITY_ORDER,
     build_severity_badge,
     sort_severities,
 )

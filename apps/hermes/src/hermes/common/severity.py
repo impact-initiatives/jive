@@ -2,7 +2,7 @@
 from collections.abc import Iterable
 
 import streamlit as st
-from argus.reports.severity import SEVERITY_ICON, SEVERITY_ORDER
+from argus.reports.constants import SEVERITY_ICON, SEVERITY_ORDER
 from argus.validators.base import SeverityLevel, ValidatorResult
 
 from hermes.i18n import localise

@@ -7,8 +7,8 @@ from zoneinfo import ZoneInfo
 import polars as pl
 import streamlit as st
 from argus.orchestrator.output_models import PipelineResponse
+from argus.reports.constants import ACTIONABLE_SEVERITY
 from argus.reports.excel import collect_critical_issues
-from argus.reports.severity import ACTIONABLE_SEVERITY
 from argus.validators.base import SeverityLevel, ValidatorResult
 
 from hermes.common.data import (

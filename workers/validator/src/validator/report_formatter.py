@@ -1,7 +1,7 @@
 from typing import Any
 
 from argus.orchestrator.output_models import PipelineResponse
-from argus.reports.severity import ACTIONABLE_SEVERITY, SEVERITY_DISPLAY
+from argus.reports.constants import ACTIONABLE_SEVERITY, SEVERITY_DISPLAY
 from argus.validators.base import SeverityLevel, ValidatorResponse
 
 from .config import get_settings

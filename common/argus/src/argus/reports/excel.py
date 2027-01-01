@@ -24,7 +24,7 @@ import polars as pl
 import xlsxwriter
 
 from argus.orchestrator.output_models import PipelineResponse
-from argus.reports.severity import (
+from argus.reports.constants import (
     CRITICAL_RESULTS,
     CRITICAL_SEVERITIES,
     RESULT_BUCKETS,
