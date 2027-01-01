@@ -1,8 +1,8 @@
 from typing import Any
 
 from argus.orchestrator.output_models import PipelineResponse
-from argus.validators.base import ValidatorResponse
-from pydantic import Json
+from argus.reports.severity import ACTIONABLE_SEVERITY, SEVERITY_DISPLAY
+from argus.validators.base import SeverityLevel, ValidatorResponse
 
 from .config import get_settings
 
@@ -139,37 +139,31 @@ def format_comment_adf(
     )
 
     # 3. Validation Summary Table (for actionable issues)
-    actionable_issues: list[tuple[str, str, str, tuple[int, int], int]] = []
+    actionable_issues: list[tuple[str, str, tuple[int, int], int]] = []
 
-    severity_display: dict[str, tuple[str, str, int]] = {
-        "ADMIN": ("Jive Error", "🔥", 0),
-        "ERROR": ("Error", "❌", 1),
-        "WARNING": ("Warning", "⚠️", 2),
-    }
-
-    def _severity_key(severity: Any) -> tuple[str, str, int] | None:
-        """Resolve a severity representation to (label, icon, priority), or None to skip."""
-        name = getattr(severity, "name", str(severity)).upper().rsplit(".", maxsplit=1)[-1]
-        return severity_display.get(name)
+    def _severity_display(severity: SeverityLevel) -> tuple[str, int] | None:
+        """Resolve a severity to (display text, priority), or None to skip it."""
+        if severity not in ACTIONABLE_SEVERITY:
+            return None
+        return SEVERITY_DISPLAY[severity]
 
     def extract_issues(validators: list[ValidatorResponse]):
         if not validators:
             return
         for validator in validators:
-            buckets: dict[str, tuple[str, str, int, int, int]] = {}
+            buckets: dict[str, tuple[str, int, int, int]] = {}
             for result in validator.details or []:
-                resolved = _severity_key(result.severity)
+                resolved = _severity_display(result.severity)
                 if resolved is None:  # e.g. INFO — not part of the actionable summary
                     continue
-                label, icon, priority = resolved
-                entry = buckets.get(label)
+                display, priority = resolved
+                entry = buckets.get(display)
                 if entry is None:
-                    buckets[label] = (label, icon, priority, 1, result.get_details_length())
+                    buckets[display] = (display, priority, 1, result.get_details_length())
                 else:
-                    _, _, prio, failed_checks, issues_found = entry
-                    buckets[label] = (
-                        label,
-                        icon,
+                    _, prio, failed_checks, issues_found = entry
+                    buckets[display] = (
+                        display,
                         prio,
                         failed_checks + 1,
                         issues_found + result.get_details_length(),
@@ -177,7 +171,7 @@ def format_comment_adf(
 
             actionable_issues.extend(
                 [
-                    (validator.name, entry[0], entry[1], (entry[3], entry[4]), entry[2])
+                    (validator.name, entry[0], (entry[2], entry[3]), entry[1])
                     for entry in buckets.values()
                 ]
             )
@@ -186,7 +180,7 @@ def format_comment_adf(
     extract_issues(response.admin_errors)
     extract_issues(response.warnings)
 
-    actionable_issues.sort(key=lambda t: (t[4], t[0]))
+    actionable_issues.sort(key=lambda t: (t[3], t[0]))
 
     if actionable_issues:
         table_rows = [
@@ -257,7 +251,7 @@ def format_comment_adf(
             }
         ]
 
-        for rule, severity, icon, count, _ in actionable_issues:
+        for rule, severity, count, _ in actionable_issues:
             table_rows.append(
                 {
                     "type": "tableRow",
@@ -276,7 +270,7 @@ def format_comment_adf(
                             "content": [
                                 {
                                     "type": "paragraph",
-                                    "content": [{"type": "text", "text": f"{icon} {severity}"}],
+                                    "content": [{"type": "text", "text": f"{severity}"}],
                                 }
                             ],
                         },
@@ -326,7 +320,7 @@ def format_comment_adf(
     # 4. Clear Actionable Portal Next-Steps
 
     # Collect all rules that had at least one error/warning
-    actionable_rule_names = {rule for rule, _, _, _, _ in actionable_issues}
+    actionable_rule_names = {rule for rule, _, _, _ in actionable_issues}
 
     passed_rules = {
         validator.name
@@ -431,63 +425,7 @@ def format_comment_adf(
                 ],
             }
         )
-        documentation_list: Json[list[dict[str, str]]] = []
-        if settings.jive_documentation is not None:
-            jive_docs = settings.jive_documentation.get("jive")
-            if jive_docs is not None:
-                documentation_list.append(jive_docs)
 
-            output_docs = settings.jive_documentation.get(response.metadata.output_type)
-            if output_docs is not None:
-                documentation_list.append(output_docs)
-
-            programme_docs = settings.jive_documentation.get(response.metadata.programme_type)
-            if programme_docs is not None:
-                documentation_list.append(programme_docs)
-
-        if documentation_list:
-            adf_document["content"].append(
-                {
-                    "type": "paragraph",
-                    "content": [
-                        {
-                            "type": "text",
-                            "text": "Validation Resources:",
-                            "marks": [{"type": "strong"}],
-                        }
-                    ],
-                }
-            )
-
-            adf_jive_documentation: dict[str, Any] = {"type": "bulletList", "content": []}
-            for doc in documentation_list:
-                for name, url in doc.items():
-                    _ = adf_jive_documentation["content"].append(
-                        {
-                            "type": "listItem",
-                            "content": [
-                                {
-                                    "type": "paragraph",
-                                    "content": [
-                                        {
-                                            "type": "text",
-                                            "text": f"{name}",
-                                            "marks": [
-                                                {
-                                                    "type": "link",
-                                                    "attrs": {
-                                                        "href": f"{url}",
-                                                        "title": f"{name}",
-                                                    },
-                                                }
-                                            ],
-                                        },
-                                    ],
-                                }
-                            ],
-                        },
-                    )
-            adf_document["content"].append(adf_jive_documentation)
     else:
         adf_document["content"].append(
             {
@@ -543,6 +481,39 @@ def format_comment_adf(
                 },
             ],
         }
+    )
+
+    adf_document["content"].append(
+        {
+            "type": "paragraph",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "Validation Resources:",
+                    "marks": [{"type": "strong"}],
+                }
+            ],
+        },
+        {
+            "type": "bulletList",
+            "content": [
+                {
+                    "type": "listItem",
+                    "content": [
+                        {
+                            "type": "paragraph",
+                            "content": [
+                                {
+                                    "type": "text",
+                                    "text": "[Jive Documentation: ]"
+                                    + f"({settings.jive_documentation})",
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ],
+        },
     )
 
     return adf_document

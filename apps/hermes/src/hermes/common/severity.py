@@ -2,26 +2,14 @@
 from collections.abc import Iterable
 
 import streamlit as st
-from argus.reports.excel import SEVERITY_ORDER
+from argus.reports.severity import SEVERITY_ICON, SEVERITY_ORDER
 from argus.validators.base import SeverityLevel, ValidatorResult
 
 from hermes.i18n import localise
 
 # severitites to display on the summary page
-ACTIONABLE_ISSUES: list[SeverityLevel] = [
-    SeverityLevel.ADMIN_ERROR,
-    SeverityLevel.ERROR,
-    SeverityLevel.WARNING,
-]
-# icons for severities
-SEVERITY_ICON: dict[SeverityLevel, str] = {
-    SeverityLevel.ADMIN_ERROR: "🔥 Admin Error",
-    SeverityLevel.ERROR: "❌ Error",
-    SeverityLevel.WARNING: "⚠️ Warning",
-    SeverityLevel.INFO: "ℹ️ Info",
-    SeverityLevel.ADMIN_INFO: "ℹ️ Admin Info",
-    SeverityLevel.PASSED: "✅ Passed",
-}
+
+
 # badge colour for severities
 SEVERITY_BADGE_COLOR: dict[SeverityLevel, str] = {
     SeverityLevel.ERROR: "red",

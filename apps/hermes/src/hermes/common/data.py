@@ -11,10 +11,10 @@ from argus.reports.excel import (
     build_result_frame,
     get_validator_items,
 )
+from argus.reports.severity import ACTIONABLE_SEVERITY
 from argus.validators.base import SeverityLevel, ValidationResult, ValidatorResponse
 
 from hermes.common.severity import (
-    ACTIONABLE_ISSUES,
     SEVERITY_ORDER,
     build_severity_badge,
     sort_severities,
@@ -184,7 +184,7 @@ def severity_message_groups(
     in SEVERITY_ORDER order; severities without messages are omitted."""
     groups: dict[SeverityLevel, list[str]] = {}
     for severity, validator, result in get_result_items(results):
-        if validator.name != rule_name or severity not in ACTIONABLE_ISSUES:
+        if validator.name != rule_name or severity not in ACTIONABLE_SEVERITY:
             continue
         messages = groups.setdefault(severity, [])
         if result.message and result.message not in messages:

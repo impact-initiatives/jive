@@ -19,9 +19,7 @@ class Settings(BaseSettings):
 
     max_excel_errors: int = Field(alias="MAX_EXCEL_ERRORS", default=50000)
 
-    jive_documentation: dict[str, dict[str, str]] = Field(
-        default_factory=dict, alias="JIVE_DOCUMENTATION"
-    )
+    jive_documentation: str = Field(alias="JIVE_DOCUMENTATION", default="Not specified")
 
     jive_version: str = Field(alias="JIVE_VERSION", default="Not Specified")
 

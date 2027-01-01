@@ -8,6 +8,7 @@ import polars as pl
 import streamlit as st
 from argus.orchestrator.output_models import PipelineResponse
 from argus.reports.excel import collect_critical_issues
+from argus.reports.severity import ACTIONABLE_SEVERITY
 from argus.validators.base import SeverityLevel, ValidatorResult
 
 from hermes.common.data import (
@@ -17,7 +18,6 @@ from hermes.common.data import (
 )
 from hermes.common.docs import render_rule_help
 from hermes.common.severity import (
-    ACTIONABLE_ISSUES,
     SEVERITY_HELP,
     SEVERITY_ICON,
     SEVERITY_TINT,
@@ -162,7 +162,7 @@ def render_summary(data: ValidationData) -> None:
     #  counts grouped by result severity
     frame = data.validators_frame
     actionable_rows = frame.filter(
-        pl.col("severity").is_in([severity.value for severity in ACTIONABLE_ISSUES])
+        pl.col("severity").is_in([severity.value for severity in ACTIONABLE_SEVERITY])
     )
     actionable_rules = set(actionable_rows["rule"].to_list())
     passed_rules = sorted(
@@ -278,7 +278,7 @@ def render_issue_summary(data: pl.DataFrame, results: PipelineResponse) -> None:
 
     # check if there are any issues to display
     actionable_validator_responses = data.filter(
-        pl.col("severity").is_in([severity.value for severity in ACTIONABLE_ISSUES])
+        pl.col("severity").is_in([severity.value for severity in ACTIONABLE_SEVERITY])
     )
     if actionable_validator_responses.height == 0:
         return

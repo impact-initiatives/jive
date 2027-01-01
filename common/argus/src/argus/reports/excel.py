@@ -24,6 +24,13 @@ import polars as pl
 import xlsxwriter
 
 from argus.orchestrator.output_models import PipelineResponse
+from argus.reports.severity import (
+    CRITICAL_RESULTS,
+    CRITICAL_SEVERITIES,
+    RESULT_BUCKETS,
+    SEVERITY_ORDER,
+    SEVERITY_RANK,
+)
 from argus.validators.base import (
     SeverityLevel,
     ValidationResult,
@@ -32,38 +39,6 @@ from argus.validators.base import (
 )
 
 logger = logging.getLogger("argus.reports.excel")
-
-# --------------------------------------------------------------------------- #
-# shared constants
-# --------------------------------------------------------------------------- #
-
-SEVERITY_ORDER: list[SeverityLevel] = [
-    SeverityLevel.ADMIN_ERROR,
-    SeverityLevel.ERROR,
-    SeverityLevel.WARNING,
-    SeverityLevel.INFO,
-    SeverityLevel.ADMIN_INFO,
-    SeverityLevel.PASSED,
-]
-SEVERITY_RANK: dict[str, int] = {
-    severity.value: index for index, severity in enumerate(SEVERITY_ORDER)
-}
-
-RESULT_BUCKETS: list[tuple[SeverityLevel, str]] = [
-    (SeverityLevel.ADMIN_ERROR, "admin_errors"),
-    (SeverityLevel.ERROR, "errors"),
-    (SeverityLevel.WARNING, "warnings"),
-    (SeverityLevel.INFO, "info"),
-    (SeverityLevel.ADMIN_INFO, "admin_info"),
-    (SeverityLevel.PASSED, "passed"),
-]
-
-CRITICAL_RESULTS = [
-    ValidatorResult.ORCHESTRATOR_ERROR,
-    ValidatorResult.VALIDATOR_ERROR,
-    ValidatorResult.MISSING_COMPONENTS,
-]
-CRITICAL_SEVERITIES = [SeverityLevel.ADMIN_ERROR, SeverityLevel.ERROR]
 
 SUMMARY_COLUMNS: dict[str, type[pl.DataType]] = {
     "Severity": pl.String,
@@ -456,6 +431,9 @@ def export_response_to_excel(
                 _unique_sheet_name("Critical Issues", used_sheet_names),
                 _HEADER_FORMAT,
             )
+            sheet = workbook.get_worksheet_by_name("Critical Issues")
+            if sheet is not None:
+                sheet.set_tab_color("#FF4B4B")
 
         _write_table(
             workbook,
