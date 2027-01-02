@@ -13,8 +13,8 @@ SEVERITY_ORDER: list[SeverityLevel] = [
     SeverityLevel.ADMIN_INFO,
     SeverityLevel.PASSED,
 ]
-SEVERITY_RANK: dict[str, int] = {
-    severity.value: index for index, severity in enumerate(SEVERITY_ORDER)
+SEVERITY_RANK: dict[SeverityLevel, int] = {
+    severity: index for index, severity in enumerate(SEVERITY_ORDER)
 }
 # icons for severities
 SEVERITY_ICON: dict[SeverityLevel, str] = {
@@ -26,8 +26,7 @@ SEVERITY_ICON: dict[SeverityLevel, str] = {
     SeverityLevel.PASSED: "✅ Passed",
 }
 SEVERITY_DISPLAY = {
-    severity: (SEVERITY_ICON[severity], SEVERITY_RANK[severity.value])
-    for severity in SEVERITY_ORDER
+    severity: (SEVERITY_ICON[severity], SEVERITY_RANK[severity]) for severity in SEVERITY_ORDER
 }
 RESULT_BUCKETS: list[tuple[SeverityLevel, str]] = [
     (SeverityLevel.ADMIN_ERROR, "admin_errors"),

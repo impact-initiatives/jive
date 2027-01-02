@@ -27,15 +27,15 @@ def clear_search() -> None:
     st.session_state["rules_search_filter"] = ""
 
 
-search_col, clear_col = st.columns([5, 1], vertical_alignment="bottom")
-with search_col:
+search_column, clear_column = st.columns([5, 1], vertical_alignment="bottom")
+with search_column:
     search_text = st.text_input(
         localise("rules.search"),
         placeholder=localise("rules.search.placeholder"),
         key="rules_search_filter",
         persist_state="session",
     )
-with clear_col:
+with clear_column:
     st.button(
         localise("rules.search.clear"),
         on_click=clear_search,

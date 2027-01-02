@@ -4,6 +4,7 @@ from typing import Any
 
 import polars as pl
 import streamlit as st
+from argus.reports.constants import ACTIONABLE_SEVERITY, SEVERITY_ORDER, SEVERITY_RANK
 from argus.reports.excel import build_readme_text, export_response_to_excel
 from argus.validators.base import SeverityLevel, ValidationResult, ValidatorResponse
 
@@ -14,55 +15,14 @@ from hermes.common.data import (
     load_session_results,
 )
 from hermes.common.docs import render_rule_help
-from hermes.common.severity import SEVERITY_ORDER, build_severity_badge, build_severity_list
+from hermes.common.severity import build_severity_badge, build_severity_list
 from hermes.config import FOCUS_RULE_KEY, FOCUS_SEVERITY_KEY, get_settings
 from hermes.i18n import localise
 
 settings = get_settings()
+FILTER_WIDGET_KEYS = ("severity_filter", "rules_filter", "search_filter")
 
 _ = st.title(f"{localise('results.title')}")
-
-validation_data: ValidationData | None = load_session_results()
-if validation_data is None:
-    _ = st.info(f"{localise('results.no_validation')}")
-    st.stop()
-
-# --- findings: one per validator, results grouped by their own severity
-
-validator_responses = list(get_validator_items(validation_data.response))
-if not validator_responses:
-    _ = st.success(f"{localise('results.no_results')}")
-    st.stop()
-
-total_rows = sum(
-    result.get_details_length()
-    for _, validator in validator_responses
-    for result in validator.details
-)
-_ = st.caption(
-    f"{
-        localise('results.summary', count_responses=len(validator_responses), total_rows=total_rows)
-    }"
-)
-
-#  page filters
-
-present_severities = {
-    result.severity for _, validator in validator_responses for result in validator.details
-} | {bucket for bucket, validator in validator_responses if not validator.details}
-rule_options = sorted({validator.name for _bucket, validator in validator_responses})
-severity_rank = {
-    severity: index
-    for index, severity in enumerate(SEVERITY_ORDER)
-    if severity in present_severities
-}
-
-# default severities for filtering
-default_severity = [
-    severity for severity in severity_rank if severity not in ("passed", "admin_info", "info")
-]
-
-FILTER_WIDGET_KEYS = ("severity_filter", "rules_filter", "search_filter")
 
 
 def _filter_default(key: str, fallback) -> dict[str, Any]:
@@ -70,59 +30,8 @@ def _filter_default(key: str, fallback) -> dict[str, Any]:
     return {} if key in st.session_state else {"default": fallback}
 
 
-# gets saved filters to maintain filters when chaning pages
-for widget_key in FILTER_WIDGET_KEYS:
-    saved_key = f"{widget_key}_saved"
-    if widget_key not in st.session_state and saved_key in st.session_state:
-        st.session_state[widget_key] = st.session_state[saved_key]
-
-
-# rule selected from summary page
-pending_rule = st.session_state.pop(FOCUS_RULE_KEY, None)
-if pending_rule is not None and pending_rule in rule_options:
-    st.session_state["rules_filter"] = [pending_rule]
-    st.session_state["severity_filter"] = default_severity
-
-pending_severity = st.session_state.pop(FOCUS_SEVERITY_KEY, None)
-if pending_severity is not None and pending_severity in severity_rank:
-    st.session_state["severity_filter"] = [pending_severity]
-    st.session_state["rules_filter"] = []
-
-
-# page filters
-with st.container(horizontal=True, horizontal_alignment="right"):
-    filter_col, help_col = st.columns([8, 2], vertical_alignment="bottom")
-    with filter_col:
-        severities = st.multiselect(
-            f"{localise('results.severity_filter')}",
-            options=list(severity_rank),
-            key="severity_filter",
-            args=("severity_filter",),
-            persist_state="session",
-            **_filter_default("severity_filter", default_severity),
-        )
-    with help_col, st.popover(f"ℹ️ {localise('results.severity_filter.info')}"):
-        build_severity_list(heading=False)
-
-rules = st.multiselect(
-    f"{localise('results.rule_filter')}",
-    options=rule_options,
-    key="rules_filter",
-    args=("rules_filter",),
-    persist_state="session",
-    **_filter_default("rules_filter", []),
-)
-search = st.text_input(
-    f"{localise('results.search_filter')}",
-    placeholder="e.g. column name…",
-    key="search_filter",
-    args=("search_filter",),
-    persist_state="session",
-)
-
-filtered_severities = set(severities)
-filtered_rules = set(rules) if rules else None
-filter_search_pattern = f"(?i){re.escape(search)}" if search else None
+def clear_search() -> None:
+    st.session_state["search_filter"] = ""
 
 
 def search_data(data: pl.DataFrame, regex: str) -> bool:
@@ -166,6 +75,98 @@ def search_validation_result(
         return frame is not None and search_data(frame, regex)
     else:
         return False
+
+
+validation_data: ValidationData | None = load_session_results()
+if validation_data is None:
+    _ = st.info(f"{localise('results.no_validation')}")
+    st.stop()
+
+# --- findings: one per validator, results grouped by their own severity
+
+validator_responses = list(get_validator_items(validation_data.response))
+if not validator_responses:
+    _ = st.success(f"{localise('results.no_results')}")
+    st.stop()
+
+
+rule_options = sorted({validator.name for _bucket, validator in validator_responses})
+
+# gets saved filters to maintain filters when chaning pages
+for widget_key in FILTER_WIDGET_KEYS:
+    saved_key = f"{widget_key}_saved"
+    if widget_key not in st.session_state and saved_key in st.session_state:
+        st.session_state[widget_key] = st.session_state[saved_key]
+
+
+# rule, severity selected from summary page
+pending_rule = st.session_state.pop(FOCUS_RULE_KEY, None)
+if pending_rule is not None and pending_rule in rule_options:
+    st.session_state["rules_filter"] = [pending_rule]
+    st.session_state["severity_filter"] = ACTIONABLE_SEVERITY
+
+pending_severity: SeverityLevel | None = st.session_state.pop(FOCUS_SEVERITY_KEY, None)
+if pending_severity is not None and pending_severity in SEVERITY_RANK:
+    st.session_state["severity_filter"] = [pending_severity]
+    st.session_state["rules_filter"] = []
+
+with st.container(border=True):
+    # page filters
+    with st.container(horizontal=True, horizontal_alignment="right"):
+        filter_col, help_col = st.columns([8, 2], vertical_alignment="bottom")
+        with filter_col:
+            severities = st.multiselect(
+                f"{localise('results.severity_filter')}",
+                options=list(SEVERITY_RANK),
+                key="severity_filter",
+                args=("severity_filter",),
+                persist_state="session",
+                **_filter_default("severity_filter", ACTIONABLE_SEVERITY),
+            )
+        with help_col, st.popover(f"ℹ️ {localise('results.severity_filter.info')}"):
+            build_severity_list(heading=False)
+
+    rules = st.multiselect(
+        f"{localise('results.rule_filter')}",
+        options=rule_options,
+        key="rules_filter",
+        args=("rules_filter",),
+        persist_state="session",
+        **_filter_default("rules_filter", []),
+    )
+    search_column, clear_column = st.columns([5, 1], vertical_alignment="bottom")
+    with search_column:
+        search = st.text_input(
+            f"{localise('results.search_filter')}",
+            placeholder="e.g. column name…",
+            key="search_filter",
+            args=("search_filter",),
+            persist_state="session",
+        )
+    with clear_column:
+        st.button(
+            localise("rules.search.clear"),
+            on_click=clear_search,
+            disabled=not search,
+            use_container_width=True,
+        )
+
+    total_rows = sum(
+        result.get_details_length()
+        for _, validator in validator_responses
+        for result in validator.details
+    )
+    _ = st.caption(
+        f"{
+            localise(
+                'results.summary', count_responses=len(validator_responses), total_rows=total_rows
+            )
+        }"
+    )
+
+filtered_severities = set(severities)
+filtered_rules = set(rules) if rules else None
+filter_search_pattern = f"(?i){re.escape(search)}" if search else None
 
 
 #  visible validators, in severity order
@@ -289,9 +290,11 @@ if st.session_state.get("excel_run_id") != validation_data.run_id:
     st.session_state["excel_bytes"] = buffer.getvalue()
 
 excel_bytes: bytes = st.session_state["excel_bytes"]
-_ = st.download_button(
-    f"{localise('results.download')}",
-    data=excel_bytes,
-    file_name="hermes_validation_results.xlsx",
-    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-)
+with st.bottom:
+    _ = st.download_button(
+        f"{localise('results.download')}",
+        data=excel_bytes,
+        file_name="hermes_validation_results.xlsx",
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        use_container_width=True,
+    )
