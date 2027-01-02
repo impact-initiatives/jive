@@ -19,10 +19,6 @@ from hermes.common.severity import (
     sort_severities,
 )
 
-"""
-Code for running argus, restructuring the results to support display and caching
-"""
-
 
 class ValidationData(NamedTuple):
     """Everything derived from one validated file, built once and reused."""

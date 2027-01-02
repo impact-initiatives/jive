@@ -69,7 +69,6 @@ _HEADER_FORMAT: dict[str, Any] = {
 
 # --------------------------------------------------------------------------- #
 # traversal helpers
-# --------------------------------------------------------------------------- #
 def ordered_results(
     response: PipelineResponse,
 ) -> list[tuple[SeverityLevel, ValidatorResponse, ValidationResult]]:
@@ -83,7 +82,7 @@ def ordered_results(
     items = list(iter_results(response))
     return sorted(
         items,
-        key=lambda item: SEVERITY_RANK.get(item[0].value, len(SEVERITY_ORDER)),
+        key=lambda item: SEVERITY_RANK.get(item[0], len(SEVERITY_ORDER)),
     )
 
 
@@ -107,7 +106,6 @@ def iter_results(
 
 # --------------------------------------------------------------------------- #
 # critical issues
-# --------------------------------------------------------------------------- #
 
 
 @dataclass(slots=True)
@@ -145,7 +143,7 @@ def collect_critical_issues(response: PipelineResponse) -> list[CriticalIssue]:
     return sorted(
         found.values(),
         key=lambda entry: (
-            min(SEVERITY_RANK[severity.value] for severity in entry.severities),
+            min(SEVERITY_RANK[severity] for severity in entry.severities),
             -len(entry.messages),
             entry.rule,
         ),
@@ -161,8 +159,7 @@ def build_critical_issues_frame(response: PipelineResponse) -> pl.DataFrame | No
     rows: list[dict[str, str]] = []
     for issue in issues:
         severities = ", ".join(
-            severity.value
-            for severity in sorted(issue.severities, key=lambda s: SEVERITY_RANK[s.value])
+            severity.value for severity in sorted(issue.severities, key=lambda s: SEVERITY_RANK[s])
         )
         results = " · ".join(str(result) for result in issue.results)
         rows.extend(
@@ -181,8 +178,7 @@ def build_critical_issues_frame(response: PipelineResponse) -> pl.DataFrame | No
 
 
 # --------------------------------------------------------------------------- #
-# detail frame expansion (moved out of hermes/common/data.py)
-# --------------------------------------------------------------------------- #
+# detail frame expansion
 
 
 def expand_details(details: dict[str, Any] | None) -> dict[str, list[str]]:
@@ -238,7 +234,6 @@ def _detail_frame(item: ValidationResult, severity: SeverityLevel) -> pl.DataFra
 
 # --------------------------------------------------------------------------- #
 # sheet name handling
-# --------------------------------------------------------------------------- #
 
 
 def _unique_sheet_name(base: str, used: set[str]) -> str:
@@ -256,7 +251,6 @@ def _unique_sheet_name(base: str, used: set[str]) -> str:
 
 # --------------------------------------------------------------------------- #
 # readme
-# --------------------------------------------------------------------------- #
 
 
 def build_readme_text(
@@ -278,7 +272,6 @@ def build_readme_text(
 
 # --------------------------------------------------------------------------- #
 # workbook building
-# --------------------------------------------------------------------------- #
 
 
 def _build_summary_rows(
